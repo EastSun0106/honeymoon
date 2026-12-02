@@ -1,0 +1,65 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## 프로젝트 개요
+
+"신혼여행지" — 신혼여행 후보지를 목록으로 보여주고, 각 여행지를 누르면 지도 기반 상세 일정 페이지로 들어가는 정적 웹사이트. 프레임워크·패키지 매니저·서버 없이 순수 HTML/CSS/JS로 만들며, 정적 호스팅에 올려 URL로 접근합니다.
+
+## 디렉터리 구조
+
+```
+honeymoon/
+├─ index.html                  메인: 신혼여행지 후보 목록 (여행지 A, B, C…)
+├─ CLAUDE.md
+└─ trips/
+   └─ eastern-europe/          여행지 A: 동유럽 9박 11일 (2027.03.15–25)
+      ├─ index.src.html        편집용 소스 (데이터 자리표시자 포함) ← 여기를 수정
+      ├─ index.html            빌드 결과물 (직접 수정 금지)
+      ├─ build.js              빌드 스크립트
+      ├─ data/                 region.json(지도 경계, 빌드 입력) · countries-50m.json(원본)
+      └─ img/                  spots.json(사진 메타, 빌드 입력) · credits.json · spots/*.jpg · 도시 대표 사진
+   └─ sydney-newzealand/       여행지 B: 시드니 & 뉴질랜드 10박 12일 (2027.03.15–26)
+      ├─ index.src.html · index.html · build.js   (동유럽과 같은 구성)
+      ├─ data/region.json      호주·남섬(SI)·북섬(NI) 경계 (tools/extract-region.js로 생성)
+      ├─ img/spots.json · img/spots/*.jpg          (tools/fetch-photos.js로 수집)
+      └─ tools/                extract-region.js · fetch-photos.js
+```
+
+- 여행지 B는 동유럽 페이지를 복제한 구조입니다. 국가 코드만 AU·SI·NI로 바뀌었고, 여행지에 고정되던 값(지도 범위, 큰 동선, IN/OUT 표, 총정리 머리말)은 데이터 영역의 `TRIP`, `BIG_ROUTE`, `FLIGHTS`, `INOUT`, `FX`, `AIR_KRW` 상수로 뺐습니다. 경비 합계는 원화(만 원) 기준입니다.
+- 사진 수집: 여행지 폴더에서 `node tools/fetch-photos.js` 실행. Wikimedia 요청 과다(429)를 피하려고 요청 간격 1.1초를 두고, 중간에 끊겨도 `img/spots.next.json`부터 이어받습니다. 완료되면 `img/spots.json`이 교체되며, 그 뒤 `node build.js`로 다시 빌드해야 페이지에 반영됩니다.
+
+## 빌드·실행
+
+- 여행지 페이지 빌드: `trips/<여행지>/`에서 `node build.js` → `index.src.html`의 `const REGION = /*REGION*/null;`, `const SPOT_PHOTOS = /*CREDITS*/{};` 줄에 `data/region.json`, `img/spots.json`을 한 줄 JSON으로 넣고, 문서 골격(doctype·head)으로 감싸 `index.html`을 만듭니다. 소스를 고친 뒤에는 반드시 다시 빌드할 것.
+- 린트·테스트는 없습니다.
+- 실행: 루트 `index.html`을 브라우저로 직접 열거나, 루트에서 `python -m http.server 8000`을 실행한 뒤 접속합니다. 편집기 미리보기처럼 스크립트를 실행하지 않는 뷰어에서는 코드가 텍스트로 보이니 실제 브라우저로 열 것.
+
+## 메인 목록 (`index.html`)
+
+- 인라인 스크립트의 `TRIPS` 배열이 목록 데이터입니다. 배열 순서대로 "여행지 A, B, C…" 라벨이 자동으로 붙습니다(`letterOf`).
+- 새 여행지 추가 순서: `trips/<새 폴더>/`에 페이지 만들기 → `TRIPS`에 `href`, `title`, `dates`, `route`, `inout`, `countries`(code·name·nights), `cover`(사진·작가·라이선스·출처) 항목 추가. 국가 색 칩·막대는 국가 코드별 CSS(`.chip.CZ`, `.bar i.CZ` 등)를 쓰므로, 새 국가 코드는 CSS에도 추가할 것.
+- 데이터 문자열은 모두 `escapeHtml()`로 이스케이프한 뒤 삽입합니다.
+
+## 여행지 페이지 (`trips/eastern-europe/index.src.html`)
+
+- 단일 HTML 파일: 왼쪽 버튼 레일 · 가운데 Leaflet 지도(CDN) · 오른쪽 상세 패널. 모바일(≤820px)에서는 패널이 바텀시트로 바뀝니다.
+- 데이터 상수 `COUNTRIES`, `PLACES`, `LEGS`, `DAYS`, `CHECKS`, `COSTS`로 지도와 패널을 그립니다. 상태는 `state`({country, place, spot, view})이고 `selectCountry`/`selectPlace`/`selectSpot`/`showView` → `render*()` + `applyMap()` 흐름입니다.
+- 패널 클릭은 `#panel-in`에 이벤트 위임(`data-place`, `data-country`, `data-spot`, `data-back`, `data-gal`)으로 처리합니다. 새 버튼도 data 속성 방식을 따를 것.
+- 출력 문자열은 `esc()`로 이스케이프합니다.
+- 헤더의 `← 신혼여행지 목록` 링크는 `../../index.html`로 메인에 돌아갑니다. 폴더 깊이를 바꾸면 이 경로도 고칠 것.
+- 사진 경로(`img/spots/...`)는 이 폴더 기준 상대 경로입니다.
+
+## 디자인 ("루트 보드")
+
+- 밝은 회색 바탕(`--bg`)에 흰 카드, 초록 포인트(`--accent`), 국가 색 체코 `--cz`(주황) · 오스트리아 `--at`(파랑) · 헝가리 `--hu`(보라)와 각 `-bg`/`-ink` 배지 색을 씁니다. 다크모드 토큰도 함께 정의되어 있습니다.
+- 메인 `index.html`과 여행지 페이지는 같은 토큰 값을 각자 갖고 있으니, 색을 바꿀 때는 양쪽을 함께 수정할 것.
+
+## 배포
+
+- claude.ai 아티팩트(https://claude.ai/artifact/PvoB2T2owKkBqhakgMQwL2, 링크가 있는 누구나 열람)에 이 폴더 구조 그대로 배포합니다. 페이지 = 루트 `index.html`이고, 함께 올리는 파일은 `trips/<여행지>/index.html`, 그 페이지가 참조하는 `trips/<여행지>/img/spots/*.jpg`, 메인 표지 사진입니다. `index.src.html`, `build.js`, `data/`, `*.json`은 올리지 않습니다.
+- 게시 전에 반드시 `node build.js`로 다시 빌드할 것. 공개 링크라 게시하면 보는 사람에게 바로 반영됩니다.
+
+## 저장소 관련 참고
+
+이 폴더의 git 저장소 루트는 여기가 아니라 사용자 홈 디렉터리(`C:/Users/Dongil`)이고, 이 폴더는 추적되지 않습니다. `git status`/`git log`에는 홈 디렉터리 전체의 무관한 변경 사항이 함께 나오니, 이 프로젝트 변경만 볼 때는 `git status -- .`처럼 경로를 한정하세요.

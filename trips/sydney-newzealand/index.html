@@ -1,0 +1,1348 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>시드니 & 뉴질랜드 허니문 지도</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="2027년 3월 15일~26일, 시드니 IN · 오클랜드 OUT 10박 12일 시드니·뉴질랜드 신혼여행 지도">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* 레이아웃: 왼쪽 버튼 레일 · 가운데 지도 · 오른쪽 상세 패널 (모바일은 지도 위, 패널 아래로 쌓임) */
+/* 디자인: "루트 보드" — 밝은 바탕 위 흰 카드, 국가별 컬러 상단 띠·배지, 초록 포인트 */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --ink: #18202b;
+  --muted: #52606f;
+  --line: #d3d9e0;
+  --line-soft: #e3e7ec;
+  --sea: #dde6ec;
+  --land: #ffffff;
+  --land-line: #c3ccd5;
+  --au: #f8bd9f; --au-line: #c2410c; --au-bg: #ffedd5; --au-ink: #9a3412;
+  --si: #adc4f6; --si-line: #1d4ed8; --si-bg: #dbeafe; --si-ink: #1e3a8a;
+  --ni: #d3b8f2; --ni-line: #7e22ce; --ni-bg: #f3e8ff; --ni-ink: #581c87;
+  --accent: #1f6f5c;
+  --accent-bg: #e3f1ec;
+  --radius: 16px;
+  --warn: #b25a12;
+  --warn-bg: #fbeedd;
+  --stop: #a3312a;
+  --stop-bg: #f8e1de;
+  --ok: #2f6f45;
+  --ok-bg: #e1f0e5;
+  --shadow: 0 6px 24px rgba(27, 37, 48, .12);
+  --f-display: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --f-body: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f141a; --surface: #182029; --ink: #e6ebf0; --muted: #9aa7b4; --line: #2c3742; --line-soft: #24303a;
+    --sea: #0c1116; --land: #1a222b; --land-line: #3a4753;
+    --au: #f8bd9f; --au-line: #f0915a; --au-bg: #3a2216; --au-ink: #f5b48a;
+    --si: #adc4f6; --si-line: #7aa2f7; --si-bg: #1c2a4a; --si-ink: #a9c2fa;
+    --ni: #d3b8f2; --ni-line: #c39af2; --ni-bg: #2f2042; --ni-ink: #d8bdf7;
+    --accent: #5cc2a6; --accent-bg: #17302a;
+    --warn: #f0a45a; --warn-bg: #3a2a17; --stop: #f08a80; --stop-bg: #3d1f1c; --ok: #7ccb94; --ok-bg: #18301f;
+    --shadow: 0 6px 24px rgba(0, 0, 0, .45);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f141a; --surface: #182029; --ink: #e6ebf0; --muted: #9aa7b4; --line: #2c3742; --line-soft: #24303a;
+  --sea: #0c1116; --land: #1a222b; --land-line: #3a4753;
+  --au: #f8bd9f; --au-line: #f0915a; --au-bg: #3a2216; --au-ink: #f5b48a;
+  --si: #adc4f6; --si-line: #7aa2f7; --si-bg: #1c2a4a; --si-ink: #a9c2fa;
+  --ni: #d3b8f2; --ni-line: #c39af2; --ni-bg: #2f2042; --ni-ink: #d8bdf7;
+  --accent: #5cc2a6; --accent-bg: #17302a;
+  --warn: #f0a45a; --warn-bg: #3a2a17; --stop: #f08a80; --stop-bg: #3d1f1c; --ok: #7ccb94; --ok-bg: #18301f;
+  --shadow: 0 6px 24px rgba(0, 0, 0, .45);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.6; display: flex; flex-direction: column; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+button { font: inherit; color: inherit; }
+a { color: var(--si-ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+/* 원화 병기: 본문보다 작고 흐리게, 줄바꿈 시 한 덩어리로. 표의 숫자 칸(줄바꿈 금지)에서는 아래 줄로 */
+.krw { font: 400 .72rem/1.3 var(--f-body); color: var(--muted); white-space: nowrap; margin-left: 5px; letter-spacing: 0; }
+td.num .krw { display: block; margin-left: 0; }
+/* 패널 카드가 표 내용 때문에 패널 밖으로 늘어나지 않게 (넘치는 표는 .tbl-wrap 안에서 가로 스크롤) */
+.panel-in > * { min-width: 0; }
+/* 금액 칸: 원화 병기로 길어지므로 줄바꿈 허용, 구간·항목 칸은 최소 너비 확보 */
+td.num.cost { white-space: normal; min-width: 6.5em; }
+td .sub { display: block; font: 500 .78rem var(--f-mono); color: var(--muted); }
+.tbl-wrap td:first-child { min-width: 6.5em; }
+.leaflet-tooltip .krw { margin-left: 0; font-size: .66rem; }
+
+/* ── 헤더 ── */
+.top {
+  background: var(--surface); border-bottom: 1px solid var(--line);
+  padding-block: 12px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px;
+}
+.top-title { display: grid; gap: 2px; min-width: 0; }
+.home-link { justify-self: start; font-size: .8rem; font-weight: 500; color: var(--accent); text-decoration: none; }
+.home-link:hover { text-decoration: underline; }
+.top h1 { font-family: var(--f-display); font-weight: 700; font-size: 1.45rem; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+.top .meta { color: var(--muted); font-size: .88rem; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+/* 헤더 오른쪽: 국가별 숙박 비율 진행 바 */
+.trip-bar { margin-left: auto; width: min(320px, 100%); display: grid; gap: 6px; }
+.trip-bar-head { display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted); }
+.trip-bar-head b { color: var(--ink); }
+.trip-bar-track { display: flex; gap: 3px; height: 10px; }
+.trip-bar-track i { border-radius: 5px; }
+.trip-bar-track i.AU { flex: 3; background: var(--au); }
+.trip-bar-track i.SI { flex: 4; background: var(--si); }
+.trip-bar-track i.NI { flex: 3; background: var(--ni); }
+.trip-bar-legend { display: flex; gap: 12px; font-size: .74rem; color: var(--muted); }
+.trip-bar-legend span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; vertical-align: 1px; }
+.trip-bar-legend .AU::before { background: var(--au); }
+.trip-bar-legend .SI::before { background: var(--si); }
+.trip-bar-legend .NI::before { background: var(--ni); }
+.route-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: .85rem; }
+.route-line b { font-weight: 500; }
+.route-line .arr { color: var(--muted); }
+
+/* ── 본문 3단 ── */
+.app {
+  display: grid; grid-template-columns: 76px minmax(0, 1fr) 400px;
+  flex: 1; min-height: 560px;
+}
+.rail {
+  background: var(--surface); border-right: 1px solid var(--line);
+  display: flex; flex-direction: column; gap: 6px; padding: 12px 8px;
+  padding-left: max(8px, env(safe-area-inset-left, 0px));
+}
+.rail button {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  border: 1px solid transparent; background: none; border-radius: 10px;
+  padding: 8px 2px; cursor: pointer; font-size: .74rem; color: var(--muted); line-height: 1.25;
+}
+.rail button .dot { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: .72rem; font-weight: 700; color: #fff; background: var(--ink); }
+.rail button[data-c="AU"] .dot { background: var(--au); }
+.rail button[data-c="SI"] .dot { background: var(--si); }
+.rail button[data-c="NI"] .dot { background: var(--ni); }
+.rail button .ico { width: 22px; height: 22px; }
+.rail button:hover { background: var(--bg); color: var(--ink); }
+.rail button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-bg); color: var(--ink); font-weight: 700; }
+.rail hr { width: 70%; border: 0; border-top: 1px solid var(--line); margin: 4px auto; }
+
+.map-wrap { position: relative; min-width: 0; }
+#map { position: absolute; inset: 0; background: var(--sea); }
+.legend {
+  position: absolute; left: 12px; bottom: 12px; z-index: 900;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow);
+  padding: 8px 12px; font-size: .78rem; color: var(--muted); display: grid; gap: 3px; max-width: calc(100% - 24px);
+}
+.legend i { display: inline-block; width: 26px; vertical-align: middle; margin-right: 6px; border-top: 3px dashed var(--ink); }
+.legend i.d { border-top: 3px solid var(--si-line); }
+.legend i.w { border-top: 2px dotted var(--accent); }
+.hint {
+  position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 900;
+  background: var(--ink); color: var(--bg); font-size: .8rem; padding: 5px 12px; border-radius: 99px;
+  white-space: nowrap; pointer-events: none; transition: opacity .4s;
+}
+
+.panel { background: var(--bg); border-left: 1px solid var(--line); overflow-y: auto; min-width: 0; padding-right: env(safe-area-inset-right, 0px); }
+.panel-in { padding: 18px 20px 40px; display: grid; gap: 14px; }
+.panel h2 { font-family: var(--f-display); font-weight: 700; font-size: 1.3rem; margin: 0; line-height: 1.35; text-wrap: balance; }
+/* 소제목(h3)이 있는 패널 구획은 흰 보드 카드로 */
+.panel-in > div:has(> h3) { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+.panel h3 { font-size: .78rem; letter-spacing: .08em; color: var(--muted); margin: 0 0 6px; font-weight: 700; }
+.eyebrow { font-size: .78rem; letter-spacing: .06em; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.chip { display: inline-flex; align-items: center; gap: 4px; font-size: .74rem; padding: 1px 8px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.chip.AU, .chip.SI, .chip.NI { border-color: transparent; font-weight: 700; }
+.chip.AU { color: var(--au-ink); background: var(--au-bg); }
+.chip.SI { color: var(--si-ink); background: var(--si-bg); }
+.chip.NI { color: var(--ni-ink); background: var(--ni-bg); }
+
+/* 국가별 루트 보드 (전체 일정 화면) */
+.board { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.col { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.col.AU { border-top: 5px solid var(--au); } .col.SI { border-top: 5px solid var(--si); } .col.NI { border-top: 5px solid var(--ni); }
+.col-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding: 12px 14px 10px; }
+.col-title { font-size: 1.05rem; }
+.col-sub { font-size: .76rem; color: var(--muted); }
+.col-items { list-style: none; margin: 0; padding: 0 12px 12px; display: grid; gap: 6px; }
+.col-items button {
+  width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--line-soft); border-radius: 10px; padding: 8px 10px; min-height: 44px; font-size: .9rem; font-weight: 500;
+}
+.col-items button:hover { border-color: var(--accent); }
+.col-items .num { flex: none; width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; color: #fff; font: 700 .72rem var(--f-mono); }
+.col-items .num.AU { background: var(--au); } .col-items .num.SI { background: var(--si); } .col-items .num.NI { background: var(--ni); }
+.col-items .dd { margin-left: auto; font-size: .72rem; color: var(--muted); white-space: nowrap; }
+.col-items em { font-style: normal; font-size: .7rem; font-weight: 700; color: var(--stop); background: var(--stop-bg); padding: 0 6px; border-radius: 99px; }
+.back { justify-self: start; background: none; border: 1px solid var(--line); border-radius: 8px; padding: 3px 10px; cursor: pointer; font-size: .82rem; color: var(--muted); }
+.back:hover { color: var(--ink); }
+
+/* 항공편 카드 */
+.flights { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.flights li { border: 1px solid var(--line-soft); border-radius: 10px; padding: 10px 12px; display: grid; gap: 6px; }
+.fl-date { font-size: .78rem; color: var(--muted); display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.fl-route { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: center; }
+.fl-pt { display: grid; min-width: 0; }
+.fl-pt b { font-size: 1.15rem; line-height: 1.2; }
+.fl-pt sup { font: 700 .62rem var(--f-body); color: var(--accent); margin-left: 2px; }
+.fl-pt span { font-size: .76rem; color: var(--muted); overflow-wrap: anywhere; }
+.fl-pt.end { text-align: right; }
+.fl-mid { display: grid; justify-items: center; gap: 3px; font-size: .7rem; color: var(--muted); white-space: nowrap; }
+.fl-mid i { display: block; width: 56px; border-top: 2px dashed var(--line); }
+.fl-note { font-size: .74rem; color: var(--accent); }
+/* 이전·다음 관광지 */
+.place-nav { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.place-nav .back { min-height: 36px; }
+.place-nav .back:last-child { margin-left: auto; }
+/* PC: 긴 패널을 스크롤해도 뒤로가기 버튼이 위에 남도록 */
+@media (min-width: 821px) {
+  .panel-in > .back:first-child { position: sticky; top: 10px; z-index: 3; background: var(--surface); box-shadow: 0 2px 8px rgba(0, 0, 0, .08); }
+}
+
+/* 일정 타임라인 */
+.days { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.days li { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 12px; padding: 10px 12px; border: 1px solid var(--line-soft); border-radius: 10px; background: var(--surface); }
+.days .d { font-family: var(--f-mono); font-size: .8rem; color: var(--muted); line-height: 1.35; }
+.days .d b { display: block; font-size: 1rem; color: var(--ink); }
+.days li.AU .d b { color: var(--au-ink); } .days li.SI .d b { color: var(--si-ink); } .days li.NI .d b { color: var(--ni-ink); }
+.days .t { font-weight: 700; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+.days .s { font-size: .86rem; color: var(--muted); }
+.days .mv { font-size: .8rem; color: var(--accent); font-family: var(--f-mono); }
+.linkish { background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); font-weight: 700; }
+.linkish:hover { text-decoration-color: currentColor; }
+
+/* 사진 캐러셀 */
+.gallery { position: relative; }
+.shots { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 8px; border-radius: 12px; scrollbar-width: none; }
+.shots::-webkit-scrollbar { display: none; }
+.shots figure { flex: 0 0 100%; margin: 0; scroll-snap-align: start; min-width: 0; }
+.shots img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 12px; display: block; max-width: 100%; background: var(--line); }
+.shots figcaption { font-size: .7rem; color: var(--muted); margin-top: 4px; overflow-wrap: anywhere; }
+.gal-btn {
+  position: absolute; top: calc(50% - 30px); width: 34px; height: 34px; border-radius: 50%;
+  border: 0; background: rgba(0, 0, 0, .55); color: #fff; cursor: pointer; display: grid; place-items: center; font-size: 1.1rem;
+}
+.gal-btn.prev { left: 8px; } .gal-btn.next { right: 8px; }
+.gal-count { position: absolute; top: 8px; right: 8px; background: rgba(0, 0, 0, .55); color: #fff; font-size: .72rem; padding: 1px 8px; border-radius: 99px; font-family: var(--f-mono); }
+
+.lead { margin: 0; }
+.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; margin: 0; font-size: .9rem; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; }
+.bul { margin: 0; padding-left: 1.1em; display: grid; gap: 3px; font-size: .92rem; }
+.alert { border-radius: 10px; padding: 10px 12px; font-size: .88rem; display: grid; gap: 4px; }
+.alert.warn { background: var(--warn-bg); color: var(--ink); }
+.alert.stop { background: var(--stop-bg); color: var(--ink); }
+.alert.ok { background: var(--ok-bg); color: var(--ink); }
+.alert strong { font-size: .8rem; letter-spacing: .04em; }
+.alert.warn strong { color: var(--warn); } .alert.stop strong { color: var(--stop); } .alert.ok strong { color: var(--ok); }
+.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; font-size: .9rem; }
+.steps li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 10px; position: relative; padding-bottom: 10px; }
+.steps li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--accent); background: var(--surface); margin-top: 6px; z-index: 1; }
+.steps li:not(:last-child)::after { content: ""; position: absolute; left: 6px; top: 18px; bottom: -2px; border-left: 2px dotted var(--accent); }
+.steps .how { display: block; color: var(--accent); font-family: var(--f-mono); font-size: .78rem; }
+
+/* 표 */
+.tbl-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .86rem; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 500; font-size: .78rem; }
+td.num, th.num { text-align: right; font-family: var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.sum td { font-weight: 700; border-bottom: 0; }
+
+/* 모달(총정리) */
+/* 총정리 창: % 크기 순환 계산을 피하려고 화면(vw/vh) 기준으로 직접 위치·크기 지정 */
+.modal { position: fixed; inset: 0; z-index: 2000; background: rgba(10, 14, 18, .55); animation: fade .25s ease; }
+.modal-box {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: min(760px, calc(100vw - 32px)); max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px);
+  background: var(--surface); color: var(--ink); border-radius: 16px; box-shadow: var(--shadow);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.modal-body { flex: 1 1 auto; min-height: 0; }
+.modal-head { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.modal-head h2 { font-family: var(--f-display); margin: 0; font-size: 1.25rem; flex: 1; }
+.modal-head button { border: 1px solid var(--line); background: var(--bg); border-radius: 8px; padding: 5px 12px; cursor: pointer; font-size: .85rem; }
+.modal-body { overflow-y: auto; padding: 16px 18px 24px; }
+.modal-body pre { white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; font-family: var(--f-body); font-size: .92rem; line-height: 1.75; margin: 0; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sheet-up { from { transform: translateY(40%); opacity: .4; } to { transform: none; opacity: 1; } }
+.sheet-bar {
+  display: none; position: sticky; top: 0; z-index: 2; background: var(--bg); align-items: center; justify-content: space-between;
+  padding: 8px max(16px, env(safe-area-inset-right, 0px)) 6px max(16px, env(safe-area-inset-left, 0px));
+}
+.sheet-bar::before { content: ""; position: absolute; top: 6px; left: 50%; width: 40px; height: 4px; margin-left: -20px; border-radius: 4px; background: var(--line); }
+.sheet-bar button { border: 1px solid var(--line); background: var(--bg); border-radius: 8px; padding: 4px 12px; font-size: .82rem; cursor: pointer; margin-top: 8px; }
+.sheet-bar span { font-size: .76rem; color: var(--muted); margin-top: 8px; }
+
+/* ── 지도 마커 (Leaflet divIcon) ── */
+.pin-wrap { pointer-events: none; }
+.pin-wrap.on { pointer-events: auto; }
+.pin {
+  opacity: 0; transform: translateY(6px) scale(.7); transition: opacity .5s ease, transform .5s ease;
+  display: flex; flex-direction: column; align-items: center; cursor: pointer; width: 140px; margin-left: -70px;
+}
+.pin-wrap.on .pin { opacity: 1; transform: none; }
+.pin .dot {
+  width: 30px; height: 30px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+  border: 2px solid var(--surface); box-shadow: 0 2px 6px rgba(0, 0, 0, .3); display: grid; place-items: center;
+}
+.pin .dot span { transform: rotate(45deg); color: #fff; font: 700 .75rem var(--f-mono); }
+.pin .lbl {
+  margin-top: 6px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 6px;
+  padding: 0 7px; font-size: .78rem; font-weight: 700; white-space: nowrap; box-shadow: 0 1px 3px rgba(0, 0, 0, .15);
+}
+.pin .lbl em { font-style: normal; color: var(--warn); margin-left: 3px; }
+.pin.AU .dot { background: var(--au); } .pin.SI .dot { background: var(--si); } .pin.NI .dot { background: var(--ni); }
+.pin.sel .lbl { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+
+.cpin { pointer-events: auto; }
+.cpin .c {
+  width: 120px; margin-left: -60px; display: flex; flex-direction: column; align-items: center; cursor: pointer;
+  transition: opacity .4s ease, transform .4s ease;
+}
+.cpin .ring {
+  width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; color: #fff;
+  font: 700 .95rem var(--f-display); border: 3px solid var(--surface); box-shadow: 0 3px 12px rgba(0, 0, 0, .3);
+}
+.cpin .c.AU .ring { background: var(--au); } .cpin .c.SI .ring { background: var(--si); } .cpin .c.NI .ring { background: var(--ni); }
+.cpin .name { margin-top: 4px; font: 700 .85rem var(--f-display); background: var(--surface); border-radius: 6px; padding: 0 8px; border: 1px solid var(--line); white-space: nowrap; }
+.cpin .c:hover .ring { transform: scale(1.06); }
+.cpin.dim .c { opacity: .25; transform: scale(.8); }
+
+.spot-wrap { pointer-events: none; }
+.spot-wrap.on { pointer-events: auto; }
+/* 숨겨진 핀은 클릭되지 않게 (Leaflet의 .leaflet-interactive보다 우선) */
+.leaflet-marker-icon.pin-wrap:not(.on), .leaflet-marker-icon.spot-wrap:not(.on) { pointer-events: none !important; }
+.spot { opacity: 0; transform: scale(.7); transform-origin: 8px 50%; transition: opacity .5s ease, transform .5s ease; display: flex; align-items: center; gap: 5px; width: max-content; margin-left: -8px; cursor: pointer; padding: 3px 0; }
+.spot-wrap.on .spot { opacity: 1; transform: none; }
+.spot i { width: 16px; height: 16px; border-radius: 50%; background: var(--accent); border: 2px solid var(--surface); flex: none; box-shadow: 0 1px 3px rgba(0, 0, 0, .35); display: grid; place-items: center; color: #fff; font: 700 .6rem var(--f-mono); font-style: normal; }
+.spot span { font-size: .76rem; font-weight: 500; background: var(--surface); border: 1px solid var(--line); border-radius: 5px; padding: 0 6px; white-space: nowrap; box-shadow: 0 1px 3px rgba(0, 0, 0, .15); }
+.spot:hover span { border-color: var(--accent); }
+.spot.sel i { background: var(--ink); transform: scale(1.25); }
+.spot.sel span { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.spot.goto span::after { content: " ›"; }
+.steps button.linkish { font-weight: 500; text-align: left; }
+.views { font-family: var(--f-mono); }
+.spot span em { font-style: normal; color: var(--stop); }
+
+.rt { transition: opacity .5s ease; }
+.rt-big { stroke: var(--ink); }
+.rt-det { opacity: 0; }
+.rt-det.on { opacity: .9; }
+.rt-walk { opacity: 0; stroke: var(--accent); }
+.rt-walk.on { opacity: 1; }
+.rt-det.AU { stroke: var(--au-line); } .rt-det.SI { stroke: var(--si-line); } .rt-det.NI { stroke: var(--ni-line); }
+.country { transition: fill-opacity .4s; }
+
+.leaflet-tooltip.tip {
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 1px 4px rgba(0, 0, 0, .2);
+  font-size: .72rem; line-height: 1.35; padding: 2px 7px; border-radius: 6px; transition: opacity .5s ease; text-align: center;
+}
+.leaflet-tooltip.tip b { font-family: var(--f-mono); font-weight: 500; color: var(--accent); }
+.leaflet-tooltip.tip.big { font-size: .78rem; border-color: var(--ink); }
+.leaflet-tooltip.tip.flight { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.leaflet-tooltip.tip.flight b { color: var(--surface); }
+.tip.hide { opacity: 0 !important; }
+.leaflet-tooltip.country-name { background: none; border: 0; box-shadow: none; color: var(--muted); font: 700 .8rem var(--f-display); letter-spacing: .3em; padding: 0; }
+
+/* ── Leaflet 필수 스타일 (CSP로 외부 스타일시트를 못 쓰므로 인라인) ── */
+.leaflet-pane, .leaflet-marker-icon, .leaflet-marker-shadow, .leaflet-tile-container, .leaflet-pane > svg, .leaflet-pane > canvas, .leaflet-zoom-box, .leaflet-image-layer, .leaflet-layer { position: absolute; left: 0; top: 0; }
+.leaflet-container { overflow: hidden; font-family: var(--f-body); -webkit-tap-highlight-color: transparent; outline-offset: 1px; }
+.leaflet-container .leaflet-overlay-pane svg { max-width: none !important; max-height: none !important; }
+.leaflet-marker-icon, .leaflet-marker-shadow { display: block; user-select: none; }
+.leaflet-pane { z-index: 400; }
+.leaflet-tile-pane { z-index: 200; }
+.leaflet-overlay-pane { z-index: 400; }
+.leaflet-shadow-pane { z-index: 500; }
+.leaflet-marker-pane { z-index: 600; }
+.leaflet-tooltip-pane { z-index: 650; }
+.leaflet-popup-pane { z-index: 700; }
+.leaflet-zoom-box { width: 0; height: 0; z-index: 800; }
+.leaflet-control { position: relative; z-index: 800; pointer-events: auto; float: left; clear: both; }
+.leaflet-top, .leaflet-bottom { position: absolute; z-index: 1000; pointer-events: none; }
+.leaflet-top { top: 0; } .leaflet-right { right: 0; } .leaflet-bottom { bottom: 0; } .leaflet-left { left: 0; }
+.leaflet-right .leaflet-control { float: right; }
+.leaflet-top .leaflet-control { margin-top: 12px; }
+.leaflet-right .leaflet-control { margin-right: 12px; }
+.leaflet-zoom-animated { transform-origin: 0 0; }
+.leaflet-zoom-anim .leaflet-zoom-animated { transition: transform .25s cubic-bezier(0, 0, .25, 1); }
+.leaflet-zoom-anim .leaflet-zoom-hide { visibility: hidden; }
+.leaflet-pan-anim .leaflet-tile, .leaflet-zoom-anim .leaflet-tile { transition: none; }
+.leaflet-interactive { cursor: pointer; }
+.leaflet-grab { cursor: grab; }
+.leaflet-dragging .leaflet-grab { cursor: grabbing; }
+.leaflet-marker-icon.leaflet-interactive, svg path.leaflet-interactive { pointer-events: auto; }
+.leaflet-pane > svg path { pointer-events: none; }
+.leaflet-pane > svg path.leaflet-interactive { pointer-events: auto; }
+.leaflet-touch-zoom { touch-action: pan-x pan-y; }
+.leaflet-touch-drag { touch-action: pinch-zoom; }
+.leaflet-touch-drag.leaflet-touch-zoom { touch-action: none; }
+.leaflet-tooltip { position: absolute; white-space: nowrap; user-select: none; pointer-events: none; }
+.leaflet-bar { box-shadow: var(--shadow); border-radius: 8px; border: 1px solid var(--line); overflow: hidden; }
+.leaflet-bar a { display: block; width: 34px; height: 34px; line-height: 32px; text-align: center; text-decoration: none; background: var(--surface); color: var(--ink); font: 700 18px var(--f-mono); }
+.leaflet-bar a + a { border-top: 1px solid var(--line); }
+.leaflet-bar a.leaflet-disabled { color: var(--line); cursor: default; }
+.leaflet-bar a.leaflet-control-zoom-home { display: grid; place-items: center; }
+.leaflet-bar a:hover { background: var(--bg); }
+.leaflet-control-attribution { font-size: .66rem; color: var(--muted); background: var(--surface); padding: 0 6px; margin: 0 !important; opacity: .85; }
+.leaflet-control-attribution a { color: var(--muted); }
+
+/* 지명 아이콘 파스텔 톤: 연한 배경 + 진한 글자 (라이트·다크 공통, 글자 대비 4.5:1 이상) */
+:root { --pin-fg: #1f2a37; --pin-1: var(--au); --pin-2: var(--si); --pin-3: var(--ni); --pin-spot: #a6dcc9; }
+.cpin .ring, .pin .dot span, .rail button .dot, .col-items .num, .spot i { color: var(--pin-fg); }
+.cpin .ring { box-shadow: 0 3px 10px rgba(0, 0, 0, .18); }
+.pin .dot { box-shadow: 0 2px 6px rgba(0, 0, 0, .2); }
+.cpin .c.AU .ring, .pin.AU .dot, .rail button[data-c="AU"] .dot, .col-items .num.AU { background: var(--pin-1); }
+.cpin .c.SI .ring, .pin.SI .dot, .rail button[data-c="SI"] .dot, .col-items .num.SI { background: var(--pin-2); }
+.cpin .c.NI .ring, .pin.NI .dot, .rail button[data-c="NI"] .dot, .col-items .num.NI { background: var(--pin-3); }
+.spot i { background: var(--pin-spot); }
+.spot.sel i { background: var(--ink); color: var(--surface); }
+
+/* ── 반응형 ── */
+@media (max-width: 1080px) { .app { grid-template-columns: 70px minmax(0, 1fr) 340px; } }
+@media (max-width: 820px) {
+  html, body { height: auto; }
+  body { display: block; }
+  .top { padding-block: 10px; }
+  .top h1 { font-size: 1.2rem; }
+  .app { display: block; height: auto; min-height: 0; }
+  .rail {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 1500; flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--line);
+    padding: 6px max(10px, env(safe-area-inset-right, 0px)) 6px max(10px, env(safe-area-inset-left, 0px)); gap: 2px;
+  }
+  .rail button { flex: 0 0 auto; min-width: 58px; padding: 5px 4px; }
+  .rail hr { width: 1px; height: 32px; border: 0; border-left: 1px solid var(--line); margin: auto 4px; }
+  .map-wrap { height: 58vh; min-height: 340px; }
+  .panel { border-left: 0; padding-right: 0; overflow: visible; }
+  /* 모바일: 국가·관광지·스팟을 고르면 패널이 지도 위로 올라오는 바텀시트가 됨 */
+  /* 반 높이(기본) ↔ 상단 버튼 줄 바로 아래까지(.full). 높이는 드래그 중 JS가 직접 조정 */
+  .panel.sheet {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 1600; height: 52vh; height: 52dvh; overflow-y: auto; overscroll-behavior: contain;
+    border-radius: 18px 18px 0 0; border-top: 1px solid var(--line); box-shadow: 0 -8px 30px rgba(0, 0, 0, .25);
+    padding-bottom: env(safe-area-inset-bottom, 0px); animation: sheet-up .3s ease;
+    transition: height .28s cubic-bezier(.2, .8, .2, 1), border-radius .28s;
+  }
+  .panel.sheet.full { height: var(--sheet-full, 85vh); border-radius: 0; }
+  .panel.sheet.dragging { transition: none; }
+  .panel.sheet .sheet-bar { touch-action: none; cursor: grab; }
+  .panel.sheet .sheet-bar { display: flex; }
+  .panel.sheet .panel-in { padding-top: 4px; }
+  body.sheet-open { padding-bottom: 52vh; }
+  .panel-in { padding: 16px max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px)); }
+  .legend { font-size: .7rem; padding: 6px 8px; }
+  .hint { font-size: .72rem; }
+  .modal-box {
+    left: 0; right: 0; top: auto; bottom: 0; transform: none; width: auto;
+    max-height: 88vh; max-height: 88dvh; border-radius: 16px 16px 0 0; padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .modal-head { padding: 12px 16px; }
+  .modal-body { padding: 14px 16px 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+
+<header class="top">
+  <div class="top-title">
+    <a class="home-link" href="../../index.html">← 신혼여행지 목록</a>
+    <h1>시드니 & 뉴질랜드 허니문 10박 12일</h1>
+    <div class="meta">
+      <span class="mono">2027.03.15 (월) – 03.26 (금)</span>
+      <div class="route-line" aria-label="전체 동선">
+        <b>인천 ✈ 시드니</b><span class="arr">→</span>블루마운틴<span class="arr">→</span>퀸스타운·밀포드 사운드<span class="arr">→</span>테카포·마운트쿡<span class="arr">→</span>호비튼<span class="arr">→</span><b>오클랜드 ✈ 인천</b>
+      </div>
+    </div>
+  </div>
+  <div class="trip-bar" role="img" aria-label="호텔 10박 중 호주 3박, 뉴질랜드 남섬 4박, 북섬 3박">
+    <div class="trip-bar-head"><span>지역별 숙박</span><b class="mono">10박</b></div>
+    <div class="trip-bar-track" aria-hidden="true"><i class="AU"></i><i class="SI"></i><i class="NI"></i></div>
+    <div class="trip-bar-legend" aria-hidden="true"><span class="AU">호주 3</span><span class="SI">남섬 4</span><span class="NI">북섬 3</span></div>
+  </div>
+</header>
+
+<div class="app">
+  <nav class="rail" aria-label="보기 선택">
+    <button type="button" id="btn-all" data-view="all" aria-pressed="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>전체 일정</button>
+    <button type="button" id="btn-au" data-c="AU" aria-pressed="false"><span class="dot">AU</span>호주</button>
+    <button type="button" id="btn-si" data-c="SI" aria-pressed="false"><span class="dot">SI</span>남섬</button>
+    <button type="button" id="btn-ni" data-c="NI" aria-pressed="false"><span class="dot">NI</span>북섬</button>
+    <hr>
+    <button type="button" id="btn-cost" data-view="cost" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.6 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5V8M12 16v1.5"/></svg>경비·동선</button>
+    <button type="button" id="btn-check" data-view="check" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg>3월 운영</button>
+    <button type="button" id="btn-sum" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>총정리</button>
+  </nav>
+
+  <div class="map-wrap">
+    <div id="map" role="region" aria-label="여행 지도"></div>
+    <div class="hint" id="hint">국가 핀을 누르면 관광지 핀이 나타나요</div>
+    <div class="legend" aria-hidden="true">
+      <span><i></i>지역 간 큰 동선 (항공)</span>
+      <span><i class="d"></i>지역 내 이동 (수단·시간)</span>
+      <span><i class="w"></i>관광지 내 도보·대중교통</span>
+    </div>
+  </div>
+
+  <aside class="panel" id="panel" aria-live="polite">
+    <div class="sheet-bar"><span id="sheet-hint">위로 밀면 크게 · 아래로 밀면 닫기</span><button type="button" id="sheet-close">지도 크게 보기</button></div>
+    <div class="panel-in" id="panel-in"></div>
+  </aside>
+</div>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2 id="modal-title">여행 총정리</h2>
+      <button type="button" id="copy-btn">텍스트 복사</button>
+      <button type="button" id="close-btn" aria-label="닫기">닫기</button>
+    </div>
+    <div class="modal-body"><pre id="summary-text"></pre></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script>
+// 지도 경계 데이터 (Natural Earth 1:50m, world-atlas에서 추출)
+const REGION = {"type":"FeatureCollection","features":[{"type":"Feature","properties":{"iso":"AU","name":"Australia"},"geometry":{"type":"MultiPolygon","coordinates":[[[[143.179,-11.955],[143.154,-12.075],[143.103,-12.17],[143.1,-12.226],[143.11,-12.304],[143.19,-12.361],[143.254,-12.398],[143.29,-12.499],[143.402,-12.639],[143.398,-12.736],[143.456,-12.856],[143.514,-13.094],[143.528,-13.304],[143.586,-13.443],[143.55,-13.742],[143.589,-13.863],[143.643,-13.964],[143.708,-14.165],[143.755,-14.349],[143.823,-14.401],[143.96,-14.464],[144.108,-14.394],[144.208,-14.302],[144.32,-14.28],[144.475,-14.231],[144.586,-14.354],[144.648,-14.493],[144.914,-14.674],[145.065,-14.792],[145.18,-14.856],[145.288,-14.943],[145.278,-15.03],[145.252,-15.097],[145.278,-15.203],[145.292,-15.327],[145.27,-15.476],[145.35,-15.702],[145.375,-15.88],[145.458,-16.056],[145.45,-16.236],[145.436,-16.306],[145.425,-16.406],[145.49,-16.531],[145.551,-16.625],[145.638,-16.726],[145.756,-16.88],[145.839,-16.91],[145.911,-16.913],[145.9,-17.069],[146.048,-17.38],[146.127,-17.635],[146.073,-17.977],[146.023,-18.175],[146.034,-18.273],[146.224,-18.51],[146.332,-18.554],[146.311,-18.667],[146.296,-18.842],[146.383,-18.977],[146.48,-19.078],[146.588,-19.139],[146.692,-19.187],[146.829,-19.236],[147.002,-19.257],[147.092,-19.333],[147.139,-19.394],[147.279,-19.415],[147.34,-19.403],[147.42,-19.378],[147.47,-19.42],[147.51,-19.474],[147.585,-19.623],[147.744,-19.771],[147.852,-19.795],[147.916,-19.87],[148.003,-19.889],[148.082,-19.899],[148.19,-19.956],[148.366,-20.087],[148.528,-20.109],[148.6,-20.146],[148.759,-20.29],[148.82,-20.366],[148.885,-20.481],[148.806,-20.491],[148.73,-20.469],[148.683,-20.58],[148.788,-20.736],[148.914,-20.845],[149.061,-20.962],[149.205,-21.125],[149.241,-21.25],[149.281,-21.3],[149.328,-21.475],[149.454,-21.578],[149.461,-21.765],[149.526,-22.024],[149.594,-22.258],[149.644,-22.328],[149.706,-22.441],[149.77,-22.427],[149.821,-22.39],[149.922,-22.501],[149.976,-22.55],[150.005,-22.522],[149.943,-22.309],[149.983,-22.184],[150.019,-22.168],[150.077,-22.165],[150.141,-22.265],[150.235,-22.373],[150.404,-22.468],[150.541,-22.559],[150.581,-22.555],[150.566,-22.486],[150.57,-22.383],[150.624,-22.368],[150.674,-22.418],[150.764,-22.576],[150.782,-22.902],[150.782,-23.177],[150.843,-23.458],[150.93,-23.533],[150.987,-23.602],[151.088,-23.696],[151.153,-23.784],[151.236,-23.824],[151.502,-24.012],[151.574,-24.034],[151.689,-24.038],[151.833,-24.123],[151.902,-24.201],[152.057,-24.494],[152.129,-24.597],[152.283,-24.699],[152.352,-24.732],[152.456,-24.802],[152.492,-24.904],[152.503,-24.963],[152.564,-25.072],[152.654,-25.203],[152.791,-25.274],[152.913,-25.432],[152.921,-25.689],[152.985,-25.815],[153.029,-25.871],[153.126,-25.923],[153.165,-25.965],[153.083,-26.303],[153.162,-26.982],[153.119,-27.194],[153.198,-27.404],[153.385,-27.768],[153.428,-27.897],[153.453,-28.048],[153.576,-28.241],[153.569,-28.534],[153.615,-28.673],[153.605,-28.855],[153.461,-29.05],[153.349,-29.291],[153.345,-29.496],[153.273,-29.892],[153.223,-29.999],[153.187,-30.164],[153.032,-30.563],[153.025,-30.72],[153.047,-30.907],[153.021,-31.086],[152.982,-31.209],[152.946,-31.435],[152.787,-31.786],[152.561,-32.046],[152.546,-32.244],[152.517,-32.331],[152.471,-32.438],[152.33,-32.558],[152.247,-32.608],[152.215,-32.678],[152.136,-32.678],[152.136,-32.7],[152.19,-32.721],[152.165,-32.758],[151.956,-32.82],[151.812,-32.902],[151.668,-33.098],[151.607,-33.202],[151.531,-33.301],[151.484,-33.348],[151.463,-33.397],[151.434,-33.522],[151.358,-33.544],[151.293,-33.581],[151.322,-33.699],[151.29,-33.834],[151.279,-33.926],[151.243,-33.985],[151.203,-33.964],[151.167,-33.973],[151.124,-34.006],[151.193,-34.015],[151.232,-34.03],[151.092,-34.162],[150.962,-34.298],[150.926,-34.386],[150.872,-34.499],[150.822,-34.749],[150.782,-34.893],[150.811,-34.994],[150.804,-35.013],[150.775,-35.02],[150.757,-35.008],[150.696,-35.042],[150.681,-35.077],[150.707,-35.12],[150.721,-35.134],[150.714,-35.155],[150.692,-35.178],[150.635,-35.178],[150.566,-35.214],[150.375,-35.584],[150.293,-35.683],[150.195,-35.834],[150.159,-35.971],[150.131,-36.12],[150.095,-36.372],[150.062,-36.551],[149.986,-36.723],[149.961,-36.846],[149.95,-37.08],[149.986,-37.259],[149.961,-37.353],[149.961,-37.443],[149.932,-37.528],[149.81,-37.547],[149.709,-37.617],[149.565,-37.73],[149.482,-37.771],[149.299,-37.803],[148.942,-37.789],[148.262,-37.83],[148.129,-37.856],[147.877,-37.935],[147.632,-38.056],[147.394,-38.219],[146.858,-38.664],[146.437,-38.712],[146.358,-38.712],[146.293,-38.7],[146.217,-38.728],[146.217,-38.783],[146.286,-38.841],[146.336,-38.895],[146.426,-38.82],[146.466,-38.841],[146.48,-38.978],[146.484,-39.065],[146.455,-39.112],[146.401,-39.146],[146.34,-39.124],[146.332,-39.077],[146.253,-38.964],[146.16,-38.865],[146.07,-38.834],[146.019,-38.867],[145.936,-38.901],[145.864,-38.776],[145.792,-38.667],[145.692,-38.655],[145.605,-38.657],[145.537,-38.61],[145.396,-38.535],[145.425,-38.478],[145.461,-38.417],[145.54,-38.395],[145.519,-38.311],[145.476,-38.244],[145.368,-38.226],[145.292,-38.238],[145.249,-38.29],[145.191,-38.384],[144.961,-38.5],[144.846,-38.436],[144.716,-38.341],[144.781,-38.348],[144.91,-38.344],[145.018,-38.259],[145.065,-38.205],[145.119,-38.091],[145.051,-38.011],[144.986,-37.952],[144.892,-37.9],[144.54,-38.077],[144.464,-38.103],[144.396,-38.138],[144.518,-38.167],[144.59,-38.158],[144.666,-38.211],[144.543,-38.283],[144.45,-38.304],[144.327,-38.348],[144.1,-38.462],[143.812,-38.698],[143.686,-38.766],[143.539,-38.822],[143.337,-38.757],[143.226,-38.743],[143.082,-38.646],[142.84,-38.58],[142.614,-38.452],[142.455,-38.386],[142.344,-38.372],[142.189,-38.4],[141.926,-38.283],[141.724,-38.271],[141.595,-38.388],[141.49,-38.379],[141.426,-38.363],[141.213,-38.172],[141.012,-38.077],[140.626,-38.028],[140.389,-37.896],[140.212,-37.643],[139.874,-37.351],[139.784,-37.245],[139.741,-37.141],[139.737,-37.06],[139.784,-36.903],[139.845,-36.749],[139.856,-36.662],[139.73,-36.372],[139.55,-36.096],[139.467,-36.011],[139.244,-35.827],[139.039,-35.69],[138.985,-35.617],[138.97,-35.58],[139.068,-35.598],[139.111,-35.542],[139.179,-35.523],[139.23,-35.598],[139.291,-35.612],[139.291,-35.487],[139.327,-35.426],[139.302,-35.4],[139.284,-35.376],[139.194,-35.348],[139.093,-35.39],[139.017,-35.443],[138.916,-35.488],[138.877,-35.537],[138.772,-35.539],[138.729,-35.551],[138.52,-35.643],[138.391,-35.645],[138.186,-35.613],[138.25,-35.487],[138.333,-35.412],[138.402,-35.325],[138.51,-35.025],[138.492,-34.763],[138.438,-34.657],[138.265,-34.44],[138.186,-34.308],[138.088,-34.169],[138.042,-34.249],[138.013,-34.334],[137.919,-34.456],[137.872,-34.728],[137.692,-35.143],[137.566,-35.148],[137.458,-35.131],[137.271,-35.179],[137.145,-35.237],[137.03,-35.237],[136.965,-35.254],[136.882,-35.24],[137.016,-34.916],[137.127,-34.924],[137.253,-34.912],[137.307,-34.917],[137.39,-34.914],[137.455,-34.765],[137.494,-34.598],[137.469,-34.49],[137.458,-34.379],[137.484,-34.252],[137.494,-34.16],[137.649,-33.858],[137.782,-33.704],[137.934,-33.579],[137.916,-33.461],[137.865,-33.313],[137.851,-33.2],[137.923,-33.166],[137.991,-33.095],[137.912,-32.77],[137.862,-32.674],[137.782,-32.579],[137.782,-32.702],[137.79,-32.824],[137.682,-32.978],[137.538,-33.089],[137.444,-33.193],[137.354,-33.43],[137.239,-33.629],[137.131,-33.704],[137.034,-33.72],[136.936,-33.751],[136.785,-33.829],[136.634,-33.897],[136.526,-33.983],[136.432,-34.03],[136.123,-34.43],[135.979,-34.561],[135.95,-34.615],[135.892,-34.66],[135.903,-34.725],[135.95,-34.766],[135.997,-34.943],[135.968,-34.982],[135.918,-34.962],[135.792,-34.864],[135.712,-34.9],[135.648,-34.94],[135.482,-34.758],[135.41,-34.716],[135.324,-34.643],[135.23,-34.581],[135.19,-34.572],[135.122,-34.586],[135.129,-34.537],[135.176,-34.497],[135.216,-34.487],[135.291,-34.546],[135.378,-34.598],[135.428,-34.601],[135.45,-34.581],[135.367,-34.376],[135.313,-34.195],[135.288,-34.143],[135.219,-33.959],[135.187,-33.907],[135.043,-33.779],[134.888,-33.626],[134.848,-33.445],[134.791,-33.329],[134.719,-33.256],[134.607,-33.19],[134.301,-33.166],[134.175,-32.98],[134.1,-32.749],[134.157,-32.733],[134.226,-32.73],[134.251,-32.659],[134.233,-32.548],[133.93,-32.412],[133.786,-32.268],[133.664,-32.207],[133.552,-32.183],[133.401,-32.188],[133.21,-32.183],[132.757,-31.956],[132.649,-31.949],[132.325,-32.02],[132.213,-32.008],[131.72,-31.697],[131.392,-31.548],[131.284,-31.522],[131.144,-31.496],[131.029,-31.532],[130.95,-31.565],[130.784,-31.603],[130.129,-31.579],[129.567,-31.628],[129.189,-31.661],[128.948,-31.702],[128.545,-31.888],[128.066,-32.067],[127.677,-32.152],[127.321,-32.265],[127.083,-32.298],[126.781,-32.312],[126.136,-32.256],[125.917,-32.298],[125.567,-32.506],[125.463,-32.556],[125.265,-32.614],[124.757,-32.883],[124.523,-32.94],[124.372,-32.959],[124.243,-33.015],[124.127,-33.129],[123.965,-33.447],[123.868,-33.596],[123.649,-33.836],[123.508,-33.916],[123.364,-33.905],[123.206,-33.989],[123.069,-33.9],[122.957,-33.884],[122.777,-33.891],[122.151,-33.992],[122.061,-33.874],[121.946,-33.857],[121.73,-33.862],[121.406,-33.827],[120.815,-33.871],[120.531,-33.919],[120.419,-33.963],[120.211,-33.935],[119.854,-33.975],[119.728,-34.041],[119.635,-34.101],[119.451,-34.369],[119.249,-34.457],[119.08,-34.459],[118.897,-34.48],[118.519,-34.737],[118.137,-34.987],[118.007,-35.013],[117.863,-35.054],[117.676,-35.075],[117.583,-35.098],[117.143,-35.034],[116.866,-35.027],[116.517,-34.989],[116.218,-34.865],[115.988,-34.796],[115.725,-34.527],[115.567,-34.426],[115.279,-34.305],[115.196,-34.308],[115.127,-34.341],[115.009,-34.256],[115.005,-34.145],[114.973,-34.051],[114.976,-33.805],[114.994,-33.515],[115.099,-33.581],[115.181,-33.643],[115.358,-33.64],[115.516,-33.532],[115.606,-33.372],[115.682,-33.193],[115.671,-33.003],[115.617,-32.667],[115.653,-32.596],[115.707,-32.569],[115.725,-32.402],[115.739,-31.888],[115.7,-31.695],[115.455,-31.303],[115.293,-30.961],[115.178,-30.808],[115.077,-30.56],[114.994,-30.216],[114.969,-30.043],[114.944,-29.721],[114.973,-29.539],[114.958,-29.433],[114.857,-29.143],[114.627,-28.873],[114.591,-28.772],[114.591,-28.666],[114.537,-28.543],[114.353,-28.294],[114.166,-28.081],[114.134,-27.977],[114.098,-27.545],[114.029,-27.347],[113.709,-26.848],[113.335,-26.418],[113.23,-26.241],[113.183,-26.182],[113.212,-26.175],[113.252,-26.197],[113.299,-26.241],[113.324,-26.244],[113.345,-26.208],[113.342,-26.126],[113.356,-26.081],[113.389,-26.105],[113.428,-26.197],[113.547,-26.437],[113.583,-26.558],[113.734,-26.595],[113.781,-26.564],[113.835,-26.501],[113.853,-26.333],[113.777,-26.256],[113.705,-26.223],[113.59,-26.098],[113.515,-25.899],[113.396,-25.713],[113.396,-25.647],[113.45,-25.598],[113.54,-25.625],[113.623,-25.732],[113.713,-25.831],[113.698,-26.005],[113.684,-26.052],[113.691,-26.092],[113.723,-26.13],[113.767,-26.159],[113.813,-26.116],[113.853,-26.015],[113.878,-26.027],[113.943,-26.258],[113.993,-26.321],[114.091,-26.394],[114.177,-26.338],[114.217,-26.289],[114.202,-26.126],[114.227,-25.968],[114.213,-25.852],[113.993,-25.545],[113.792,-25.166],[113.669,-24.977],[113.569,-24.692],[113.504,-24.595],[113.417,-24.435],[113.414,-24.255],[113.421,-24.132],[113.489,-23.869],[113.554,-23.732],[113.756,-23.418],[113.767,-23.283],[113.767,-23.18],[113.795,-23.024],[113.795,-22.915],[113.767,-22.812],[113.684,-22.639],[113.795,-22.331],[113.957,-21.939],[114.022,-21.882],[114.123,-21.828],[114.141,-21.909],[114.094,-22.182],[114.163,-22.323],[114.141,-22.482],[114.206,-22.456],[114.303,-22.425],[114.379,-22.342],[114.418,-22.262],[114.602,-21.942],[114.71,-21.823],[114.857,-21.736],[115.163,-21.63],[115.455,-21.491],[115.595,-21.357],[115.772,-21.243],[115.894,-21.116],[116.009,-21.031],[116.607,-20.713],[116.708,-20.654],[116.837,-20.647],[116.996,-20.658],[117.14,-20.64],[117.295,-20.713],[117.406,-20.722],[117.683,-20.642],[117.831,-20.573],[118.087,-20.418],[118.198,-20.375],[118.457,-20.326],[118.753,-20.262],[119.105,-19.995],[119.357,-20.012],[119.584,-20.038],[119.768,-19.958],[120.196,-19.91],[120.434,-19.842],[120.88,-19.665],[120.999,-19.604],[121.179,-19.477],[121.337,-19.319],[121.492,-19.106],[121.589,-18.915],[121.629,-18.816],[121.723,-18.66],[121.784,-18.536],[121.834,-18.477],[122.007,-18.394],[122.263,-18.16],[122.345,-18.111],[122.36,-18.036],[122.306,-17.995],[122.237,-17.969],[122.191,-17.72],[122.147,-17.549],[122.144,-17.429],[122.162,-17.314],[122.263,-17.135],[122.331,-17.059],[122.432,-16.971],[122.522,-16.943],[122.597,-16.865],[122.72,-16.788],[122.774,-16.71],[122.849,-16.552],[122.918,-16.432],[122.972,-16.438],[123.073,-16.715],[123.141,-16.863],[123.267,-17.037],[123.382,-17.293],[123.479,-17.41],[123.526,-17.486],[123.562,-17.521],[123.573,-17.472],[123.562,-17.415],[123.609,-17.221],[123.587,-17.083],[123.595,-17.03],[123.616,-17.009],[123.663,-17.023],[123.753,-17.099],[123.8,-17.127],[123.832,-17.122],[123.829,-16.997],[123.875,-16.918],[123.857,-16.865],[123.778,-16.868],[123.746,-16.8],[123.681,-16.724],[123.605,-16.668],[123.519,-16.54],[123.49,-16.491],[123.526,-16.467],[123.58,-16.471],[123.627,-16.417],[123.645,-16.344],[123.605,-16.224],[123.649,-16.181],[123.728,-16.193],[123.857,-16.382],[123.915,-16.363],[123.962,-16.287],[124.045,-16.266],[124.131,-16.28],[124.185,-16.333],[124.3,-16.389],[124.451,-16.382],[124.531,-16.396],[124.693,-16.386],[124.772,-16.403],[124.757,-16.373],[124.667,-16.339],[124.57,-16.332],[124.455,-16.335],[124.405,-16.299],[124.387,-16.203],[124.415,-16.134],[124.433,-16.104],[124.509,-16.116],[124.577,-16.113],[124.585,-16.021],[124.61,-15.938],[124.649,-15.87],[124.649,-15.806],[124.606,-15.823],[124.505,-15.972],[124.455,-15.851],[124.383,-15.759],[124.397,-15.625],[124.441,-15.493],[124.505,-15.476],[124.563,-15.497],[124.646,-15.419],[124.693,-15.36],[124.682,-15.311],[124.693,-15.274],[124.75,-15.285],[124.973,-15.405],[125.017,-15.467],[125.063,-15.443],[125.078,-15.375],[125.074,-15.307],[125.024,-15.316],[124.909,-15.311],[124.883,-15.273],[124.894,-15.24],[124.84,-15.16],[124.916,-15.11],[124.977,-15.106],[125.024,-15.071],[125.024,-15.024],[125.038,-15.004],[125.074,-15.033],[125.189,-15.045],[125.301,-15.106],[125.355,-15.12],[125.377,-15.087],[125.384,-15.016],[125.243,-14.945],[125.24,-14.875],[125.179,-14.794],[125.179,-14.715],[125.265,-14.648],[125.283,-14.584],[125.337,-14.557],[125.434,-14.557],[125.503,-14.502],[125.578,-14.483],[125.6,-14.361],[125.596,-14.278],[125.629,-14.257],[125.704,-14.292],[125.683,-14.387],[125.683,-14.479],[125.661,-14.53],[125.69,-14.526],[125.708,-14.505],[125.74,-14.445],[125.819,-14.469],[125.841,-14.533],[125.852,-14.597],[125.891,-14.618],[125.945,-14.521],[126.021,-14.495],[126.017,-14.372],[126.046,-14.283],[126.053,-14.217],[126.1,-14.184],[126.111,-14.115],[126.075,-14.066],[126.053,-13.978],[126.118,-13.959],[126.183,-14.002],[126.23,-14.113],[126.259,-14.163],[126.298,-14.136],[126.323,-14.063],[126.403,-14.019],[126.482,-14.078],[126.568,-14.162],[126.68,-14.089],[126.781,-13.955],[126.763,-13.874],[126.777,-13.788],[126.903,-13.743],[127.007,-13.776],[127.097,-13.867],[127.292,-13.934],[127.457,-14.031],[127.529,-14.094],[127.673,-14.195],[127.763,-14.299],[127.886,-14.485],[128.181,-14.712],[128.199,-14.752],[128.159,-14.827],[128.123,-14.924],[128.08,-15.089],[128.069,-15.33],[128.113,-15.313],[128.156,-15.226],[128.203,-15.243],[128.253,-15.299],[128.26,-15.245],[128.228,-15.214],[128.174,-15.103],[128.174,-15.044],[128.217,-14.995],[128.285,-14.939],[128.357,-14.901],[128.404,-14.87],[128.411,-14.828],[128.476,-14.788],[128.577,-14.774],[128.635,-14.781],[129.059,-14.884],[129.164,-14.988],[129.175,-15.115],[129.214,-15.16],[129.239,-15.08],[129.232,-14.906],[129.268,-14.872],[129.38,-14.898],[129.459,-14.932],[129.567,-15.047],[129.589,-15.103],[129.635,-15.139],[129.65,-15.087],[129.628,-15.012],[129.614,-14.926],[129.635,-14.851],[129.765,-14.846],[129.848,-14.828],[129.808,-14.801],[129.754,-14.79],[129.664,-14.721],[129.603,-14.648],[129.7,-14.575],[129.697,-14.557],[129.607,-14.559],[129.484,-14.49],[129.38,-14.393],[129.459,-14.214],[129.621,-14.038],[129.711,-13.979],[129.718,-13.92],[129.761,-13.813],[129.79,-13.721],[129.797,-13.648],[129.837,-13.573],[129.938,-13.502],[130.071,-13.476],[130.136,-13.448],[130.201,-13.382],[130.258,-13.302],[130.136,-13.146],[130.147,-13.059],[130.168,-12.957],[130.32,-12.882],[130.399,-12.688],[130.453,-12.658],[130.572,-12.664],[130.618,-12.646],[130.611,-12.492],[130.622,-12.431],[130.672,-12.407],[130.737,-12.427],[130.777,-12.495],[130.867,-12.558],[130.899,-12.523],[130.885,-12.455],[130.874,-12.367],[130.957,-12.348],[131.025,-12.342],[131.029,-12.271],[131.018,-12.214],[131.047,-12.19],[131.22,-12.177],[131.266,-12.118],[131.292,-12.068],[131.313,-12.096],[131.342,-12.21],[131.439,-12.276],[131.727,-12.278],[131.889,-12.231],[131.958,-12.259],[132.066,-12.282],[132.181,-12.228],[132.253,-12.186],[132.372,-12.24],[132.411,-12.295],[132.44,-12.176],[132.512,-12.134],[132.584,-12.11],[132.678,-12.131],[132.714,-12.124],[132.631,-12.035],[132.634,-11.955],[132.631,-11.835],[132.645,-11.728],[132.674,-11.65],[132.476,-11.492],[132.278,-11.467],[132.134,-11.5],[132.073,-11.474],[131.943,-11.349],[131.821,-11.302],[131.814,-11.271],[131.961,-11.181],[132.019,-11.197],[132.105,-11.282],[132.156,-11.311],[132.199,-11.304],[132.224,-11.238],[132.264,-11.204],[132.336,-11.224],[132.559,-11.367],[132.681,-11.506],[132.746,-11.469],[132.858,-11.391],[132.962,-11.407],[133.023,-11.454],[133.113,-11.622],[133.185,-11.705],[133.358,-11.728],[133.444,-11.761],[133.534,-11.816],[133.653,-11.811],[133.905,-11.832],[134.139,-11.94],[134.236,-12.007],[134.352,-12.026],[134.416,-12.052],[134.539,-12.061],[134.73,-11.985],[134.816,-12.054],[134.856,-12.103],[135.028,-12.193],[135.219,-12.221],[135.352,-12.129],[135.55,-12.061],[135.687,-11.957],[135.788,-11.907],[135.885,-11.822],[135.921,-11.825],[135.842,-11.905],[135.835,-11.95],[135.896,-11.969],[135.889,-11.993],[135.806,-12.054],[135.702,-12.151],[135.705,-12.21],[135.745,-12.242],[135.792,-12.228],[135.856,-12.179],[135.939,-12.151],[136.008,-12.191],[136.033,-12.33],[136.083,-12.422],[136.191,-12.434],[136.26,-12.434],[136.328,-12.306],[136.292,-12.197],[136.249,-12.172],[136.27,-12.132],[136.443,-11.952],[136.54,-11.957],[136.609,-12.134],[136.72,-12.226],[136.836,-12.219],[136.897,-12.243],[136.947,-12.349],[136.537,-12.785],[136.519,-12.834],[136.573,-12.912],[136.594,-13.004],[136.461,-13.226],[136.411,-13.236],[136.364,-13.176],[136.296,-13.137],[136.231,-13.165],[136.166,-13.181],[135.928,-13.304],[135.928,-13.622],[135.99,-13.811],[135.954,-13.934],[135.885,-14.153],[135.806,-14.235],[135.745,-14.287],[135.54,-14.585],[135.475,-14.656],[135.406,-14.759],[135.428,-14.856],[135.453,-14.924],[135.532,-15],[135.831,-15.16],[135.968,-15.271],[136.206,-15.403],[136.26,-15.495],[136.292,-15.57],[136.461,-15.655],[136.584,-15.707],[136.62,-15.693],[136.645,-15.675],[136.674,-15.675],[136.706,-15.686],[136.699,-15.752],[136.688,-15.788],[136.699,-15.835],[136.785,-15.894],[136.922,-15.892],[137.001,-15.879],[137.091,-15.941],[137.17,-15.983],[137.3,-16.066],[137.527,-16.167],[137.703,-16.233],[137.912,-16.476],[138.07,-16.616],[138.247,-16.719],[138.506,-16.79],[138.625,-16.778],[138.819,-16.861],[139.01,-16.899],[139.111,-17.014],[139.143,-17.101],[139.154,-17.168],[139.248,-17.328],[139.442,-17.38],[139.69,-17.54],[139.896,-17.611],[139.946,-17.653],[140.036,-17.703],[140.209,-17.705],[140.511,-17.625],[140.648,-17.543],[140.832,-17.415],[140.914,-17.193],[140.965,-17.014],[141.22,-16.646],[141.292,-16.464],[141.357,-16.221],[141.411,-16.07],[141.393,-15.905],[141.451,-15.606],[141.58,-15.195],[141.627,-15.057],[141.602,-14.853],[141.523,-14.471],[141.559,-14.337],[141.595,-14.153],[141.537,-14.019],[141.48,-13.927],[141.472,-13.797],[141.534,-13.554],[141.588,-13.426],[141.645,-13.259],[141.613,-12.943],[141.735,-12.834],[141.782,-12.778],[141.876,-12.778],[141.919,-12.802],[141.93,-12.74],[141.894,-12.681],[141.879,-12.613],[141.85,-12.578],[141.793,-12.566],[141.746,-12.53],[141.678,-12.492],[141.688,-12.351],[141.807,-12.08],[141.872,-11.976],[141.912,-12.019],[141.962,-12.054],[141.969,-11.976],[141.951,-11.896],[142.041,-11.632],[142.138,-11.273],[142.167,-10.947],[142.326,-10.884],[142.408,-10.803],[142.455,-10.707],[142.545,-10.707],[142.606,-10.749],[142.567,-10.82],[142.552,-10.874],[142.722,-11.011],[142.779,-11.115],[142.804,-11.214],[142.837,-11.308],[142.851,-11.433],[142.851,-11.632],[142.873,-11.822],[142.934,-11.881],[142.988,-11.919],[143.067,-11.924],[143.179,-11.955]]],[[[153.079,-25.751],[153.054,-25.779],[153.007,-25.729],[152.978,-25.552],[153,-25.449],[153.05,-25.354],[153.061,-25.302],[153.039,-25.194],[153.191,-25.071],[153.227,-25.007],[153.241,-24.923],[153.187,-24.833],[153.144,-24.816],[153.18,-24.765],[153.223,-24.739],[153.255,-24.729],[153.281,-24.737],[153.299,-24.914],[153.36,-24.977],[153.349,-25.064],[153.14,-25.513],[153.083,-25.682],[153.079,-25.751]]],[[[139.507,-16.573],[139.431,-16.662],[139.392,-16.649],[139.356,-16.696],[139.284,-16.719],[139.24,-16.719],[139.161,-16.741],[139.147,-16.714],[139.161,-16.625],[139.23,-16.528],[139.294,-16.467],[139.46,-16.439],[139.59,-16.396],[139.604,-16.403],[139.698,-16.516],[139.561,-16.53],[139.507,-16.573]]],[[[136.713,-13.804],[136.756,-13.846],[136.803,-13.842],[136.846,-13.75],[136.872,-13.764],[136.89,-13.787],[136.904,-13.827],[136.843,-13.896],[136.814,-13.906],[136.789,-13.946],[136.746,-14.073],[136.749,-14.115],[136.789,-14.158],[136.886,-14.196],[136.933,-14.179],[136.951,-14.184],[136.933,-14.247],[136.893,-14.294],[136.764,-14.273],[136.648,-14.28],[136.461,-14.235],[136.364,-14.229],[136.335,-14.212],[136.393,-14.176],[136.429,-14.127],[136.411,-14.011],[136.425,-13.865],[136.533,-13.794],[136.584,-13.721],[136.656,-13.676],[136.702,-13.681],[136.695,-13.726],[136.713,-13.804]]],[[[130.46,-11.679],[130.543,-11.704],[130.579,-11.736],[130.604,-11.773],[130.608,-11.816],[130.503,-11.835],[130.316,-11.771],[130.132,-11.825],[130.078,-11.825],[130.042,-11.787],[130.071,-11.681],[130.14,-11.697],[130.197,-11.658],[130.186,-11.542],[130.154,-11.478],[130.251,-11.36],[130.294,-11.337],[130.338,-11.337],[130.377,-11.421],[130.384,-11.509],[130.431,-11.592],[130.46,-11.679]]],[[[130.618,-11.375],[130.752,-11.384],[130.914,-11.309],[130.989,-11.341],[131.022,-11.334],[131.14,-11.263],[131.216,-11.242],[131.27,-11.19],[131.32,-11.247],[131.436,-11.313],[131.475,-11.382],[131.522,-11.415],[131.54,-11.436],[131.468,-11.509],[131.457,-11.587],[131.382,-11.582],[131.292,-11.71],[130.95,-11.926],[130.644,-11.742],[130.51,-11.618],[130.424,-11.447],[130.406,-11.304],[130.37,-11.216],[130.384,-11.191],[130.402,-11.181],[130.428,-11.183],[130.518,-11.28],[130.561,-11.306],[130.618,-11.375]]],[[[113.183,-26.053],[113.158,-26.095],[112.964,-25.782],[112.91,-25.569],[112.946,-25.531],[112.982,-25.52],[113.097,-25.815],[113.133,-25.883],[113.133,-25.953],[113.147,-25.973],[113.183,-26.053]]],[[[137.595,-35.738],[137.836,-35.763],[137.93,-35.726],[138.045,-35.756],[138.124,-35.853],[138.067,-35.9],[138.013,-35.907],[137.836,-35.867],[137.671,-35.898],[137.624,-35.938],[137.592,-36.027],[137.448,-36.075],[137.383,-36.021],[137.21,-35.983],[137.149,-36.039],[137.026,-36.023],[136.911,-36.047],[136.756,-36.034],[136.591,-35.935],[136.54,-35.89],[136.58,-35.808],[136.638,-35.749],[137.091,-35.664],[137.332,-35.593],[137.53,-35.605],[137.584,-35.62],[137.635,-35.657],[137.599,-35.723],[137.595,-35.738]]],[[[145.486,-38.355],[145.335,-38.421],[145.281,-38.391],[145.285,-38.341],[145.296,-38.318],[145.425,-38.315],[145.486,-38.355]]],[[[145.314,-38.49],[145.35,-38.539],[145.357,-38.558],[145.27,-38.52],[145.13,-38.528],[145.216,-38.459],[145.288,-38.473],[145.314,-38.49]]],[[[149.043,-20.292],[149.022,-20.302],[148.986,-20.302],[148.939,-20.283],[148.982,-20.154],[149.004,-20.222],[149.047,-20.278],[149.043,-20.292]]],[[[148.935,-20.149],[148.914,-20.154],[148.888,-20.144],[148.906,-20.102],[148.932,-20.069],[148.968,-20.045],[148.957,-20.135],[148.935,-20.149]]],[[[151.146,-23.491],[151.182,-23.517],[151.211,-23.514],[151.239,-23.529],[151.229,-23.595],[151.275,-23.668],[151.297,-23.72],[151.261,-23.762],[151.239,-23.776],[151.185,-23.741],[151.034,-23.531],[151.059,-23.46],[151.146,-23.491]]],[[[150.516,-22.323],[150.487,-22.324],[150.462,-22.307],[150.483,-22.267],[150.487,-22.212],[150.523,-22.229],[150.548,-22.307],[150.516,-22.323]]],[[[149.929,-22.192],[149.893,-22.224],[149.871,-22.151],[149.875,-22.074],[149.911,-22.048],[149.929,-22.149],[149.929,-22.192]]],[[[153.54,-27.437],[153.453,-27.711],[153.428,-27.706],[153.396,-27.664],[153.399,-27.506],[153.435,-27.406],[153.522,-27.423],[153.54,-27.437]]],[[[153.443,-27.315],[153.421,-27.331],[153.378,-27.236],[153.363,-27.138],[153.381,-27.05],[153.432,-27.031],[153.468,-27.038],[153.428,-27.201],[153.443,-27.315]]],[[[142.275,-10.705],[142.192,-10.763],[142.138,-10.731],[142.124,-10.669],[142.131,-10.641],[142.2,-10.592],[142.275,-10.705]]],[[[142.34,-10.191],[142.279,-10.254],[142.218,-10.235],[142.196,-10.2],[142.218,-10.15],[142.3,-10.141],[142.34,-10.191]]],[[[142.167,-10.153],[142.142,-10.181],[142.099,-10.122],[142.149,-10.053],[142.192,-10.086],[142.167,-10.153]]],[[[146.278,-18.231],[146.3,-18.326],[146.343,-18.399],[146.325,-18.448],[146.3,-18.484],[146.235,-18.451],[146.192,-18.363],[146.116,-18.292],[146.098,-18.252],[146.188,-18.255],[146.232,-18.241],[146.25,-18.226],[146.278,-18.231]]],[[[136.598,-11.379],[136.526,-11.44],[136.522,-11.394],[136.558,-11.358],[136.648,-11.212],[136.688,-11.177],[136.71,-11.158],[136.728,-11.105],[136.731,-11.025],[136.782,-11.013],[136.742,-11.195],[136.598,-11.379]]],[[[136.339,-11.603],[136.18,-11.677],[136.267,-11.577],[136.45,-11.487],[136.479,-11.466],[136.472,-11.509],[136.378,-11.584],[136.339,-11.603]]],[[[137.095,-15.778],[137.052,-15.825],[136.998,-15.776],[136.987,-15.726],[136.944,-15.712],[136.965,-15.665],[136.987,-15.653],[137.008,-15.596],[137.066,-15.663],[137.07,-15.738],[137.095,-15.778]]],[[[136.864,-15.62],[136.846,-15.627],[136.846,-15.544],[136.875,-15.502],[136.89,-15.589],[136.864,-15.62]]],[[[136.591,-15.629],[136.53,-15.632],[136.515,-15.627],[136.504,-15.583],[136.522,-15.544],[136.587,-15.533],[136.612,-15.544],[136.591,-15.629]]],[[[139.46,-17.115],[139.42,-17.132],[139.41,-17.09],[139.46,-17.049],[139.492,-16.99],[139.561,-17.042],[139.572,-17.094],[139.46,-17.115]]],[[[136.238,-13.825],[136.213,-13.835],[136.123,-13.816],[136.123,-13.78],[136.134,-13.754],[136.159,-13.736],[136.216,-13.665],[136.256,-13.707],[136.274,-13.792],[136.238,-13.825]]],[[[132.595,-11.302],[132.573,-11.318],[132.494,-11.164],[132.516,-11.117],[132.483,-11.037],[132.537,-11.028],[132.58,-10.969],[132.595,-10.997],[132.598,-11.106],[132.631,-11.169],[132.595,-11.302]]],[[[125.2,-14.58],[125.135,-14.643],[125.092,-14.592],[125.117,-14.492],[125.161,-14.457],[125.197,-14.474],[125.193,-14.552],[125.2,-14.58]]],[[[124.599,-15.401],[124.559,-15.431],[124.523,-15.422],[124.523,-15.382],[124.484,-15.34],[124.505,-15.292],[124.52,-15.268],[124.552,-15.271],[124.563,-15.311],[124.606,-15.356],[124.599,-15.401]]],[[[115.448,-20.788],[115.387,-20.866],[115.318,-20.851],[115.307,-20.811],[115.354,-20.746],[115.433,-20.668],[115.459,-20.717],[115.448,-20.788]]],[[[145.044,-40.787],[145.159,-40.79],[145.224,-40.766],[145.281,-40.769],[145.35,-40.827],[145.429,-40.858],[145.486,-40.853],[145.533,-40.863],[145.576,-40.905],[145.684,-40.94],[145.735,-40.962],[145.774,-40.997],[145.821,-41.025],[146.113,-41.118],[146.318,-41.163],[146.574,-41.143],[146.649,-41.117],[146.725,-41.078],[146.786,-41.113],[146.847,-41.169],[146.836,-41.11],[146.858,-41.058],[146.919,-41.018],[146.991,-40.992],[147.106,-40.995],[147.218,-40.983],[147.268,-40.96],[147.319,-40.957],[147.387,-40.986],[147.456,-41.002],[147.502,-40.964],[147.578,-40.875],[147.621,-40.844],[147.819,-40.872],[147.873,-40.872],[147.97,-40.78],[148.032,-40.782],[148.215,-40.854],[148.294,-40.946],[148.284,-41.115],[148.291,-41.174],[148.305,-41.233],[148.312,-41.349],[148.291,-41.466],[148.287,-41.556],[148.298,-41.646],[148.287,-41.816],[148.316,-41.927],[148.302,-42.004],[148.302,-42.04],[148.327,-42.073],[148.341,-42.111],[148.33,-42.16],[148.341,-42.216],[148.33,-42.262],[148.291,-42.255],[148.276,-42.219],[148.284,-42.174],[148.276,-42.136],[148.255,-42.103],[148.183,-42.064],[148.204,-42.042],[148.24,-42.021],[148.215,-41.971],[148.168,-42.012],[148.14,-42.07],[148.158,-42.089],[148.129,-42.104],[148.068,-42.17],[148.024,-42.259],[148.006,-42.346],[148.01,-42.436],[147.974,-42.505],[147.924,-42.573],[147.913,-42.658],[147.916,-42.816],[147.956,-42.96],[147.981,-43.156],[147.945,-43.182],[147.837,-43.195],[147.787,-43.221],[147.7,-43.122],[147.646,-43.021],[147.686,-42.979],[147.772,-43.004],[147.801,-42.981],[147.808,-42.953],[147.801,-42.927],[147.693,-42.872],[147.574,-42.846],[147.535,-42.879],[147.549,-42.974],[147.538,-42.997],[147.452,-43.033],[147.409,-42.894],[147.297,-42.79],[147.301,-42.84],[147.348,-42.927],[147.344,-42.964],[147.326,-43.014],[147.279,-43.031],[147.261,-43.071],[147.261,-43.127],[147.243,-43.215],[147.171,-43.255],[146.998,-43.156],[146.984,-43.189],[146.988,-43.219],[147.078,-43.276],[147.034,-43.32],[147.006,-43.37],[146.955,-43.502],[146.872,-43.613],[146.833,-43.62],[146.7,-43.603],[146.548,-43.509],[146.412,-43.519],[146.188,-43.512],[146.044,-43.547],[146.012,-43.445],[145.983,-43.408],[145.994,-43.377],[146.109,-43.354],[146.228,-43.356],[146.206,-43.316],[146.178,-43.302],[146.124,-43.311],[145.976,-43.278],[145.872,-43.292],[145.803,-43.243],[145.681,-43.077],[145.609,-42.998],[145.566,-42.967],[145.519,-42.952],[145.486,-42.927],[145.267,-42.544],[145.238,-42.455],[145.198,-42.231],[145.371,-42.339],[145.436,-42.406],[145.468,-42.493],[145.526,-42.387],[145.515,-42.354],[145.36,-42.228],[145.339,-42.191],[145.332,-42.148],[145.296,-42.191],[145.234,-42.196],[145.26,-42.108],[145.238,-42.019],[145.054,-41.827],[144.914,-41.644],[144.777,-41.419],[144.766,-41.391],[144.763,-41.342],[144.698,-41.191],[144.662,-41.078],[144.648,-40.981],[144.709,-40.783],[144.72,-40.672],[144.817,-40.723],[145.044,-40.787]]],[[[143.928,-40.117],[143.899,-40.12],[143.877,-40.065],[143.888,-39.983],[143.838,-39.905],[143.866,-39.825],[143.863,-39.738],[143.881,-39.7],[143.938,-39.658],[143.949,-39.584],[144,-39.58],[144.09,-39.638],[144.122,-39.785],[144.108,-39.874],[144.14,-39.953],[144.111,-40.023],[144.036,-40.078],[143.928,-40.117]]],[[[147.999,-39.757],[148.179,-39.938],[148.269,-39.967],[148.298,-39.986],[148.291,-40.065],[148.251,-40.099],[148.323,-40.144],[148.312,-40.174],[148.298,-40.172],[148.212,-40.233],[148.107,-40.263],[148.075,-40.242],[148.046,-40.212],[148.024,-40.172],[147.891,-40.014],[147.906,-39.971],[147.877,-39.905],[147.812,-39.91],[147.769,-39.87],[147.841,-39.832],[147.934,-39.726],[147.999,-39.757]]],[[[147.355,-43.398],[147.308,-43.5],[147.232,-43.483],[147.153,-43.5],[147.106,-43.431],[147.106,-43.413],[147.164,-43.431],[147.186,-43.408],[147.2,-43.379],[147.218,-43.372],[147.232,-43.33],[147.283,-43.28],[147.312,-43.28],[147.344,-43.346],[147.355,-43.398]]],[[[148.104,-42.71],[148.05,-42.719],[148.028,-42.715],[148.032,-42.663],[148.024,-42.641],[148.071,-42.594],[148.143,-42.617],[148.168,-42.651],[148.1,-42.681],[148.104,-42.71]]],[[[147.434,-43.241],[147.373,-43.241],[147.348,-43.233],[147.337,-43.182],[147.297,-43.162],[147.319,-43.146],[147.326,-43.115],[147.351,-43.08],[147.398,-43.118],[147.434,-43.241]]],[[[144.784,-40.507],[144.748,-40.589],[144.709,-40.485],[144.752,-40.471],[144.784,-40.434],[144.792,-40.44],[144.784,-40.507]]],[[[148.327,-40.308],[148.42,-40.367],[148.474,-40.433],[148.402,-40.486],[148.352,-40.497],[148.32,-40.434],[148.215,-40.457],[148.104,-40.452],[148.021,-40.405],[148.01,-40.381],[148.06,-40.356],[148.197,-40.358],[148.327,-40.308]]],[[[148.237,-40.516],[148.186,-40.592],[148.125,-40.544],[148.118,-40.521],[148.194,-40.504],[148.219,-40.506],[148.237,-40.516]]],[[[158.879,-54.71],[158.846,-54.749],[158.835,-54.704],[158.897,-54.506],[158.958,-54.472],[158.947,-54.576],[158.879,-54.71]]]]}},{"type":"Feature","properties":{"iso":"SI","name":"New Zealand South Island"},"geometry":{"type":"MultiPolygon","coordinates":[[[[173.117,-41.28],[173.232,-41.285],[173.336,-41.21],[173.448,-41.151],[173.563,-41.103],[173.74,-40.988],[173.783,-40.973],[173.898,-40.95],[173.948,-40.924],[174.002,-40.917],[173.952,-40.985],[173.891,-41.007],[173.88,-41.032],[173.916,-41.07],[173.862,-41.124],[173.862,-41.191],[173.797,-41.271],[173.898,-41.24],[173.934,-41.188],[173.916,-41.158],[173.959,-41.099],[174.024,-41.071],[173.999,-41.028],[173.999,-40.993],[174.082,-41.006],[174.121,-41.006],[174.154,-40.992],[174.211,-40.985],[174.226,-41.025],[174.301,-41.019],[174.272,-41.068],[174.215,-41.125],[174.2,-41.16],[174.103,-41.217],[174.038,-41.242],[174.139,-41.249],[174.283,-41.172],[174.37,-41.104],[174.366,-41.188],[174.298,-41.264],[174.236,-41.313],[174.168,-41.327],[174.103,-41.367],[174.071,-41.429],[174.074,-41.472],[174.092,-41.505],[174.161,-41.561],[174.085,-41.67],[174.172,-41.657],[174.218,-41.677],[174.283,-41.74],[174.244,-41.813],[174.215,-41.851],[174.046,-42.004],[173.974,-42.08],[173.887,-42.13],[173.891,-42.212],[173.84,-42.271],[173.588,-42.474],[173.545,-42.518],[173.347,-42.84],[173.221,-42.976],[173.149,-43.023],[173.074,-43.061],[172.89,-43.123],[172.807,-43.198],[172.717,-43.259],[172.624,-43.273],[172.627,-43.299],[172.688,-43.314],[172.735,-43.354],[172.699,-43.399],[172.631,-43.427],[172.562,-43.436],[172.526,-43.465],[172.692,-43.445],[172.739,-43.467],[172.75,-43.518],[172.768,-43.563],[172.807,-43.622],[172.948,-43.658],[173.074,-43.675],[173.099,-43.703],[173.117,-43.797],[173.095,-43.844],[173.066,-43.875],[173.023,-43.886],[172.922,-43.891],[172.818,-43.87],[172.75,-43.813],[172.555,-43.832],[172.501,-43.844],[172.476,-43.833],[172.584,-43.773],[172.526,-43.74],[172.48,-43.726],[172.429,-43.747],[172.397,-43.778],[172.386,-43.83],[172.35,-43.86],[172.296,-43.868],[172.22,-43.825],[172.145,-43.764],[172.037,-43.702],[172.051,-43.74],[172.138,-43.833],[172.181,-43.896],[172.08,-43.946],[171.979,-43.984],[171.889,-44.007],[171.81,-44.042],[171.713,-44.097],[171.659,-44.116],[171.518,-44.118],[171.443,-44.136],[171.418,-44.208],[171.364,-44.255],[171.241,-44.264],[171.284,-44.278],[171.313,-44.302],[171.23,-44.521],[171.212,-44.613],[171.198,-44.767],[171.148,-44.912],[171,-44.912],[171.022,-44.938],[171.133,-44.977],[171.112,-45.04],[170.989,-45.151],[170.939,-45.217],[170.888,-45.373],[170.816,-45.519],[170.701,-45.684],[170.701,-45.714],[170.741,-45.755],[170.788,-45.792],[170.791,-45.844],[170.777,-45.872],[170.723,-45.878],[170.676,-45.896],[170.42,-45.941],[170.334,-45.991],[170.266,-46.083],[170.186,-46.161],[169.92,-46.335],[169.761,-46.479],[169.729,-46.521],[169.686,-46.552],[169.344,-46.62],[169.099,-46.63],[168.966,-46.613],[168.836,-46.578],[168.768,-46.566],[168.631,-46.587],[168.573,-46.611],[168.465,-46.588],[168.383,-46.606],[168.357,-46.588],[168.325,-46.545],[168.343,-46.49],[168.321,-46.448],[168.267,-46.418],[168.231,-46.385],[168.188,-46.363],[168.077,-46.352],[167.9,-46.368],[167.843,-46.366],[167.72,-46.227],[167.681,-46.193],[167.54,-46.149],[167.49,-46.154],[167.414,-46.229],[167.367,-46.241],[167.101,-46.25],[166.831,-46.226],[166.73,-46.198],[166.712,-46.134],[166.917,-45.957],[166.856,-45.981],[166.73,-46.052],[166.651,-46.042],[166.727,-45.964],[166.734,-45.929],[166.719,-45.889],[166.611,-45.955],[166.493,-45.964],[166.478,-45.903],[166.489,-45.832],[166.514,-45.813],[166.835,-45.774],[166.953,-45.75],[167.004,-45.712],[166.809,-45.7],[166.799,-45.646],[166.824,-45.602],[166.989,-45.531],[166.871,-45.55],[166.734,-45.543],[166.745,-45.469],[166.777,-45.41],[166.921,-45.408],[166.874,-45.368],[166.871,-45.311],[166.91,-45.307],[167.051,-45.384],[167.155,-45.411],[167.112,-45.354],[167.119,-45.318],[167.144,-45.302],[167.231,-45.29],[167.205,-45.28],[167.126,-45.266],[167.033,-45.222],[167.022,-45.177],[167.025,-45.123],[167.126,-45.05],[167.187,-45.094],[167.259,-45.082],[167.205,-45.049],[167.173,-44.997],[167.195,-44.964],[167.411,-44.828],[167.465,-44.958],[167.479,-44.915],[167.483,-44.873],[167.457,-44.839],[167.461,-44.802],[167.486,-44.771],[167.576,-44.741],[167.699,-44.641],[167.789,-44.596],[167.861,-44.625],[167.907,-44.665],[167.9,-44.625],[167.868,-44.592],[167.857,-44.5],[168.019,-44.359],[168.195,-44.224],[168.368,-44.082],[168.458,-44.031],[168.653,-43.972],[168.775,-43.997],[168.807,-43.991],[168.991,-43.891],[169.067,-43.863],[169.135,-43.899],[169.178,-43.913],[169.135,-43.82],[169.171,-43.778],[169.322,-43.702],[169.517,-43.623],[169.661,-43.59],[169.769,-43.538],[169.833,-43.537],[169.823,-43.497],[169.833,-43.458],[169.891,-43.462],[169.909,-43.446],[169.859,-43.425],[170.017,-43.349],[170.104,-43.266],[170.15,-43.247],[170.19,-43.222],[170.24,-43.163],[170.302,-43.144],[170.356,-43.153],[170.395,-43.182],[170.374,-43.134],[170.302,-43.108],[170.381,-43.066],[170.46,-43.038],[170.536,-43.059],[170.611,-43.092],[170.536,-43.04],[170.525,-43.009],[170.615,-42.972],[170.665,-42.962],[170.734,-43.03],[170.726,-42.976],[170.741,-42.927],[170.842,-42.849],[170.971,-42.719],[171.011,-42.764],[171.018,-42.818],[171.011,-42.886],[171.04,-42.861],[171.047,-42.802],[171.029,-42.696],[171.191,-42.5],[171.22,-42.479],[171.256,-42.465],[171.313,-42.46],[171.295,-42.431],[171.252,-42.401],[171.295,-42.302],[171.324,-42.189],[171.36,-42.08],[171.421,-41.972],[171.486,-41.795],[171.536,-41.757],[171.673,-41.745],[171.731,-41.719],[171.832,-41.655],[171.947,-41.538],[172.012,-41.445],[172.094,-41.202],[172.141,-40.946],[172.274,-40.759],[172.469,-40.622],[172.642,-40.518],[172.71,-40.497],[172.829,-40.49],[172.944,-40.519],[172.732,-40.544],[172.71,-40.606],[172.703,-40.667],[172.728,-40.724],[172.768,-40.773],[172.868,-40.82],[172.987,-40.848],[173.041,-40.953],[173.052,-41.078],[173.07,-41.186],[173.117,-41.28]]],[[[166.745,-45.656],[166.741,-45.705],[166.73,-45.729],[166.694,-45.729],[166.644,-45.724],[166.593,-45.701],[166.557,-45.708],[166.532,-45.7],[166.568,-45.644],[166.687,-45.615],[166.73,-45.639],[166.745,-45.656]]],[[[166.979,-45.179],[167.022,-45.3],[166.932,-45.276],[166.892,-45.241],[166.964,-45.181],[166.979,-45.179]]],[[[168.145,-46.863],[168.145,-46.903],[168.041,-46.887],[168.044,-46.932],[168.127,-46.957],[168.156,-46.988],[168.242,-46.979],[168.26,-47.028],[168.242,-47.069],[168.185,-47.102],[168.015,-47.118],[167.904,-47.18],[167.81,-47.17],[167.785,-47.175],[167.677,-47.243],[167.555,-47.264],[167.522,-47.259],[167.54,-47.2],[167.63,-47.142],[167.63,-47.088],[167.655,-47.045],[167.742,-47.014],[167.742,-46.957],[167.799,-46.906],[167.763,-46.797],[167.785,-46.7],[167.954,-46.694],[168.145,-46.863]]],[[[169.178,-52.498],[169.232,-52.548],[169.128,-52.571],[169.077,-52.552],[169.041,-52.529],[169.023,-52.496],[169.077,-52.5],[169.128,-52.486],[169.178,-52.498]]],[[[166.223,-50.762],[166.244,-50.845],[166.187,-50.847],[166.071,-50.823],[166.039,-50.786],[166.014,-50.777],[165.971,-50.819],[165.906,-50.821],[165.888,-50.807],[165.917,-50.764],[166.075,-50.679],[166.104,-50.573],[166.1,-50.54],[166.226,-50.531],[166.255,-50.543],[166.266,-50.559],[166.259,-50.578],[166.208,-50.613],[166.208,-50.652],[166.219,-50.694],[166.179,-50.715],[166.201,-50.751],[166.223,-50.762]]]]}},{"type":"Feature","properties":{"iso":"NI","name":"New Zealand North Island"},"geometry":{"type":"MultiPolygon","coordinates":[[[[173.916,-40.863],[173.779,-40.922],[173.786,-40.882],[173.812,-40.794],[173.873,-40.749],[173.902,-40.747],[173.963,-40.712],[173.959,-40.787],[173.916,-40.863]]],[[[175.543,-36.28],[175.55,-36.334],[175.475,-36.315],[175.446,-36.273],[175.36,-36.232],[175.345,-36.218],[175.338,-36.134],[175.381,-36.094],[175.388,-36.077],[175.41,-36.07],[175.446,-36.115],[175.514,-36.178],[175.543,-36.28]]],[[[173.268,-34.935],[173.286,-34.98],[173.34,-34.949],[173.38,-34.897],[173.448,-34.844],[173.437,-34.928],[173.473,-34.947],[173.693,-35.006],[173.74,-35.054],[173.786,-35.068],[173.812,-35.041],[173.844,-35.027],[173.923,-35.058],[174.103,-35.143],[174.118,-35.173],[174.11,-35.216],[174.118,-35.263],[174.143,-35.299],[174.204,-35.308],[174.283,-35.254],[174.319,-35.247],[174.373,-35.325],[174.395,-35.369],[174.384,-35.367],[174.42,-35.41],[174.463,-35.454],[174.542,-35.582],[174.532,-35.627],[174.51,-35.667],[174.582,-35.785],[174.535,-35.794],[174.391,-35.773],[174.395,-35.798],[174.478,-35.884],[174.55,-36.006],[174.604,-36.08],[174.802,-36.31],[174.773,-36.391],[174.776,-36.445],[174.751,-36.49],[174.82,-36.612],[174.776,-36.65],[174.748,-36.775],[174.719,-36.796],[174.722,-36.841],[174.802,-36.853],[174.848,-36.872],[174.892,-36.909],[174.917,-36.865],[174.953,-36.853],[175.046,-36.912],[175.244,-36.971],[175.298,-36.994],[175.327,-37.04],[175.345,-37.157],[175.385,-37.207],[175.46,-37.218],[175.543,-37.202],[175.568,-37.159],[175.55,-37.046],[175.493,-36.865],[175.493,-36.806],[175.5,-36.749],[175.489,-36.69],[175.457,-36.634],[175.428,-36.593],[175.385,-36.556],[175.399,-36.501],[175.46,-36.476],[175.496,-36.523],[175.529,-36.579],[175.68,-36.747],[175.774,-36.735],[175.781,-36.804],[175.842,-36.876],[175.878,-36.957],[175.921,-37.205],[175.99,-37.436],[176.116,-37.539],[176.13,-37.587],[176.054,-37.561],[176.029,-37.577],[176.036,-37.601],[176.108,-37.645],[176.191,-37.667],[176.242,-37.664],[176.292,-37.679],[176.616,-37.83],[176.771,-37.889],[177.163,-37.987],[177.275,-37.994],[177.336,-37.99],[177.455,-37.957],[177.559,-37.898],[177.649,-37.808],[177.728,-37.705],[177.811,-37.657],[177.908,-37.617],[177.959,-37.58],[178.009,-37.554],[178.272,-37.566],[178.362,-37.619],[178.477,-37.66],[178.535,-37.691],[178.517,-37.757],[178.448,-37.855],[178.394,-37.961],[178.348,-38.2],[178.315,-38.445],[178.268,-38.551],[178.182,-38.634],[178.085,-38.693],[177.977,-38.723],[177.934,-38.86],[177.912,-39.021],[177.916,-39.063],[177.952,-39.094],[177.966,-39.143],[177.908,-39.24],[177.876,-39.226],[177.829,-39.145],[177.786,-39.112],[177.656,-39.085],[177.523,-39.073],[177.408,-39.082],[177.296,-39.115],[177.127,-39.186],[177.077,-39.223],[177.03,-39.266],[176.954,-39.367],[176.936,-39.49],[176.94,-39.556],[176.965,-39.605],[177.109,-39.674],[176.969,-39.91],[176.843,-40.158],[176.771,-40.228],[176.688,-40.294],[176.612,-40.441],[176.476,-40.57],[176.386,-40.667],[176.314,-40.769],[176.252,-40.877],[176.119,-41.03],[176.062,-41.131],[175.982,-41.214],[175.838,-41.32],[175.687,-41.412],[175.446,-41.538],[175.381,-41.58],[175.309,-41.611],[175.223,-41.575],[175.205,-41.535],[175.183,-41.448],[175.165,-41.417],[175.054,-41.391],[174.906,-41.433],[174.881,-41.424],[174.874,-41.405],[174.874,-41.278],[174.899,-41.243],[174.866,-41.223],[174.83,-41.231],[174.82,-41.262],[174.841,-41.29],[174.758,-41.325],[174.668,-41.327],[174.643,-41.313],[174.636,-41.29],[174.658,-41.252],[174.686,-41.217],[174.848,-41.059],[175.018,-40.848],[175.162,-40.622],[175.201,-40.506],[175.255,-40.289],[175.212,-40.2],[175.154,-40.115],[175.01,-39.952],[174.812,-39.86],[174.686,-39.848],[174.568,-39.813],[174.456,-39.735],[174.352,-39.643],[174.15,-39.568],[173.934,-39.509],[173.812,-39.426],[173.783,-39.375],[173.765,-39.318],[173.765,-39.266],[173.783,-39.21],[173.804,-39.169],[173.844,-39.139],[174.071,-39.032],[174.312,-38.971],[174.355,-38.973],[174.398,-38.962],[174.46,-38.926],[174.568,-38.842],[174.596,-38.785],[174.618,-38.605],[174.654,-38.428],[174.715,-38.226],[174.809,-38.099],[174.841,-38.023],[174.802,-37.896],[174.838,-37.849],[174.881,-37.82],[174.928,-37.804],[174.845,-37.685],[174.751,-37.504],[174.73,-37.448],[174.744,-37.393],[174.769,-37.339],[174.708,-37.325],[174.672,-37.273],[174.586,-37.098],[174.611,-37.07],[174.661,-37.089],[174.733,-37.216],[174.748,-37.15],[174.805,-37.11],[174.863,-37.089],[174.928,-37.086],[174.784,-36.943],[174.733,-36.95],[174.668,-36.971],[174.6,-36.985],[174.535,-36.973],[174.474,-36.942],[174.445,-36.883],[174.406,-36.768],[174.38,-36.726],[174.19,-36.492],[174.247,-36.485],[174.402,-36.601],[174.431,-36.565],[174.456,-36.511],[174.445,-36.45],[174.409,-36.405],[174.355,-36.376],[174.352,-36.324],[174.395,-36.275],[174.391,-36.24],[174.305,-36.171],[174.269,-36.164],[174.251,-36.195],[174.276,-36.244],[174.254,-36.249],[174.035,-36.122],[173.97,-36.021],[173.916,-35.909],[173.909,-35.954],[173.916,-36.018],[174.002,-36.146],[174.143,-36.289],[174.168,-36.327],[174.146,-36.377],[174.096,-36.391],[174.056,-36.36],[173.992,-36.237],[173.945,-36.176],[173.412,-35.542],[173.48,-35.459],[173.585,-35.388],[173.61,-35.357],[173.628,-35.318],[173.581,-35.313],[173.542,-35.331],[173.495,-35.362],[173.455,-35.4],[173.401,-35.482],[173.376,-35.501],[173.315,-35.443],[173.29,-35.409],[173.29,-35.367],[173.275,-35.339],[173.228,-35.331],[173.16,-35.247],[173.117,-35.206],[173.189,-35.124],[173.192,-35.016],[173.117,-34.903],[173.03,-34.799],[172.861,-34.633],[172.706,-34.456],[172.876,-34.433],[173.045,-34.43],[172.966,-34.535],[173.002,-34.596],[173.056,-34.648],[173.171,-34.806],[173.182,-34.853],[173.239,-34.898],[173.268,-34.935]]]]}}]};
+// 스팟별 사진: Wikimedia Commons 커뮤니티 평가(추천·우수 사진) → 검색 순위 순 (조회수 API는 요청 제한으로 받지 못해 0)
+const SPOT_PHOTOS = {"sydney":[[{"file":"img/spots/sydney-0-1.jpg","title":"Sydney (AU), The Rocks -- 2019 -- 2133.jpg","artist":"Dietmar Rabich","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Sydney_(AU),_The_Rocks_--_2019_--_2133.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/sydney-0-2.jpg","title":"Sydney (AU), Overseas Passenger Terminal, Ruby Princess -- 2019 -- 2134.jpg","artist":"Dietmar Rabich","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Sydney_(AU),_Overseas_Passenger_Terminal,_Ruby_Princess_--_2019_--_2134.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/sydney-0-5.jpg","title":"Sydney (AU), The Rocks, Federal Electrical -- 2019 -- 3562.jpg","artist":"Dietmar Rabich","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Sydney_(AU),_The_Rocks,_Federal_Electrical_--_2019_--_3562.jpg","views":0,"likes":1,"tags":["quality"]}],[{"file":"img/spots/sydney-1-1.jpg","title":"Sydney Harbour Bridge from Circular Quay.jpg","artist":"JJ Harrison (https://www.jjharrison.com.au/)","license":"CC BY-SA 3.0","page":"https://commons.wikimedia.org/wiki/File:Sydney_Harbour_Bridge_from_Circular_Quay.jpg","views":0,"likes":4,"tags":["featured","quality"]},{"file":"img/spots/sydney-1-2.jpg","title":"Circular Quay, 1892.jpg","artist":"unknown. Possibly Henry King or Charles Kerry &amp; Co.","license":"Public domain","page":"https://commons.wikimedia.org/wiki/File:Circular_Quay,_1892.jpg","views":0},{"file":"img/spots/sydney-1-3.jpg","title":"Circular Quay from Sydney Harbour Bridge (2015-02-08).jpg","artist":"Pratyeka","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Circular_Quay_from_Sydney_Harbour_Bridge_(2015-02-08).jpg","views":0}],[{"file":"img/spots/sydney-2-1.jpg","title":"Sydney Opera House - Dec 2008.jpg","artist":"Diliff","license":"CC BY-SA 3.0","page":"https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_-_Dec_2008.jpg","views":0,"likes":4,"tags":["featured","quality"]},{"file":"img/spots/sydney-2-2.jpg","title":"Sydney (AU), Opera House -- 2019 -- 3054.jpg","artist":"Dietmar Rabich","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Sydney_(AU),_Opera_House_--_2019_--_3054.jpg","views":0,"likes":4,"tags":["featured","quality"]},{"file":"img/spots/sydney-2-3.jpg","title":"Sydneyoperahouse at night.jpg","artist":"Thomas Adams","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Sydneyoperahouse_at_night.jpg","views":0,"likes":3,"tags":["featured"]},{"file":"img/spots/sydney-2-4.jpg","title":"Sydney Opera House and Harbour Bridge Dusk (3) 2019-06-21.jpg","artist":"Benh LIEU SONG (Flickr)","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_and_Harbour_Bridge_Dusk_(3)_2019-06-21.jpg","views":0,"likes":3,"tags":["featured"]},{"file":"img/spots/sydney-2-5.jpg","title":"MC Sydney Opera House.jpg","artist":"Christian Mehlführer, User:Chmehl","license":"CC BY 2.5","page":"https://commons.wikimedia.org/wiki/File:MC_Sydney_Opera_House.jpg","views":0,"likes":1,"tags":["quality"]}],[{"file":"img/spots/sydney-3-1.jpg","title":"Sydney (AU), Farm Cove -- 2019 -- 2283.jpg","artist":"Dietmar Rabich","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Sydney_(AU),_Farm_Cove_--_2019_--_2283.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/sydney-3-2.jpg","title":"Sydney (AU), Royal Botanic Gardens -- 2019 -- 3079.jpg","artist":"Dietmar Rabich","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Sydney_(AU),_Royal_Botanic_Gardens_--_2019_--_3079.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/sydney-3-3.jpg","title":"Sydney (AU), Royal Botanic Gardens -- 2019 -- 3081.jpg","artist":"Dietmar Rabich","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Sydney_(AU),_Royal_Botanic_Gardens_--_2019_--_3081.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/sydney-3-4.jpg","title":"Sydney (AU), Royal Botanic Gardens -- 2019 -- 3082.jpg","artist":"Dietmar Rabich","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Sydney_(AU),_Royal_Botanic_Gardens_--_2019_--_3082.jpg","views":0,"likes":1,"tags":["quality"]}],[{"file":"img/spots/sydney-4-1.jpg","title":"East view of Sydney Harbour from Mrs. Macquarie's Chair 20230206 1.jpg","artist":"DXR","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:East_view_of_Sydney_Harbour_from_Mrs._Macquarie%27s_Chair_20230206_1.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/sydney-4-2.jpg","title":"View from western side of Farm Cove looking east towards Mrs Macquaries Chair and Garden Island, Sydney (NSW) (8343167705).jpg","artist":"Photographic Collection from Australia","license":"CC BY 2.0","page":"https://commons.wikimedia.org/wiki/File:View_from_western_side_of_Farm_Cove_looking_east_towards_Mrs_Macquaries_Chair_and_Garden_Island,_Sydney_(NSW)_(8343167705).jpg","views":0},{"file":"img/spots/sydney-4-3.jpg","title":"Mrs Macquaries Chair (6861982111).jpg","artist":"popejon2 from Paddington, Australia","license":"CC BY 2.0","page":"https://commons.wikimedia.org/wiki/File:Mrs_Macquaries_Chair_(6861982111).jpg","views":0},{"file":"img/spots/sydney-4-4.jpg","title":"Mrs Macs Chair (6658631171).jpg","artist":"popejon2 from Paddington, Australia","license":"CC BY 2.0","page":"https://commons.wikimedia.org/wiki/File:Mrs_Macs_Chair_(6658631171).jpg","views":0}]],"bluemtn":[[{"file":"img/spots/bluemtn-0-1.jpg","title":"Katoomba Railway Station.jpg","artist":"Powerhouse Museum Collection","license":"Public domain","page":"https://commons.wikimedia.org/wiki/File:Katoomba_Railway_Station.jpg","views":0},{"file":"img/spots/bluemtn-0-3.jpg","title":"Katoomba railway station east entrance.JPG","artist":"Abesty","license":"CC BY-SA 3.0","page":"https://commons.wikimedia.org/wiki/File:Katoomba_railway_station_east_entrance.JPG","views":0},{"file":"img/spots/bluemtn-0-4.jpg","title":"Katoomba railway station west entrance.JPG","artist":"Abesty","license":"CC BY-SA 3.0","page":"https://commons.wikimedia.org/wiki/File:Katoomba_railway_station_west_entrance.JPG","views":0}],[{"file":"img/spots/bluemtn-1-1.jpg","title":"Three Sisters from Police Creek.jpg","artist":"Jakub Fryš","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Three_Sisters_from_Police_Creek.jpg","views":0,"likes":4,"tags":["featured","quality"]},{"file":"img/spots/bluemtn-1-2.jpg","title":"Blue Mountains National Park (AU), Three Sisters -- 2019 -- 1987-9.jpg","artist":"Dietmar Rabich","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Blue_Mountains_National_Park_(AU),_Three_Sisters_--_2019_--_1987-9.jpg","views":0,"likes":4,"tags":["featured","quality"]},{"file":"img/spots/bluemtn-1-3.jpg","title":"Blue Mountains National Park (AU), Three Sisters -- 2019 -- 1946.jpg","artist":"Dietmar Rabich","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Blue_Mountains_National_Park_(AU),_Three_Sisters_--_2019_--_1946.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/bluemtn-1-4.jpg","title":"Blue Mountains National Park (AU), Three Sisters -- 2019 -- 1983.jpg","artist":"Dietmar Rabich","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Blue_Mountains_National_Park_(AU),_Three_Sisters_--_2019_--_1983.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/bluemtn-1-5.jpg","title":"Blue Mountains National Park (AU), Three Sisters -- 2019 -- 2010.jpg","artist":"Dietmar Rabich","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Blue_Mountains_National_Park_(AU),_Three_Sisters_--_2019_--_2010.jpg","views":0,"likes":1,"tags":["quality"]}],[{"file":"img/spots/bluemtn-2-1.jpg","title":"Katoomba (AU), Scenic World, Scenic Skyway -- 2019 -- 1872.jpg","artist":"Dietmar Rabich","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Katoomba_(AU),_Scenic_World,_Scenic_Skyway_--_2019_--_1872.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/bluemtn-2-2.jpg","title":"Katoomba (AU), Scenic World, Scenic Cableway -- 2019 -- 1913.jpg","artist":"Dietmar Rabich","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Katoomba_(AU),_Scenic_World,_Scenic_Cableway_--_2019_--_1913.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/bluemtn-2-3.jpg","title":"Katoomba (AU), Scenic World, Scenic Skyway -- 2019 -- 1919.jpg","artist":"Dietmar Rabich","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Katoomba_(AU),_Scenic_World,_Scenic_Skyway_--_2019_--_1919.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/bluemtn-2-4.jpg","title":"56712-Katoomba-Scenic-World (5114369986).jpg","artist":"xiquinhosilva","license":"CC BY 2.0","page":"https://commons.wikimedia.org/wiki/File:56712-Katoomba-Scenic-World_(5114369986).jpg","views":0},{"file":"img/spots/bluemtn-2-5.jpg","title":"Scenic World (14651355667).jpg","artist":"John Cooke","license":"CC BY-SA 2.0","page":"https://commons.wikimedia.org/wiki/File:Scenic_World_(14651355667).jpg","views":0}],[{"file":"img/spots/bluemtn-3-1.jpg","title":"SLNSW 796552 The Mall Leura streetscene.jpg","artist":"Broadhurst, William Henry, 1855-1927","license":"Public domain","page":"https://commons.wikimedia.org/wiki/File:SLNSW_796552_The_Mall_Leura_streetscene.jpg","views":0}]],"bondi":[[{"file":"img/spots/bondi-0-1.jpg","title":"Sydney (AU), Bondi Beach -- 2019 -- 2349.jpg","artist":"Dietmar Rabich","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Sydney_(AU),_Bondi_Beach_--_2019_--_2349.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/bondi-0-2.jpg","title":"Sydney (AU), Bondi Beach -- 2019 -- 2354.jpg","artist":"Dietmar Rabich","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Sydney_(AU),_Bondi_Beach_--_2019_--_2354.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/bondi-0-3.jpg","title":"Bondi Beach, southwest view 20230224 1.jpg","artist":"DXR","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Bondi_Beach,_southwest_view_20230224_1.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/bondi-0-4.jpg","title":"Bondi Beach, southwest view 20230224 2.jpg","artist":"DXR","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Bondi_Beach,_southwest_view_20230224_2.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/bondi-0-5.jpg","title":"Bondi Beach, southwest view 20230224 3.jpg","artist":"DXR","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Bondi_Beach,_southwest_view_20230224_3.jpg","views":0,"likes":1,"tags":["quality"]}],[{"file":"img/spots/bondi-1-1.jpg","title":"Bondi Icebergs pools.jpg","artist":"Kristina D.C. Hoeppner","license":"CC BY-SA 2.0","page":"https://commons.wikimedia.org/wiki/File:Bondi_Icebergs_pools.jpg","views":0},{"file":"img/spots/bondi-1-2.jpg","title":"Bondi Icebergs (5848281116).jpg","artist":"Alex Proimos from Sydney, Australia","license":"CC BY 2.0","page":"https://commons.wikimedia.org/wiki/File:Bondi_Icebergs_(5848281116).jpg","views":0},{"file":"img/spots/bondi-1-3.jpg","title":"Bondi Icebergs (4450243560).jpg","artist":"russellstreet","license":"CC BY-SA 2.0","page":"https://commons.wikimedia.org/wiki/File:Bondi_Icebergs_(4450243560).jpg","views":0},{"file":"img/spots/bondi-1-4.jpg","title":"Sydney - Bondi Icebergs Winter Swimming Club 4 (4158020733).jpg","artist":"eyeintim","license":"CC BY 2.0","page":"https://commons.wikimedia.org/wiki/File:Sydney_-_Bondi_Icebergs_Winter_Swimming_Club_4_(4158020733).jpg","views":0},{"file":"img/spots/bondi-1-5.jpg","title":"Sydney - Bondi Icebergs Winter Swimming Club 2 (4158773700).jpg","artist":"eyeintim","license":"CC BY 2.0","page":"https://commons.wikimedia.org/wiki/File:Sydney_-_Bondi_Icebergs_Winter_Swimming_Club_2_(4158773700).jpg","views":0}],[{"file":"img/spots/bondi-2-1.jpg","title":"Tamarama, New South Wales, Australia -beach-30Oct2010.jpg","artist":"emmett anderson","license":"CC BY 2.0","page":"https://commons.wikimedia.org/wiki/File:Tamarama,_New_South_Wales,_Australia_-beach-30Oct2010.jpg","views":0},{"file":"img/spots/bondi-2-2.jpg","title":"Tamarama, New South Wales, Australia -beach-30Oct2010 (1).jpg","artist":"emmett anderson","license":"CC BY 2.0","page":"https://commons.wikimedia.org/wiki/File:Tamarama,_New_South_Wales,_Australia_-beach-30Oct2010_(1).jpg","views":0},{"file":"img/spots/bondi-2-3.jpg","title":"Tamarama beach.jpg","artist":"Skmishraindia","license":"CC BY-SA 3.0","page":"https://commons.wikimedia.org/wiki/File:Tamarama_beach.jpg","views":0},{"file":"img/spots/bondi-2-4.jpg","title":"Tamarama Beach - panoramio.jpg","artist":"Maurice van Creij","license":"CC BY 3.0","page":"https://commons.wikimedia.org/wiki/File:Tamarama_Beach_-_panoramio.jpg","views":0},{"file":"img/spots/bondi-2-5.jpg","title":"Sydney - Tamarama Beach (4176437186).jpg","artist":"eyeintim","license":"CC BY 2.0","page":"https://commons.wikimedia.org/wiki/File:Sydney_-_Tamarama_Beach_(4176437186).jpg","views":0}],[{"file":"img/spots/bondi-3-1.jpg","title":"Bronte Beach, north view 20230224 1.jpg","artist":"DXR","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Bronte_Beach,_north_view_20230224_1.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/bondi-3-2.jpg","title":"Bronte Beach, north view 20230224 2.jpg","artist":"DXR","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Bronte_Beach,_north_view_20230224_2.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/bondi-3-3.jpg","title":"Bronte Beach 2.JPG","artist":"Cookaa","license":"CC BY-SA 3.0","page":"https://commons.wikimedia.org/wiki/File:Bronte_Beach_2.JPG","views":0},{"file":"img/spots/bondi-3-4.jpg","title":"Bronte Beach 3.JPG","artist":"Cookaa","license":"CC BY-SA 3.0","page":"https://commons.wikimedia.org/wiki/File:Bronte_Beach_3.JPG","views":0},{"file":"img/spots/bondi-3-5.jpg","title":"Bronte Beach afternoon.jpg","artist":"MD111","license":"CC BY-SA 2.0","page":"https://commons.wikimedia.org/wiki/File:Bronte_Beach_afternoon.jpg","views":0}],[{"file":"img/spots/bondi-4-1.jpg","title":"Coogee beach Sydney.JPG","artist":"Dinkum","license":"CC0","page":"https://commons.wikimedia.org/wiki/File:Coogee_beach_Sydney.JPG","views":0},{"file":"img/spots/bondi-4-2.jpg","title":"Coogee Beach gnangarra-209.jpg","artist":"Gnangarra","license":"CC BY 2.5 au","page":"https://commons.wikimedia.org/wiki/File:Coogee_Beach_gnangarra-209.jpg","views":0},{"file":"img/spots/bondi-4-3.jpg","title":"Coogee Beach gnangarra-212.jpg","artist":"Gnangarra","license":"CC BY 2.5 au","page":"https://commons.wikimedia.org/wiki/File:Coogee_Beach_gnangarra-212.jpg","views":0},{"file":"img/spots/bondi-4-4.jpg","title":"Coogee Beach looking South (12218984406).jpg","artist":"Royal Australian Historical Society","license":"No restrictions","page":"https://commons.wikimedia.org/wiki/File:Coogee_Beach_looking_South_(12218984406).jpg","views":0},{"file":"img/spots/bondi-4-5.jpg","title":"(1)Coogee Beach carving.jpg","artist":"Sardaka","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:(1)Coogee_Beach_carving.jpg","views":0}]],"queenstown":[[{"file":"img/spots/queenstown-0-1.jpg","title":"Queenstown Gardens pond from NE end.jpg","artist":"Bjankuloski06","license":"CC BY 4.0","page":"https://commons.wikimedia.org/wiki/File:Queenstown_Gardens_pond_from_NE_end.jpg","views":0,"likes":3,"tags":["featured"]},{"file":"img/spots/queenstown-0-2.jpg","title":"Queenstown Gardens 01.jpg","artist":"Krzysztof Golik","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Queenstown_Gardens_01.jpg","views":0},{"file":"img/spots/queenstown-0-3.jpg","title":"Photograph of Queenstown Gardens in New Zealand.jpg","artist":"Amyrebecca30","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Photograph_of_Queenstown_Gardens_in_New_Zealand.jpg","views":0},{"file":"img/spots/queenstown-0-4.jpg","title":"Queenstown Gardens (1).jpg","artist":"Krzysztof Golik","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Queenstown_Gardens_(1).jpg","views":0},{"file":"img/spots/queenstown-0-5.jpg","title":"Queenstown Gardens (7).jpg","artist":"Krzysztof Golik","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Queenstown_Gardens_(7).jpg","views":0}],[{"file":"img/spots/queenstown-1-1.jpg","title":"Winter Queenstown (9544495324).jpg","artist":"Bernard Spragg. NZ from Christchurch, New Zealand","license":"CC0","page":"https://commons.wikimedia.org/wiki/File:Winter_Queenstown_(9544495324).jpg","views":0},{"file":"img/spots/queenstown-1-2.jpg","title":"Queestown waterfront. NZ (15998295873).jpg","artist":"Bernard Spragg. NZ from Christchurch, New Zealand","license":"CC0","page":"https://commons.wikimedia.org/wiki/File:Queestown_waterfront._NZ_(15998295873).jpg","views":0}],[{"file":"img/spots/queenstown-2-2.jpg","title":"Fergburger restaurant.jpg","artist":"Athn","license":"CC BY-SA 3.0","page":"https://commons.wikimedia.org/wiki/File:Fergburger_restaurant.jpg","views":0},{"file":"img/spots/queenstown-2-3.jpg","title":"Fergburger 714.jpg","artist":"Florian Bugiel","license":"CC BY-SA 2.0","page":"https://commons.wikimedia.org/wiki/File:Fergburger_714.jpg","views":0}],[{"file":"img/spots/queenstown-3-1.jpg","title":"Queenstown Panorama 02.jpg","artist":"William Stewart","license":"CC BY-SA 3.0","page":"https://commons.wikimedia.org/wiki/File:Queenstown_Panorama_02.jpg","views":0},{"file":"img/spots/queenstown-3-2.jpg","title":"Queenstown - Wakatipu Lake & Remarkable Mountains View from Skyline Gondola Observation Deck.jpg","artist":"작자 미상","license":"Public domain","page":"https://commons.wikimedia.org/wiki/File:Queenstown_-_Wakatipu_Lake_%26_Remarkable_Mountains_View_from_Skyline_Gondola_Observation_Deck.jpg","views":0},{"file":"img/spots/queenstown-3-3.jpg","title":"Queenstown Luge.jpg","artist":"timsdad 09:56, 2 July 2008 (UTC)","license":"CC BY-SA 3.0","page":"https://commons.wikimedia.org/wiki/File:Queenstown_Luge.jpg","views":0},{"file":"img/spots/queenstown-3-4.jpg","title":"Queenstown, New Zealand -gondola-16Jan2008.jpg","artist":"Matthias Klappenbach","license":"CC BY 2.0","page":"https://commons.wikimedia.org/wiki/File:Queenstown,_New_Zealand_-gondola-16Jan2008.jpg","views":0},{"file":"img/spots/queenstown-3-5.jpg","title":"Queenstown, New Zealand elevated view from gondola ride - panoramio.jpg","artist":"Michelle Maria","license":"CC BY 3.0","page":"https://commons.wikimedia.org/wiki/File:Queenstown,_New_Zealand_elevated_view_from_gondola_ride_-_panoramio.jpg","views":0}],[{"file":"img/spots/queenstown-4-1.jpg","title":"NZL-bobs-peak-queenstown.jpg","artist":"Bgabel","license":"CC BY-SA 3.0","page":"https://commons.wikimedia.org/wiki/File:NZL-bobs-peak-queenstown.jpg","views":0},{"file":"img/spots/queenstown-4-2.jpg","title":"NZL-queenstown-bobs-peak.jpg","artist":"Bgabel","license":"CC BY-SA 3.0","page":"https://commons.wikimedia.org/wiki/File:NZL-queenstown-bobs-peak.jpg","views":0},{"file":"img/spots/queenstown-4-3.jpg","title":"NZL-queenstown-von-bobs-peak.jpg","artist":"Bgabel","license":"CC BY-SA 3.0","page":"https://commons.wikimedia.org/wiki/File:NZL-queenstown-von-bobs-peak.jpg","views":0},{"file":"img/spots/queenstown-4-4.jpg","title":"View From Bobs Peak in Queenstown (4681925769).jpg","artist":"edwin.11","license":"CC BY 2.0","page":"https://commons.wikimedia.org/wiki/File:View_From_Bobs_Peak_in_Queenstown_(4681925769).jpg","views":0},{"file":"img/spots/queenstown-4-5.jpg","title":"View From Bobs Peak in Queenstown (4681922559).jpg","artist":"edwin.11","license":"CC BY 2.0","page":"https://commons.wikimedia.org/wiki/File:View_From_Bobs_Peak_in_Queenstown_(4681922559).jpg","views":0}]],"milford":[[{"file":"img/spots/milford-0-1.jpg","title":"Lake Te Anau 03.jpg","artist":"Krzysztof Golik","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Lake_Te_Anau_03.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/milford-0-2.jpg","title":"Lake Te Anau 02.jpg","artist":"Krzysztof Golik","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Lake_Te_Anau_02.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/milford-0-3.jpg","title":"Lake Te Anau 06.jpg","artist":"Krzysztof Golik","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Lake_Te_Anau_06.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/milford-0-4.jpg","title":"Lake Te Anau 07.jpg","artist":"Krzysztof Golik","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Lake_Te_Anau_07.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/milford-0-5.jpg","title":"Te Anau Jetty.JPG","artist":"GainLine ♠ ♥","license":"CC BY-SA 3.0","page":"https://commons.wikimedia.org/wiki/File:Te_Anau_Jetty.JPG","views":0}],[{"file":"img/spots/milford-1-1.jpg","title":"Mirror Lakes in Fiordland National Park 03.jpg","artist":"Krzysztof Golik","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Mirror_Lakes_in_Fiordland_National_Park_03.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/milford-1-2.jpg","title":"Mirror Lakes in Fiordland National Park 05.jpg","artist":"Krzysztof Golik","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Mirror_Lakes_in_Fiordland_National_Park_05.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/milford-1-3.jpg","title":"Mirror Lakes Fiordland NZ.JPG","artist":"MurielBendel","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Mirror_Lakes_Fiordland_NZ.JPG","views":0},{"file":"img/spots/milford-1-4.jpg","title":"Mirror Lakes in Fiordland National Park 02.jpg","artist":"Krzysztof Golik","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Mirror_Lakes_in_Fiordland_National_Park_02.jpg","views":0},{"file":"img/spots/milford-1-5.jpg","title":"Mirror Lakes in Fiordland National Park 04.jpg","artist":"Krzysztof Golik","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Mirror_Lakes_in_Fiordland_National_Park_04.jpg","views":0}],[{"file":"img/spots/milford-2-3.jpg","title":"Homer Tunnel in Fiordland National Park NZ.jpg","artist":"Mr Bullitt","license":"CC BY 2.5","page":"https://commons.wikimedia.org/wiki/File:Homer_Tunnel_in_Fiordland_National_Park_NZ.jpg","views":0},{"file":"img/spots/milford-2-4.jpg","title":"Milford Sound-Nueva Zelanda12.JPG","artist":"Diego Delso","license":"CC BY-SA 3.0","page":"https://commons.wikimedia.org/wiki/File:Milford_Sound-Nueva_Zelanda12.JPG","views":0},{"file":"img/spots/milford-2-5.jpg","title":"Homer tunnel (8237977179).jpg","artist":"paul (dex) bica from toronto, canada","license":"CC BY 2.0","page":"https://commons.wikimedia.org/wiki/File:Homer_tunnel_(8237977179).jpg","views":0}],[{"file":"img/spots/milford-3-1.jpg","title":"Milford Sound in Fiordland National Park 01.jpg","artist":"Krzysztof Golik","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Milford_Sound_in_Fiordland_National_Park_01.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/milford-3-2.jpg","title":"Milford Sound in Fiordland National Park 03.jpg","artist":"Krzysztof Golik","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Milford_Sound_in_Fiordland_National_Park_03.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/milford-3-3.jpg","title":"Milford Sound in Fiordland National Park 04.jpg","artist":"Krzysztof Golik","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Milford_Sound_in_Fiordland_National_Park_04.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/milford-3-4.jpg","title":"Milford Sound in Fiordland National Park 05.jpg","artist":"Krzysztof Golik","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Milford_Sound_in_Fiordland_National_Park_05.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/milford-3-5.jpg","title":"Milford Sound in Fiordland National Park 08.jpg","artist":"Krzysztof Golik","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Milford_Sound_in_Fiordland_National_Park_08.jpg","views":0,"likes":1,"tags":["quality"]}],[{"file":"img/spots/milford-4-1.jpg","title":"Mitre Peak in Fiordland National Park 03.jpg","artist":"Krzysztof Golik","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Mitre_Peak_in_Fiordland_National_Park_03.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/milford-4-3.jpg","title":"Milford Sound (New Zealand).JPG","artist":"Maros M r a z (Maros)","license":"CC BY-SA 3.0","page":"https://commons.wikimedia.org/wiki/File:Milford_Sound_(New_Zealand).JPG","views":0},{"file":"img/spots/milford-4-4.jpg","title":"Mitre peak.jpg","artist":"Maria Ly","license":"CC BY 2.0","page":"https://commons.wikimedia.org/wiki/File:Mitre_peak.jpg","views":0}]],"tekapo":[[{"file":"img/spots/tekapo-0-1.jpg","title":"Church of the Good Shepherd, Lake Tekapo.jpg","artist":"Appie Verschoor","license":"CC BY-SA 2.0","page":"https://commons.wikimedia.org/wiki/File:Church_of_the_Good_Shepherd,_Lake_Tekapo.jpg","views":0},{"file":"img/spots/tekapo-0-2.jpg","title":"Church of the Good Shepard, Lake Tekapo, NZ.jpg","artist":"Mw12310","license":"CC BY-SA 3.0","page":"https://commons.wikimedia.org/wiki/File:Church_of_the_Good_Shepard,_Lake_Tekapo,_NZ.jpg","views":0},{"file":"img/spots/tekapo-0-3.jpg","title":"Lake Tekapo Church of the Good Shepherd 001.JPG","artist":"Mattinbgn (talk · contribs)","license":"CC BY 3.0","page":"https://commons.wikimedia.org/wiki/File:Lake_Tekapo_Church_of_the_Good_Shepherd_001.JPG","views":0},{"file":"img/spots/tekapo-0-4.jpg","title":"Lake Tekapo Church of the Good Shepherd 002.JPG","artist":"Mattinbgn (talk · contribs)","license":"CC BY 3.0","page":"https://commons.wikimedia.org/wiki/File:Lake_Tekapo_Church_of_the_Good_Shepherd_002.JPG","views":0},{"file":"img/spots/tekapo-0-5.jpg","title":"Lake Tekapo Church of the Good Shepherd 003.JPG","artist":"Mattinbgn (talk · contribs)","license":"CC BY 3.0","page":"https://commons.wikimedia.org/wiki/File:Lake_Tekapo_Church_of_the_Good_Shepherd_003.JPG","views":0}],[{"file":"img/spots/tekapo-1-1.jpg","title":"Lake Tekapo Township South Island.jpg","artist":"Ingolfson at English Wikipedia (Original text: Uploader.)","license":"Public domain","page":"https://commons.wikimedia.org/wiki/File:Lake_Tekapo_Township_South_Island.jpg","views":0},{"file":"img/spots/tekapo-1-2.jpg","title":"Lake Tekapo from Mt John Observatory.jpg","artist":"joka2000","license":"CC BY 2.0","page":"https://commons.wikimedia.org/wiki/File:Lake_Tekapo_from_Mt_John_Observatory.jpg","views":0},{"file":"img/spots/tekapo-1-4.jpg","title":"Lake Tekapo (Township).jpg","artist":"Ulrich Lange, Bochum, Germany","license":"CC BY 3.0","page":"https://commons.wikimedia.org/wiki/File:Lake_Tekapo_(Township).jpg","views":0},{"file":"img/spots/tekapo-1-5.jpg","title":"Lake Tekapo (shopping line).jpg","artist":"Ulrich Lange, Bochum, Germany","license":"CC BY 3.0","page":"https://commons.wikimedia.org/wiki/File:Lake_Tekapo_(shopping_line).jpg","views":0}],[{"file":"img/spots/tekapo-2-2.jpg","title":"Sunset at Lake Tekapo.NZ. (8432245702).jpg","artist":"Bernard Spragg. NZ from Christchurch, New Zealand","license":"CC0","page":"https://commons.wikimedia.org/wiki/File:Sunset_at_Lake_Tekapo.NZ._(8432245702).jpg","views":0}],[{"file":"img/spots/tekapo-3-1.jpg","title":"Dome for MOA telescope.jpg","artist":"Evil Monkey","license":"CC BY-SA 2.5","page":"https://commons.wikimedia.org/wiki/File:Dome_for_MOA_telescope.jpg","views":0},{"file":"img/spots/tekapo-3-2.jpg","title":"Marko Mount John Observatory New Zealand.jpg","artist":"Mark Oliver Dittrich. Released into public domain on his behalf.","license":"Public domain","page":"https://commons.wikimedia.org/wiki/File:Marko_Mount_John_Observatory_New_Zealand.jpg","views":0},{"file":"img/spots/tekapo-3-5.jpg","title":"View up the hill on Mount John.jpg","artist":"Jeffrey from Christchurch, New Zealand","license":"CC BY-SA 2.0","page":"https://commons.wikimedia.org/wiki/File:View_up_the_hill_on_Mount_John.jpg","views":0}]],"mtcook":[[{"file":"img/spots/mtcook-0-1.jpg","title":"Mount Cook Village, Aoraki - Mount Cook National Park, New Zealand.jpg","artist":"Michal Klajban","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Mount_Cook_Village,_Aoraki_-_Mount_Cook_National_Park,_New_Zealand.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/mtcook-0-2.jpg","title":"Mount Cook Village.jpg","artist":"David Briody from Edinburgh, Scotland","license":"CC BY 2.0","page":"https://commons.wikimedia.org/wiki/File:Mount_Cook_Village.jpg","views":0},{"file":"img/spots/mtcook-0-3.jpg","title":"Hotel Hermitage MDP.jpg","artist":"Ezarate","license":"CC BY-SA 3.0","page":"https://commons.wikimedia.org/wiki/File:Hotel_Hermitage_MDP.jpg","views":0},{"file":"img/spots/mtcook-0-4.jpg","title":"NZL-mtcook-heritage-hotel-2.jpg","artist":"Bgabel","license":"CC BY-SA 3.0","page":"https://commons.wikimedia.org/wiki/File:NZL-mtcook-heritage-hotel-2.jpg","views":0},{"file":"img/spots/mtcook-0-5.jpg","title":"NZL-mtcook-vom-village.jpg","artist":"Bgabel","license":"CC BY-SA 3.0","page":"https://commons.wikimedia.org/wiki/File:NZL-mtcook-vom-village.jpg","views":0}],[{"file":"img/spots/mtcook-1-1.jpg","title":"Mt Cook LC0247.jpg","artist":"Jörg Hempel","license":"CC BY-SA 3.0 de","page":"https://commons.wikimedia.org/wiki/File:Mt_Cook_LC0247.jpg","views":0,"likes":4,"tags":["featured","quality"]},{"file":"img/spots/mtcook-1-2.jpg","title":"Hooker Valley Pano MC edit1.jpg","artist":"Christian Mehlführer, User:Chmehl","license":"CC BY 3.0","page":"https://commons.wikimedia.org/wiki/File:Hooker_Valley_Pano_MC_edit1.jpg","views":0,"likes":3,"tags":["featured"]},{"file":"img/spots/mtcook-1-3.jpg","title":"Hooker Valley Pano MC.jpg","artist":"Christian Mehlführer, User:Chmehl","license":"CC BY 2.5","page":"https://commons.wikimedia.org/wiki/File:Hooker_Valley_Pano_MC.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/mtcook-1-4.jpg","title":"View across Mount Cook Village to Hooker Valley, Mt Sefton and Mount Cook.jpg","artist":"Pseudopanax at English Wikipedia","license":"CC BY 3.0","page":"https://commons.wikimedia.org/wiki/File:View_across_Mount_Cook_Village_to_Hooker_Valley,_Mt_Sefton_and_Mount_Cook.jpg","views":0},{"file":"img/spots/mtcook-1-5.jpg","title":"Stocking Stream Shelter in Hooker Valley in front of Aoraki Mount Cook Range.jpg","artist":"Pseudopanax at English Wikipedia","license":"CC BY 3.0","page":"https://commons.wikimedia.org/wiki/File:Stocking_Stream_Shelter_in_Hooker_Valley_in_front_of_Aoraki_Mount_Cook_Range.jpg","views":0}],[{"file":"img/spots/mtcook-2-1.jpg","title":"Stocking Stream.Hooker Valley. Mt Cook NP. (23695839630).jpg","artist":"Bernard Spragg. NZ from Christchurch, New Zealand","license":"CC0","page":"https://commons.wikimedia.org/wiki/File:Stocking_Stream.Hooker_Valley._Mt_Cook_NP._(23695839630).jpg","views":0},{"file":"img/spots/mtcook-2-2.jpg","title":"383 Hooker Valley 1st swing bridge, June 80 (52204635098).jpg","artist":"wilford peloquin","license":"CC BY 2.0","page":"https://commons.wikimedia.org/wiki/File:383_Hooker_Valley_1st_swing_bridge,_June_80_(52204635098).jpg","views":0}],[{"file":"img/spots/mtcook-3-2.jpg","title":"Hooker Lake from Sealy Tarns Track, Aoraki - Mount Cook National Park, New Zealand.jpg","artist":"Michal Klajban","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Hooker_Lake_from_Sealy_Tarns_Track,_Aoraki_-_Mount_Cook_National_Park,_New_Zealand.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/mtcook-3-3.jpg","title":"Aoraki (Mount Cook) from Hooker Glacier Lake.jpg","artist":"Atanamir","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Aoraki_(Mount_Cook)_from_Hooker_Glacier_Lake.jpg","views":0},{"file":"img/spots/mtcook-3-4.jpg","title":"Icebergs in Hooker Glacier Lake in front of Aoraki Mount Cook.jpg","artist":"Pseudopanax at English Wikipedia","license":"CC BY 3.0","page":"https://commons.wikimedia.org/wiki/File:Icebergs_in_Hooker_Glacier_Lake_in_front_of_Aoraki_Mount_Cook.jpg","views":0},{"file":"img/spots/mtcook-3-5.jpg","title":"Hooker Glacier Lake near its outlet.jpg","artist":"Pseudopanax at English Wikipedia","license":"Public domain","page":"https://commons.wikimedia.org/wiki/File:Hooker_Glacier_Lake_near_its_outlet.jpg","views":0}]],"auckland":[[{"file":"img/spots/auckland-0-1.jpg","title":"AucklandPano MC.jpg","artist":"Christian Mehlführer, User:Chmehl","license":"CC BY 2.5","page":"https://commons.wikimedia.org/wiki/File:AucklandPano_MC.jpg","views":0,"likes":4,"tags":["featured","quality"]},{"file":"img/spots/auckland-0-2.jpg","title":"Mount Eden crater with Auckland CBD and Rangitoto skyline.jpg","artist":"Avenue","license":"CC BY-SA 3.0","page":"https://commons.wikimedia.org/wiki/File:Mount_Eden_crater_with_Auckland_CBD_and_Rangitoto_skyline.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/auckland-0-3.jpg","title":"Mount Eden, Auckland, New Zealand (2).JPG","artist":"Michal Klajban","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Mount_Eden,_Auckland,_New_Zealand_(2).JPG","views":0},{"file":"img/spots/auckland-0-4.jpg","title":"Mount Eden, Auckland, New Zealand (4).JPG","artist":"Michal Klajban","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Mount_Eden,_Auckland,_New_Zealand_(4).JPG","views":0},{"file":"img/spots/auckland-0-5.jpg","title":"Mount Eden, Auckland, New Zealand (7).JPG","artist":"Michal Klajban","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Mount_Eden,_Auckland,_New_Zealand_(7).JPG","views":0}],[{"file":"img/spots/auckland-1-1.jpg","title":"View from Sky Tower Akl.jpg","artist":"Antilived","license":"CC BY-SA 3.0","page":"https://commons.wikimedia.org/wiki/File:View_from_Sky_Tower_Akl.jpg","views":0},{"file":"img/spots/auckland-1-2.jpg","title":"Sky Tower, Auckland, Novi Zeland.jpg","artist":"August Dominus","license":"CC0","page":"https://commons.wikimedia.org/wiki/File:Sky_Tower,_Auckland,_Novi_Zeland.jpg","views":0}],[{"file":"img/spots/auckland-2-1.jpg","title":"Viaduct Harbour Boundaries Auckland.jpg","artist":"Ingolfson at English Wikipedia (Original text: Uploader.)","license":"Public domain","page":"https://commons.wikimedia.org/wiki/File:Viaduct_Harbour_Boundaries_Auckland.jpg","views":0},{"file":"img/spots/auckland-2-2.jpg","title":"Viaduct Basin Auckland 01.jpg","artist":"Ingolfson at English Wikipedia (Original text: Uploader.)","license":"Public domain","page":"https://commons.wikimedia.org/wiki/File:Viaduct_Basin_Auckland_01.jpg","views":0},{"file":"img/spots/auckland-2-3.jpg","title":"1-NZ-Auckland-Sky-Waterfront.jpg","artist":"Ed Kruger","license":"CC BY-SA 3.0 nz","page":"https://commons.wikimedia.org/wiki/File:1-NZ-Auckland-Sky-Waterfront.jpg","views":0},{"file":"img/spots/auckland-2-4.jpg","title":"Maui Tugboat In Viaduct Basin, Auckland.jpg","artist":"Ingolfson","license":"Public domain","page":"https://commons.wikimedia.org/wiki/File:Maui_Tugboat_In_Viaduct_Basin,_Auckland.jpg","views":0},{"file":"img/spots/auckland-2-5.jpg","title":"Viaduct Basin, Auckland, 1010, New Zealand - panoramio.jpg","artist":"новичёк","license":"CC BY 3.0","page":"https://commons.wikimedia.org/wiki/File:Viaduct_Basin,_Auckland,_1010,_New_Zealand_-_panoramio.jpg","views":0}],[{"file":"img/spots/auckland-3-1.jpg","title":"11. AucklandFerryHarbour.jpg","artist":"Elemaki","license":"CC BY-SA 3.0","page":"https://commons.wikimedia.org/wiki/File:11._AucklandFerryHarbour.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/auckland-3-2.jpg","title":"CBD Ferry Terminal Auckland I.jpg","artist":"Ingolfson","license":"Public domain","page":"https://commons.wikimedia.org/wiki/File:CBD_Ferry_Terminal_Auckland_I.jpg","views":0},{"file":"img/spots/auckland-3-3.jpg","title":"CBD Ferry Terminal Auckland II.jpg","artist":"Ingolfson","license":"Public domain","page":"https://commons.wikimedia.org/wiki/File:CBD_Ferry_Terminal_Auckland_II.jpg","views":0},{"file":"img/spots/auckland-3-4.jpg","title":"Auckland Ferry Terminal n.jpg","artist":"The original uploader was JShook at English Wikipedia.","license":"CC BY 2.5","page":"https://commons.wikimedia.org/wiki/File:Auckland_Ferry_Terminal_n.jpg","views":0},{"file":"img/spots/auckland-3-5.jpg","title":"Auckland Ferry Terminal from Harbour.jpg","artist":"Alexander Klink","license":"CC BY 3.0","page":"https://commons.wikimedia.org/wiki/File:Auckland_Ferry_Terminal_from_Harbour.jpg","views":0}],[{"file":"img/spots/auckland-4-1.jpg","title":"Waiheke island new zealand - mudbrick.jpg","artist":"Steveonmz","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Waiheke_island_new_zealand_-_mudbrick.jpg","views":0},{"file":"img/spots/auckland-4-4.jpg","title":"Waiheke Island Vineyard.jpg","artist":"russellstreet","license":"CC BY-SA 2.0","page":"https://commons.wikimedia.org/wiki/File:Waiheke_Island_Vineyard.jpg","views":0}]],"hobbiton":[[{"file":"img/spots/hobbiton-0-1.jpg","title":"The Shire's Rest, Hobbiton Movie Set, Matamata, New Zealand 2016 (50796445103).jpg","artist":"Joe Ross from Lansing, Michigan","license":"CC BY-SA 2.0","page":"https://commons.wikimedia.org/wiki/File:The_Shire%27s_Rest,_Hobbiton_Movie_Set,_Matamata,_New_Zealand_2016_(50796445103).jpg","views":0},{"file":"img/spots/hobbiton-0-2.jpg","title":"You have arrived -- Hobbiton Movie Set, Matamata, New Zealand 2016 (50797194866).jpg","artist":"Joe Ross from Lansing, Michigan","license":"CC BY-SA 2.0","page":"https://commons.wikimedia.org/wiki/File:You_have_arrived_--_Hobbiton_Movie_Set,_Matamata,_New_Zealand_2016_(50797194866).jpg","views":0},{"file":"img/spots/hobbiton-0-3.jpg","title":"Baby lambs and shuttle busHobbiton Movie Set, Matamata, New Zealand 2016 (50797484417).jpg","artist":"Joe Ross from Lansing, Michigan","license":"CC BY-SA 2.0","page":"https://commons.wikimedia.org/wiki/File:Baby_lambs_and_shuttle_busHobbiton_Movie_Set,_Matamata,_New_Zealand_2016_(50797484417).jpg","views":0},{"file":"img/spots/hobbiton-0-4.jpg","title":"Shuttle Buses, Hobbiton Movie Set, Matamata, New Zealand 2016 (50797371456).jpg","artist":"Joe Ross from Lansing, Michigan","license":"CC BY-SA 2.0","page":"https://commons.wikimedia.org/wiki/File:Shuttle_Buses,_Hobbiton_Movie_Set,_Matamata,_New_Zealand_2016_(50797371456).jpg","views":0},{"file":"img/spots/hobbiton-0-5.jpg","title":"Crabapple Tree in bloom, Hobbiton Movie Set, Matamata, New Zealand 2016 (50796621183).jpg","artist":"Joe Ross from Lansing, Michigan","license":"CC BY-SA 2.0","page":"https://commons.wikimedia.org/wiki/File:Crabapple_Tree_in_bloom,_Hobbiton_Movie_Set,_Matamata,_New_Zealand_2016_(50796621183).jpg","views":0}],[{"file":"img/spots/hobbiton-1-1.jpg","title":"Hobbit holes reflected in water.jpg","artist":"Jackie.lck (photos · photo sets)","license":"CC BY 2.0","page":"https://commons.wikimedia.org/wiki/File:Hobbit_holes_reflected_in_water.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/hobbiton-1-2.jpg","title":"Hobbiton Movie Set, Matamata.jpg","artist":"Andres Iga","license":"CC0","page":"https://commons.wikimedia.org/wiki/File:Hobbiton_Movie_Set,_Matamata.jpg","views":0},{"file":"img/spots/hobbiton-1-3.jpg","title":"Hobbiton Movie Set sign.jpg","artist":"Kigsz","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Hobbiton_Movie_Set_sign.jpg","views":0}],[{"file":"img/spots/hobbiton-2-1.jpg","title":"Bag End.jpg","artist":"Rob Chandler (Rob &amp; Jules)","license":"CC BY-SA 2.0","page":"https://commons.wikimedia.org/wiki/File:Bag_End.jpg","views":0},{"file":"img/spots/hobbiton-2-2.jpg","title":"Bag End door.jpg","artist":"W. L. Tarbert","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Bag_End_door.jpg","views":0},{"file":"img/spots/hobbiton-2-3.jpg","title":"Hobbiton, New Zealand.jpg","artist":"Tom Hall","license":"CC BY 2.0","page":"https://commons.wikimedia.org/wiki/File:Hobbiton,_New_Zealand.jpg","views":0},{"file":"img/spots/hobbiton-2-4.jpg","title":"Baggins residence 'Bag End'.jpg","artist":"Pseudopanax at English Wikipedia","license":"Public domain","page":"https://commons.wikimedia.org/wiki/File:Baggins_residence_%27Bag_End%27.jpg","views":0},{"file":"img/spots/hobbiton-2-5.jpg","title":"Baggins residence 'Bag End' with party sign.jpg","artist":"Pseudopanax at English Wikipedia","license":"Public domain","page":"https://commons.wikimedia.org/wiki/File:Baggins_residence_%27Bag_End%27_with_party_sign.jpg","views":0}],[{"file":"img/spots/hobbiton-3-1.jpg","title":"The Green Dragon Inn, Hobbiton, New Zealand (Unsplash).jpg","artist":"Tyler Lastovich lastly","license":"CC0","page":"https://commons.wikimedia.org/wiki/File:The_Green_Dragon_Inn,_Hobbiton,_New_Zealand_(Unsplash).jpg","views":0},{"file":"img/spots/hobbiton-3-2.jpg","title":"Looking toward the Green Dragon Inn and the Mill, Hobbiton Movie Set, Matamata, New Zealand 2016 (50797256396).jpg","artist":"Joe Ross from Lansing, Michigan","license":"CC BY-SA 2.0","page":"https://commons.wikimedia.org/wiki/File:Looking_toward_the_Green_Dragon_Inn_and_the_Mill,_Hobbiton_Movie_Set,_Matamata,_New_Zealand_2016_(50797256396).jpg","views":0},{"file":"img/spots/hobbiton-3-3.jpg","title":"Looking toward the Green Dragon Inn and the Mill, Hobbiton Movie Set, Matamata, New Zealand 2016 (50797393407).jpg","artist":"Joe Ross from Lansing, Michigan","license":"CC BY-SA 2.0","page":"https://commons.wikimedia.org/wiki/File:Looking_toward_the_Green_Dragon_Inn_and_the_Mill,_Hobbiton_Movie_Set,_Matamata,_New_Zealand_2016_(50797393407).jpg","views":0},{"file":"img/spots/hobbiton-3-4.jpg","title":"Approaching the Green Dragon Inn, Hobbiton Movie Set, Matamata, New Zealand 2016 (50797445932).jpg","artist":"Joe Ross from Lansing, Michigan","license":"CC BY-SA 2.0","page":"https://commons.wikimedia.org/wiki/File:Approaching_the_Green_Dragon_Inn,_Hobbiton_Movie_Set,_Matamata,_New_Zealand_2016_(50797445932).jpg","views":0},{"file":"img/spots/hobbiton-3-5.jpg","title":"Approaching the Green Dragon Inn and the Mill, Hobbiton Movie Set, Matamata, New Zealand 2016 (50797328141).jpg","artist":"Joe Ross from Lansing, Michigan","license":"CC BY-SA 2.0","page":"https://commons.wikimedia.org/wiki/File:Approaching_the_Green_Dragon_Inn_and_the_Mill,_Hobbiton_Movie_Set,_Matamata,_New_Zealand_2016_(50797328141).jpg","views":0}]]};
+</script>
+<script>
+/* ───────────────── 데이터 ───────────────── */
+// 원화 환산 환율 (원 / 1단위): 2026-12-02 매매기준율 = 환율우대 100%(최고우대)로 바꿀 때의 환율
+// EUR·AUD 하나은행, NZD 우리은행 12/2 고시. CZK·HUF는 원화 고시값이 없어 12/2 유로 고시(1,441원) ÷ ECB 기준환율(12/1: 24.357 CZK, 368.55 HUF)
+const FX_KRW = { EUR: 1441.00, AUD: 878.54, NZD: 719.74, CZK: 59.16, HUF: 3.91 };
+const FX_NOTE = '2026.12.02 매매기준율(환율우대 100% 기준)';
+// 항공편 (비어 있으면 항공편 카드를 숨김). plus: 도착이 다음 날이면 1
+const FLIGHT_PLAN = [
+  { date: '3/15 (월)', kind: 'IN', from: '인천 ICN', to: '시드니 SYD', dep: '20:00', arr: '08:20', plus: 1, dur: '10시간 20분', carrier: '대한항공', note: '기내 1박 · 시드니는 한국보다 2시간 빠름' },
+  { date: '3/19 (금)', from: '시드니 SYD', to: '퀸스타운 ZQN', dep: '09:00', arr: '14:05', dur: '3시간 05분', carrier: '에어뉴질랜드', note: '시계 2시간 앞으로 · 06:30 무렵 호텔 출발' },
+  { date: '3/23 (화)', from: '크라이스트처치 CHC', to: '오클랜드 AKL', dep: '18:10', arr: '19:35', dur: '1시간 25분', carrier: '에어뉴질랜드', note: '16:30 무렵 렌터카 반납' },
+  { date: '3/26 (금)', kind: 'OUT', from: '오클랜드 AKL', to: '인천 ICN', dep: '11:45', arr: '19:40', dur: '11시간 55분', carrier: '대한항공', note: '성금요일 공휴일 · 09:30까지 공항 도착' },
+];
+const FLIGHT_NOTE = '다구간 검색 결과 (예약 전)';
+// 여행 기본 정보 (헤더 밖에서 쓰는 문구·지도 범위)
+const TRIP = {
+  title: '시드니 & 뉴질랜드 허니문 10박 12일',
+  dates: '2027.03.15 (월) – 03.26 (금)',
+  route: '인천 ✈ 시드니 → 블루마운틴·본다이 → 퀸스타운(밀포드 사운드 당일치기) → 테카포(마운트쿡 당일치기) → 오클랜드(호비튼 당일치기) ✈ 인천',
+  inout: '시드니 IN · 오클랜드 OUT 다구간 항공권 (되돌아가는 이동 없음)',
+  stay: '시드니 3 · 퀸스타운 2 · 테카포 2 · 오클랜드 3 = 호텔 10박 (+ 출국편 기내 1박)',
+  overview: [[-46.0, 150.0], [-33.4, 176.2]],
+  maxBounds: [[-52, 136], [-27, 183]],
+  minZoom: 3,
+};
+
+// 국가·지역 (뉴질랜드는 동선상 남섬·북섬을 나눠 별도 지역으로 다룸)
+const COUNTRIES = {
+  AU: { name: '호주', en: 'AUSTRALIA', pin: [-33.62, 150.82], bounds: [[-33.95, 150.25], [-33.68, 151.3]], money: '호주 달러(AUD) · A$1 ≈ 878.54원', nights: '3박 (시드니)' },
+  SI: { name: '남섬', en: 'SOUTH ISLAND', pin: [-44.35, 169.55], bounds: [[-45.5, 167.6], [-43.65, 170.6]], money: '뉴질랜드 달러(NZD) · NZ$1 ≈ 719.74원', nights: '4박 (퀸스타운 2 · 테카포 2)' },
+  NI: { name: '북섬', en: 'NORTH ISLAND', pin: [-37.35, 175.25], bounds: [[-37.95, 174.7], [-36.75, 175.75]], money: '뉴질랜드 달러(NZD) · NZ$1 ≈ 719.74원', nights: '3박 (오클랜드)' },
+};
+
+// 관광지 = 상세 핀
+const PLACES = [
+  {
+    id: 'sydney', c: 'AU', n: 1, name: '시드니 하버', en: 'Sydney Harbour', ll: [-33.8611, 151.2108], days: 'Day 2–5 · 3박', zoom: 15,
+    desc: '오페라하우스와 하버브리지가 항구를 사이에 두고 마주 보는 호주 최대 도시의 중심. 1788년 첫 영국 정착지였던 더 록스부터 왕립 식물원까지 걸어서 이어집니다.',
+    famous: ['시드니 오페라하우스 (2007 유네스코 세계유산)', '하버브리지 ("옷걸이" 다리)', '1788년 첫 정착지 골목 더 록스', '항구를 끼고 펼쳐진 왕립 식물원'],
+    enjoy: ['미세스 맥쿼리스 체어에서 오페라하우스와 하버브리지를 한 화면에 담는 일몰', '오페라하우스 공연 또는 가이드 투어', '서큘러키에서 맨리행 페리 (약 30분, 하버 전경)', '하버 디너 크루즈'],
+    cost: [['오페라하우스 가이드 투어', 'A$50 (사전 예약 · 현장 A$55)'], ['하버브리지 클라임 (선택)', '약 A$300–400'], ['오팔 대중교통 하루 상한', '평일 A$19.30 · 금–일 A$9.65'], ['숙박 (2인 1실)', 'A$250–350 / 박'], ['식사 1인', 'A$30–60']],
+    spots: [
+      { name: '더 록스', ll: [-33.8592, 151.2085], desc: '1788년 첫 정착민이 자리 잡은 사암 골목. 오래된 펍과 갤러리가 모여 있고 하버브리지 남쪽 끝과 이어집니다.' },
+      { name: '서큘러키', ll: [-33.8611, 151.2108], how: '도보 5분', desc: '페리·기차·버스가 모이는 항구 광장. 맨리·타롱가 동물원행 페리가 여기서 출발합니다.' },
+      { name: '시드니 오페라하우스', ll: [-33.8568, 151.2153], how: '도보 7분', desc: '조개껍데기 지붕의 공연장(1973). 가이드 투어로 내부 공연장을 둘러볼 수 있습니다.' },
+      { name: '왕립 식물원', ll: [-33.8642, 151.2166], how: '도보 10분', desc: '항구를 따라 펼쳐진 1816년 개원 식물원. 오페라하우스 옆에서 바로 이어지는 무료 정원입니다.' },
+      { name: '미세스 맥쿼리스 체어', ll: [-33.8597, 151.2225], how: '도보 15분', desc: '사암을 깎아 만든 의자 모양 바위. 오페라하우스와 하버브리지가 겹쳐 보이는 대표 사진 포인트입니다.' },
+    ],
+    warn: { lv: 'ok', t: '연중 운영', d: '주요 명소는 연중 운영합니다. 공연·투어는 시간대별로 일찍 매진되니 미리 예약하세요. 3월 시드니는 늦여름(최고 약 25°C)이라 자외선이 강합니다.' },
+  },
+  {
+    id: 'bluemtn', c: 'AU', n: 2, name: '블루마운틴', en: 'Blue Mountains · Katoomba', ll: [-33.732, 150.312], days: 'Day 3 · 시드니 당일치기', zoom: 13,
+    desc: '시드니 서쪽 약 100km의 사암 고원. 유칼립투스 기름 입자가 햇빛에 퍼져 산 전체가 푸르게 보입니다. 2000년 세계유산(그레이터 블루마운틴 지역)으로 지정됐습니다.',
+    famous: ['세 자매봉(Three Sisters) 바위', '시닉 월드의 급경사 궤도열차 시닉 레일웨이', '웬트워스 폭포', '끝없이 이어진 유칼립투스 숲 계곡'],
+    enjoy: ['에코 포인트 전망대에서 세 자매봉 보기', '시닉 레일웨이·스카이웨이·케이블웨이 세 가지 타기', '프린스 헨리 클리프 워크 (에코 포인트 ↔ 시닉 월드 약 1시간)', '루라 마을 카페 거리'],
+    cost: [['시드니 ↔ 카툼바 기차 (오팔)', '왕복 약 A$10–20'], ['시닉 월드 무제한 패스', 'A$64부터 (날짜·회차별 변동)'], ['에코 포인트 전망대', '무료'], ['식사 1인', 'A$25–40']],
+    spots: [
+      { name: '카툼바역', ll: [-33.712, 150.311], desc: '시드니 중앙역에서 기차로 약 2시간. 블루마운틴 여행의 출발점입니다.' },
+      { name: '에코 포인트·세 자매봉', ll: [-33.732, 150.312], how: '도보 25분 · 버스 686', desc: '세 자매봉과 제이미슨 계곡이 한눈에 들어오는 대표 전망대. 무료입니다.' },
+      { name: '시닉 월드', ll: [-33.729, 150.298], how: '클리프 워크 약 1시간 · 버스', desc: '계곡 아래로 내려가는 급경사 궤도열차와 계곡을 가로지르는 유리 바닥 케이블카가 있는 곳.' },
+      { name: '루라 몰', ll: [-33.7136, 150.33], how: '버스 15분', desc: '카페와 소품 가게가 늘어선 산골 마을 거리. 루라역에서 시드니로 돌아갑니다.' },
+    ],
+    warn: { lv: 'warn', t: '폭우·산불 위험 시 산책로 통제', d: '폭우 뒤나 산불 위험이 높은 날에는 일부 산책로가 닫힙니다. 전날 NSW 국립공원 사이트에서 통제 구간을 확인하세요.' },
+  },
+  {
+    id: 'bondi', c: 'AU', n: 3, name: '본다이 비치', en: 'Bondi to Coogee', ll: [-33.8915, 151.2767], days: 'Day 4 오전', zoom: 14,
+    desc: '시드니 도심에서 동쪽으로 약 7km 떨어진 대표 해변. 본다이에서 쿠지까지 이어지는 약 6km 해안 절벽 산책로가 유명합니다.',
+    famous: ['서핑 명소 본다이 비치', '바닷물 수영장 본다이 아이스버그스', '본다이–쿠지 해안 산책로', '해변마다 있는 바닷물 수영장(오션 풀)'],
+    enjoy: ['아이스버그스 수영장 위 전망 사진', '해안 산책로 약 2시간 걷기', '브론테 해변 바닷물 수영장', '쿠지 해변 브런치'],
+    cost: [['아이스버그스 수영장', '약 A$10'], ['해안 산책로', '무료'], ['버스 (오팔)', 'A$3–5'], ['브런치 1인', 'A$25–40']],
+    spots: [
+      { name: '본다이 비치', ll: [-33.8915, 151.2767], desc: '약 1km 길이의 반달 모양 해변. 라이프가드 깃발 사이에서만 수영할 수 있습니다.' },
+      { name: '본다이 아이스버그스', ll: [-33.8946, 151.2744], how: '도보 5분', desc: '파도가 넘쳐 들어오는 절벽 위 바닷물 수영장. 산책로가 여기서 시작됩니다.' },
+      { name: '타마라마', ll: [-33.901, 151.27], how: '도보 20분', desc: '절벽 사이에 숨은 작은 해변. 파도가 세서 서퍼들이 즐겨 찾습니다.' },
+      { name: '브론테', ll: [-33.904, 151.268], how: '도보 10분', desc: '잔디 공원과 바닷물 수영장이 있는 가족 해변.' },
+      { name: '쿠지 비치', ll: [-33.9205, 151.2575], how: '도보 50분 (클로벨리 경유)', desc: '산책로의 끝. 해변 앞 카페에서 쉬었다가 버스로 시내에 돌아갑니다.' },
+    ],
+    warn: { lv: 'ok', t: '연중 개방', d: '산책로는 연중 열려 있습니다. 바다 수영은 빨강·노랑 깃발 사이(라이프가드 구역)에서만 하세요. 3월은 바닷물이 연중 따뜻한 편입니다.' },
+  },
+  {
+    id: 'queenstown', c: 'SI', n: 4, name: '퀸스타운', en: 'Queenstown', ll: [-45.0312, 168.6626], days: 'Day 5–7 · 2박', zoom: 15,
+    desc: '와카티푸 호수와 리마커블스 산맥에 둘러싸인 남섬의 휴양 도시. 상업 번지점프가 처음 시작된 "모험의 수도"입니다.',
+    famous: ['스카이라인 곤돌라와 루지', '카와라우 다리 번지점프 (1988년 세계 최초 상업 번지)', '퍼그버거', '호수를 오가는 증기선 TSS 언슬로'],
+    enjoy: ['곤돌라 정상 전망대에서 일몰과 저녁', '호숫가 퀸스타운 가든 산책', '금광 마을 애로우타운 (차로 20분)', '깁스턴 밸리 와이너리 피노누아'],
+    cost: [['스카이라인 곤돌라 왕복', '약 NZ$60–65'], ['곤돌라 + 루지 2회', '약 NZ$85–95'], ['카와라우 번지 (선택)', '약 NZ$250'], ['숙박 (2인 1실)', 'NZ$250–350 / 박'], ['식사 1인', 'NZ$30–60']],
+    spots: [
+      { name: '퀸스타운 가든', ll: [-45.037, 168.663], desc: '호수 쪽으로 튀어나온 반도의 공원. 호수와 리마커블스 산맥이 한눈에 보입니다.' },
+      { name: '워터프런트', ll: [-45.0335, 168.66], how: '도보 5분', desc: '호숫가 산책로와 카페, 증기선 선착장이 모인 시내 중심.' },
+      { name: '퍼그버거', ll: [-45.0316, 168.6588], how: '도보 3분', desc: '줄 서서 먹는 퀸스타운 명물 햄버거 가게. 늦은 밤까지 엽니다.' },
+      { name: '스카이라인 곤돌라 승강장', ll: [-45.031, 168.656], how: '도보 5분', desc: '밥스 피크로 올라가는 곤돌라 탑승장.' },
+      { name: '밥스 피크 전망대', ll: [-45.0275, 168.6475], how: '곤돌라 약 10분', desc: '호수와 시내, 리마커블스가 내려다보이는 해발 약 790m 전망대. 루지와 레스토랑이 있습니다.' },
+    ],
+    warn: { lv: 'ok', t: '정상 운영', d: '곤돌라와 호수 크루즈는 연중 운영합니다. 3월 퀸스타운은 아침저녁이 쌀쌀하니(아침 약 8°C) 겉옷을 챙기세요.' },
+  },
+  {
+    id: 'milford', c: 'SI', n: 5, name: '밀포드 사운드', en: 'Milford Sound · Piopiotahi', ll: [-44.6713, 167.9257], days: 'Day 6 · 퀸스타운 당일치기', zoom: 9,
+    desc: '피오르드랜드 국립공원 안, 빙하가 깎아 만든 피오르. 해발 1,692m 마이터 피크가 바다에서 곧장 솟아 있고, 비 오는 날엔 절벽마다 폭포가 생깁니다. 테 와히포우나무 세계유산 지역입니다.',
+    famous: ['바다에서 솟은 마이터 피크', '스털링 폭포·보웬 폭포', '바위산을 뚫은 호머 터널', '물개·돌고래 (운이 좋으면 펭귄)'],
+    enjoy: ['크루즈(약 2시간)로 태즈먼해 입구까지', '미러 레이크 물에 비친 산 사진', '날씨가 좋으면 경비행기로 퀸스타운 귀환', '비 오는 날 생기는 수백 개 폭포'],
+    cost: [['퀸스타운 출발 버스 + 크루즈', 'NZ$240–340 (투어사·크루즈 종류별)'], ['경비행기 왕복 + 크루즈 (선택)', 'NZ$700–900'], ['점심 도시락', '투어 포함 여부 확인']],
+    spots: [
+      { name: '테아나우', ll: [-45.414, 167.718], desc: '피오르드랜드 입구의 호숫가 마을. 퀸스타운 버스 투어가 쉬어 가는 곳입니다.' },
+      { name: '미러 레이크', ll: [-44.995, 168.01], how: '차 약 1시간', desc: '바람이 없을 때 얼스 산맥이 거울처럼 비치는 작은 호수. 짧은 산책로가 있습니다.' },
+      { name: '호머 터널', ll: [-44.766, 168.017], how: '차 약 40분', desc: '화강암 산을 뚫은 1.2km 외길 터널(1953). 신호에 따라 한 방향씩 지나갑니다.' },
+      { name: '밀포드 사운드 선착장', ll: [-44.6713, 167.9257], how: '차 약 20분', desc: '크루즈가 출발하는 터미널. 맑은 날에는 마이터 피크가 정면에 보입니다.' },
+      { name: '마이터 피크', ll: [-44.637, 167.858], how: '크루즈', desc: '바다에서 곧장 1,692m 솟은 봉우리. 크루즈에서 가장 가까이 볼 수 있습니다.' },
+    ],
+    warn: { lv: 'warn', t: '도로 통제·크루즈 결항 가능', d: '밀포드 로드(SH94)는 폭우·낙석·눈사태로 수시로 통제되고, 강풍이 불면 크루즈와 경비행기가 결항됩니다. 퀸스타운에서 왕복 약 12시간(버스)이 걸리니 투어사의 환불·변경 조건을 꼭 확인하세요. 비가 매우 잦은 지역입니다.' },
+  },
+  {
+    id: 'tekapo', c: 'SI', n: 6, name: '테카포 호수', en: 'Lake Tekapo · Takapō', ll: [-44.005, 170.483], days: 'Day 7–9 · 2박', zoom: 13,
+    desc: '빙하 가루가 녹아든 우윳빛 하늘색 호수 마을. 아오라키 매켄지 국제 밤하늘 보호구역에 속해 남반구 은하수를 맨눈으로 볼 수 있습니다.',
+    famous: ['호숫가 선한 목자의 교회 (1935)', '마운트 존 천문대', '우윳빛 하늘색 호수', '11~12월의 루핀 꽃밭 (3월엔 없음)'],
+    enjoy: ['교회 창 너머 호수 풍경 (예배 중 촬영 금지)', '별 관측 투어', '마운트 존 정상 카페', '테카포 스프링스 온천'],
+    cost: [['별 관측 투어 (다크 스카이 서밋)', 'NZ$219 (2026 요금)'], ['테카포 스프링스 온천', '약 NZ$40'], ['마운트 존 진입로 통행료', '약 NZ$10 / 차'], ['숙박 (2인 1실)', 'NZ$250–400 / 박']],
+    spots: [
+      { name: '선한 목자의 교회', ll: [-44.005, 170.483], desc: '호숫가 돌 교회. 제단 뒤 창으로 호수와 산이 액자처럼 보입니다.' },
+      { name: '테카포 마을', ll: [-44.004, 170.4775], how: '도보 10분', desc: '식당과 숙소가 모인 작은 마을 중심. 별 관측 투어가 여기서 출발합니다.' },
+      { name: '테카포 스프링스', ll: [-44.001, 170.469], how: '도보 15분', desc: '호수를 바라보는 노천 온천. 밤에는 별을 보며 온천을 즐길 수 있습니다.' },
+      { name: '마운트 존 천문대', ll: [-43.986, 170.465], how: '차 15분', desc: '마을 뒤 언덕 위 천문대. 정상 카페에서 호수 전체가 내려다보입니다.' },
+    ],
+    warn: { lv: 'warn', t: '루핀은 시즌 아님 · 별은 날씨와 달에 좌우', d: '테카포의 루핀 꽃은 11~12월에만 핍니다. 별 관측은 구름과 달 밝기에 크게 좌우되니 투어 예약 전 달 위상과 예보를 확인하세요. 3월은 해가 저녁 8시 무렵 져서 관측은 밤 9시 이후입니다.' },
+  },
+  {
+    id: 'mtcook', c: 'SI', n: 7, name: '아오라키/마운트쿡', en: 'Aoraki / Mount Cook', ll: [-43.736, 170.096], days: 'Day 8 · 테카포 당일치기', zoom: 13,
+    desc: '뉴질랜드 최고봉 아오라키(3,724m)를 품은 국립공원. 왕복 약 3시간의 후커 밸리 트랙으로 빙하 호수까지 평탄하게 걸어갈 수 있습니다.',
+    famous: ['출렁다리 3개를 건너는 후커 밸리 트랙', '빙하 조각이 떠 있는 후커 호수', '뉴질랜드에서 가장 긴 태즈먼 빙하', '푸카키 호수 너머로 보이는 아오라키'],
+    enjoy: ['후커 밸리 트랙 왕복 약 10km (약 3시간)', '태즈먼 빙하 전망대 짧은 산책', '허미티지 호텔 에드먼드 힐러리 경 알파인 센터', '푸카키 호숫가 연어 가게'],
+    cost: [['국립공원 입장', '무료'], ['태즈먼 빙하 호수 보트 (선택)', '약 NZ$200'], ['점심 1인', 'NZ$25–40'], ['렌터카 연료', '테카포 왕복 약 210km']],
+    spots: [
+      { name: '마운트쿡 빌리지', ll: [-43.736, 170.096], desc: '허미티지 호텔과 방문자 센터가 있는 국립공원 마을.' },
+      { name: '화이트 호스 힐 출발점', ll: [-43.719, 170.093], how: '차 5분', desc: '후커 밸리 트랙이 시작되는 주차장과 캠프장.' },
+      { name: '첫 번째 출렁다리', ll: [-43.712, 170.095], how: '도보 20분', desc: '후커강 위 첫 출렁다리. 뮬러 빙하 호수가 내려다보입니다.' },
+      { name: '후커 호수', ll: [-43.695, 170.101], how: '도보 약 1시간 10분', desc: '빙하 조각이 떠 있는 트랙의 끝. 맑은 날엔 호수 뒤로 아오라키 정상이 보입니다.' },
+    ],
+    warn: { lv: 'warn', t: '산악 날씨 급변 · 출렁다리 통제 가능', d: '산악 날씨가 빠르게 바뀌고 강풍·홍수 때는 출렁다리가 일시 통제될 수 있습니다. 방풍 재킷·물·간식을 챙기세요. 테카포에서 차로 약 1시간 15분이고 가는 길에 주유소가 거의 없습니다.' },
+  },
+  {
+    id: 'auckland', c: 'NI', n: 8, name: '오클랜드', en: 'Auckland · Tāmaki Makaurau', ll: [-36.8485, 174.7633], days: 'Day 9–12 · 3박', zoom: 11,
+    desc: '두 바다 사이 화산 지대 위에 세워진 뉴질랜드 최대 도시. 요트가 많아 "돛의 도시"라 불리고, 페리로 40분이면 와이너리 섬 와이헤케에 닿습니다.',
+    famous: ['스카이 타워 (328m)', '요트가 가득한 바이어덕트 하버', '와이헤케 섬 와이너리', '도심 속 화산 분화구 마운트 이든'],
+    enjoy: ['스카이 타워 전망대에서 일몰', '페리로 와이헤케 섬 와이너리 투어', '마운트 이든 분화구 정상 산책', '바이어덕트 하버 해산물 저녁'],
+    cost: [['스카이 타워 전망대', 'NZ$47'], ['와이헤케 페리 왕복 (Fullers360)', 'NZ$46–62 (비혼잡·혼잡 시간)'], ['와이너리 시음', 'NZ$20–40 / 곳'], ['숙박 (2인 1실)', 'NZ$200–300 / 박'], ['식사 1인', 'NZ$30–60']],
+    spots: [
+      { name: '마운트 이든', ll: [-36.877, 174.764], desc: '도심 한가운데 해발 196m 화산 분화구. 정상에서 오클랜드 시내와 두 바다가 보입니다.' },
+      { name: '스카이 타워', ll: [-36.8485, 174.7622], how: '버스 20분', desc: '남반구에서 손꼽히게 높은 전망탑. 유리 바닥 전망대가 있습니다.' },
+      { name: '바이어덕트 하버', ll: [-36.8435, 174.7584], how: '도보 10분', desc: '요트 정박지를 따라 식당과 바가 늘어선 항구 지구.' },
+      { name: '페리 빌딩', ll: [-36.8429, 174.7671], how: '도보 10분', desc: '와이헤케·데본포트행 페리가 출발하는 1912년 건물.' },
+      { name: '와이헤케 섬', ll: [-36.785, 175.009], how: '페리 약 40분', desc: '와이너리 30여 곳과 해변이 있는 섬. 선착장에서 버스나 와이너리 투어로 돌아봅니다.' },
+    ],
+    warn: { lv: 'warn', t: '귀국일 3/26은 성금요일 공휴일', d: '3/26(금)은 성금요일로 뉴질랜드 공휴일입니다. 상점·마트 대부분이 문을 닫으니 기념품은 전날까지 사세요. 와이헤케 페리는 연중 운항합니다.' },
+  },
+  {
+    id: 'hobbiton', c: 'NI', n: 9, name: '호비튼 무비 세트', en: 'Hobbiton Movie Set · Matamata', ll: [-37.8721, 175.6829], days: 'Day 10 · 오클랜드 당일치기', zoom: 15,
+    desc: '영화 〈반지의 제왕〉·〈호빗〉의 샤이어 마을을 양 목장 위에 그대로 남긴 촬영지. 호빗 구멍 44개와 그린 드래곤 주점이 있습니다.',
+    famous: ['언덕마다 있는 호빗 구멍 44개', '빌보의 집 백엔드', '그린 드래곤 주점', '연못가 물레방아와 파티 트리'],
+    enjoy: ['가이드 투어 약 2시간', '그린 드래곤에서 전용 에일·진저비어 한 잔', '백엔드 앞 기념사진', '(선택) 와이토모 반딧불 동굴과 묶은 투어'],
+    cost: [['호비튼 가이드 투어 (현지 출발)', '공식 사이트에서 날짜별 확인'], ['오클랜드 왕복 포함 투어', 'NZ$330–425'], ['와이토모 반딧불 동굴 결합 (선택)', '투어사·시즌별 상이']],
+    spots: [
+      { name: '더 샤이어스 레스트', ll: [-37.858, 175.68], desc: '투어가 출발하는 방문자 센터. 여기서 셔틀버스로 세트장에 들어갑니다.' },
+      { name: '호빗 마을 입구', ll: [-37.8721, 175.6829], how: '셔틀 약 10분', desc: '언덕을 따라 호빗 구멍이 이어지는 마을 입구.' },
+      { name: '백엔드', ll: [-37.8727, 175.6838], how: '도보 15분', desc: '마을 꼭대기 빌보와 프로도의 집. 가장 인기 있는 사진 장소입니다.' },
+      { name: '그린 드래곤 주점', ll: [-37.8711, 175.681], how: '도보 15분', desc: '투어 마지막에 음료 한 잔이 포함된 영화 속 주점.' },
+    ],
+    warn: { lv: 'ok', t: '연중 운영 · 예약 필수', d: '연중 운영하지만 시간대별 인원 제한이 있어 몇 주 전에 매진되기도 합니다. 자유 관람은 안 되고 가이드 투어로만 들어갈 수 있습니다.' },
+  },
+];
+const P = Object.fromEntries(PLACES.map(p => [p.id, p]));
+
+// 지역 내·지역 간 이동 구간
+const LEGS = [
+  { from: 'sydney', to: 'bluemtn', c: ['AU'], mode: '시드니 트레인 블루마운틴선', time: '약 2시간', cost: '왕복 A$10–20 (오팔)', day: 'Day 3 당일치기', dash: '2 6' },
+  { from: 'sydney', to: 'bondi', c: ['AU'], mode: '333번 버스 · 기차+버스', time: '약 40분', cost: 'A$3–5', day: 'Day 4' },
+  { from: 'sydney', to: 'queenstown', c: ['AU', 'SI'], mode: '에어뉴질랜드 직항 3/19 (금) 09:00 → 14:05', time: '3시간 05분', cost: '다구간 항공권에 포함', day: 'Day 5', big: true },
+  { from: 'queenstown', to: 'milford', c: ['SI'], mode: '버스 투어 + 크루즈 (테아나우 경유)', time: '편도 약 5시간', cost: 'NZ$240–340 (왕복 투어)', day: 'Day 6 당일치기', via: [[-45.414, 167.718]], dash: '2 6' },
+  { from: 'queenstown', to: 'tekapo', c: ['SI'], mode: '렌터카 (크롬웰·린디스 패스 경유)', time: '약 3시간 30분', cost: '렌터카 NZ$100–150 / 일', day: 'Day 7', via: [[-45.04, 169.2]] },
+  { from: 'tekapo', to: 'mtcook', c: ['SI'], mode: '렌터카 (푸카키 호숫가 길)', time: '약 1시간 15분', cost: '연료비', day: 'Day 8 당일치기', via: [[-44.18, 170.13]], dash: '2 6' },
+  { from: 'tekapo', to: 'auckland', c: ['SI', 'NI'], mode: '렌터카 → 크라이스트처치 → 에어뉴질랜드 3/23 (화) 18:10 → 19:35', time: '약 3시간 + 1시간 25분', cost: '항공은 다구간 항공권에 포함', day: 'Day 9', big: true, via: [[-43.4894, 172.5322]] },
+  { from: 'auckland', to: 'hobbiton', c: ['NI'], mode: '투어 버스', time: '약 2시간', cost: 'NZ$330–425 (투어 포함)', day: 'Day 10 당일치기', dash: '2 6' },
+];
+// 지역 간 큰 동선 (전체 보기). 문자열은 관광지 id, 배열은 경유 좌표(크라이스트처치)
+const BIG_ROUTE = ['sydney', 'queenstown', 'tekapo', [-43.4894, 172.5322], 'auckland'];
+const BIG = [
+  { label: '<b>호주 → 남섬</b><br>3/19 (금) 09:00 → 14:05 (3시간 05분)', at: [-40.2, 160.5] },
+  { label: '<b>남섬 → 북섬</b><br>3/23 (화) 18:10 → 19:35 (1시간 25분)', at: [-40.0, 174.2] },
+];
+// 국제선 IN/OUT 표시
+const FLIGHTS = [
+  { at: 'sydney', dir: 'top', offset: [0, -26], text: '✈ IN · 인천 → 시드니 <b>3/16 08:20</b>' },
+  { at: 'auckland', dir: 'top', offset: [0, -26], text: '✈ OUT · 오클랜드 → 인천 <b>3/26 11:45</b>' },
+];
+
+const DAYS = [
+  { d: 1, date: '3/15', w: '월', title: '인천 출발', place: null, body: '20:00 인천 출발 대한항공 직항 (10시간 20분, 기내 1박). 출발 3시간 전 공항 도착.', move: '✈ ICN 20:00 → SYD 08:20 (+1일)' },
+  { d: 2, date: '3/16', w: '화', title: '시드니 도착 · 하버 산책', place: 'sydney', body: '08:20 도착, 입국 심사 후 공항철도로 시내(약 15분). 짐은 호텔에 맡기고 더 록스 → 서큘러키 → 오페라하우스 → 왕립 식물원 → 미세스 맥쿼리스 체어에서 일몰.' },
+  { d: 3, date: '3/17', w: '수', title: '블루마운틴 당일치기', place: 'bluemtn', body: '중앙역에서 기차로 카툼바(약 2시간) → 에코 포인트 세 자매봉 → 클리프 워크 → 시닉 월드 → 루라 마을 → 저녁 시드니 복귀.', move: '🚆 기차 2시간' },
+  { d: 4, date: '3/18', w: '목', title: '본다이–쿠지 해안 산책', place: 'bondi', body: '오전 본다이 비치 → 아이스버그스 → 해안 산책로로 쿠지까지(약 2시간) → 오후 시내 → 저녁 오페라하우스 공연 또는 하버 디너 크루즈.', move: '🚌 버스 40분' },
+  { d: 5, date: '3/19', w: '금', title: '시드니 → 퀸스타운', place: 'queenstown', body: '06:30 무렵 호텔 출발 → 3/19 (금) 09:00 시드니 출발(에어뉴질랜드) → 14:05 퀸스타운 도착(시계 2시간 앞으로), 공항에서 시내 약 20분. 오후 호숫가 산책 → 퍼그버거 → 스카이라인 곤돌라·루지 → 정상에서 일몰.', move: '✈ 3/19 (금) 에어뉴질랜드 SYD 09:00 → ZQN 14:05' },
+  { d: 6, date: '3/20', w: '토', title: '밀포드 사운드 당일치기', place: 'milford', body: '아침 일찍 출발하는 버스 투어로 테아나우 → 미러 레이크 → 호머 터널 → 밀포드 사운드 크루즈(약 2시간) → 저녁 퀸스타운 복귀. 날씨가 좋으면 경비행기 귀환 선택 가능.', move: '🚌⛴ 왕복 약 12시간' },
+  { d: 7, date: '3/21', w: '일', title: '퀸스타운 → 테카포', place: 'tekapo', body: '오전 렌터카 인수 → 애로우타운 → 크롬웰 과일 가게 → 린디스 패스 → 테카포(약 3시간 30분). 선한 목자의 교회 일몰 → 밤 별 관측 투어.', move: '🚗 렌터카 3시간 30분' },
+  { d: 8, date: '3/22', w: '월', title: '아오라키/마운트쿡 당일치기', place: 'mtcook', body: '푸카키 호숫가 길로 마운트쿡 빌리지(약 1시간 15분) → 후커 밸리 트랙 왕복 약 3시간 → 태즈먼 빙하 전망대 → 저녁 테카포 스프링스 온천.', move: '🚗 1시간 15분' },
+  { d: 9, date: '3/23', w: '화', title: '테카포 → 오클랜드', place: 'auckland', body: '오전 테카포 출발 → 크라이스트처치(약 3시간), 점심과 식물원 산책 → 16:30 무렵 공항에서 렌터카 반납 → 3/23 (화) 18:10 크라이스트처치 출발(에어뉴질랜드) → 19:35 오클랜드 도착 → 늦은 저녁 바이어덕트 하버.', move: '🚗 3시간 + ✈ 3/23 (화) 에어뉴질랜드 CHC 18:10 → AKL 19:35' },
+  { d: 10, date: '3/24', w: '수', title: '호비튼 당일치기', place: 'hobbiton', body: '오클랜드 출발 투어로 마타마타(약 2시간) → 호비튼 가이드 투어 → 그린 드래곤 주점 → 저녁 오클랜드 복귀.', move: '🚌 투어 버스 2시간' },
+  { d: 11, date: '3/25', w: '목', title: '와이헤케 섬 · 오클랜드 시내', place: 'auckland', body: '오전 페리로 와이헤케 섬(약 40분), 와이너리 2–3곳 → 오후 복귀 → 마운트 이든 → 스카이 타워 일몰. 다음 날이 공휴일이라 기념품은 오늘 사기.', move: '⛴ 페리 40분' },
+  { d: 12, date: '3/26', w: '금', title: '오클랜드 → 인천', place: null, body: '09:30까지 공항 도착 → 11:45 오클랜드 출발 대한항공 직항 (11시간 55분) → 19:40 인천 도착. 성금요일 공휴일이라 시내 상점은 대부분 휴무.', move: '✈ AKL 11:45 → ICN 19:40' },
+];
+
+// 3월 15–26일 확인 사항 (작성일 2026-12-02, 일반 공개 정보 기준 — 출발 전 공식 사이트 재확인 필요)
+const CHECKS = [
+  { lv: 'stop', place: 'tekapo', t: '테카포 루핀 꽃', d: '11~12월에만 핍니다. 3월에는 볼 수 없습니다.' },
+  { lv: 'warn', place: 'milford', t: '밀포드 로드·크루즈', d: '폭우·낙석 때 SH94 도로 통제, 강풍 때 크루즈·경비행기 결항. 투어사 환불·변경 조건 확인.' },
+  { lv: 'warn', place: 'mtcook', t: '후커 밸리 트랙', d: '강풍·홍수 때 출렁다리 일시 통제. 출발 전 DOC(뉴질랜드 자연보존부) 공지 확인.' },
+  { lv: 'warn', place: 'bluemtn', t: '블루마운틴 산책로', d: '폭우·산불 위험이 높은 날 일부 트랙 통제. NSW 국립공원 사이트 확인.' },
+  { lv: 'warn', place: 'tekapo', t: '별 관측 투어', d: '구름과 달 밝기에 좌우. 날씨 취소 시 환불·다음 날 변경 가능 여부 확인.' },
+  { lv: 'warn', place: 'hobbiton', t: '호비튼 투어 매진', d: '시간대별 정원제라 일정이 정해지면 바로 예약.' },
+  { lv: 'warn', place: 'auckland', t: '3/26 성금요일 공휴일', d: '뉴질랜드 상점·마트 대부분 휴무. 공항과 일부 식당만 운영.' },
+  { lv: 'warn', place: null, t: '입국 서류: 호주 ETA · 뉴질랜드 NZeTA', d: '호주는 ETA(앱으로만 신청, 수수료 A$20). 뉴질랜드는 NZeTA(앱 NZ$17 · 웹 NZ$23)와 관광세 IVL NZ$100을 함께 냅니다. 늦어도 출발 2주 전에 신청하세요.' },
+  { lv: 'warn', place: null, t: '에어뉴질랜드 수하물 포함 운임', d: '가장 싼 Seat 운임은 기내 수하물만 포함됩니다. 3/19·3/23 구간은 위탁 수하물이 포함된 운임인지 예약할 때 확인하세요.' },
+  { lv: 'warn', place: null, t: '음식물 반입 검역', d: '호주·뉴질랜드 모두 검역이 매우 엄격합니다. 김치·육포·과일 등은 반드시 신고하고, 신고하지 않으면 현장 벌금이 부과됩니다.' },
+  { lv: 'ok', place: 'sydney', t: '시드니 주요 명소', d: '오페라하우스·하버브리지·왕립 식물원 연중 운영.' },
+  { lv: 'ok', place: 'queenstown', t: '퀸스타운 곤돌라·호수 크루즈', d: '연중 운영.' },
+  { lv: 'ok', place: null, t: '서머타임·시차', d: '여행 기간은 두 나라 모두 서머타임 중: 한국보다 시드니 2시간, 뉴질랜드 4시간 빠름. 서머타임은 4월 첫 일요일(4/4)에 끝나 기간과 겹치지 않음.' },
+];
+const SOURCES = [
+  ['뉴질랜드 도로 통제 정보 (NZTA)', 'https://www.journeys.nzta.govt.nz/'],
+  ['아오라키/마운트쿡 국립공원 (doc.govt.nz)', 'https://www.doc.govt.nz/parks-and-recreation/places-to-go/canterbury/places/aoraki-mount-cook-national-park/'],
+  ['블루마운틴 국립공원 (nationalparks.nsw.gov.au)', 'https://www.nationalparks.nsw.gov.au/visit-a-park/parks/blue-mountains-national-park'],
+  ['호주 ETA 안내 (immi.homeaffairs.gov.au)', 'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/electronic-travel-authority-601'],
+  ['뉴질랜드 NZeTA 안내 (immigration.govt.nz)', 'https://www.immigration.govt.nz/new-zealand-visas/visas/visa/nzeta'],
+  ['호비튼 무비 세트 (hobbitontours.com)', 'https://www.hobbitontours.com/'],
+  ['오페라하우스 투어 요금 (sydneyoperahouse.com)', 'https://www.sydneyoperahouse.com/tours/sydney-opera-house-tour'],
+  ['오팔 카드 하루·주간 상한 (transportnsw.info)', 'https://transportnsw.info/opal-benefits'],
+  ['스카이 타워 입장료 (skycityauckland.co.nz)', 'https://skycityauckland.co.nz/sky-tower/admissions'],
+  ['와이헤케 페리 요금 (fullers.co.nz)', 'https://www.fullers.co.nz/travel-information/understanding-our-waiheke-ferry-fares/'],
+  ['다크 스카이 프로젝트 (darkskyproject.co.nz)', 'https://www.darkskyproject.co.nz/'],
+  ['뉴질랜드 관광세 IVL (mbie.govt.nz)', 'https://www.mbie.govt.nz/immigration-and-tourism/tourism/tourism-funding/international-visitor-conservation-and-tourism-levy'],
+];
+
+// 국제선 IN/OUT 비교표
+const INOUT = [
+  ['<b>시드니 IN · 오클랜드 OUT</b><br>(다구간 항공권)', '없음', '추천. 한 방향으로 돌아 마지막에 시드니로 돌아가는 항공(약 3시간)을 아낌'],
+  ['시드니 왕복', '오클랜드 → 시드니 항공 약 3시간 + 환승 대기', '반나절 손실 + 추가 항공권'],
+  ['오클랜드 IN · 시드니 OUT', '없음', '가능. 일정 순서를 거꾸로 돌리면 됨'],
+  ['퀸스타운 IN 또는 OUT', '인천 직항 없음 (경유 필수)', '환승이 늘어 비추천'],
+];
+
+// 1인 예상 경비 (2인 여행, 숙박·렌터카는 1인분). 세 번째 값은 합계용 만 원 단위
+const COSTS = [
+  ['항공권 4구간 다구간 (ICN→SYD · SYD→ZQN · CHC→AKL · AKL→ICN, 예상)', '195–265만 원', null],
+  ['숙박 10박 (2인 1실 1인분)', 'A$450 + NZ$1,050 ≈ 115만 원', 115],
+  ['렌터카 3일 (편도 반납 수수료 포함, 1인분)', 'NZ$300 ≈ 22만 원', 22],
+  ['투어·입장료 (밀포드·별 관측·호비튼·곤돌라·스카이 타워·시닉 월드·오페라하우스·와이헤케 페리)', 'A$114 + NZ$1,000 ≈ 82만 원', 82],
+  ['현지 교통 (오팔 카드·공항철도·페리·연료)', 'A$80 + NZ$150 ≈ 18만 원', 18],
+  ['식비 (하루 약 10만 원 × 11일)', '110만 원', 110],
+];
+const AIR_KRW = [195, 265]; // 4구간 다구간 항공권 만 원 범위 (운임 미확인: 국제선 150–220 + 구간 약 45 예상)
+
+/* ───────────────── 유틸 ───────────────── */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const LV = { stop: '휴무·제한', warn: '확인 필요', ok: '정상 운영' };
+
+// 경비 문자열의 첫 금액(범위 포함)을 원화로 환산해 작게 병기. 이미 원화로 적힌 값은 건너뜀
+const CUR_RE = /(€|A\$|NZ\$)\s?(\d[\d,]*)(?:\s?[–-]\s?(?:€|A\$|NZ\$)?(\d[\d,]*))?|(\d[\d,]*)(?:\s?[–-]\s?(\d[\d,]*))?\s?(CZK|HUF)/;
+const CUR_CODE = { '€': 'EUR', 'A$': 'AUD', 'NZ$': 'NZD' };
+function toKrw(text) {
+  const s = String(text);
+  if (s.includes('원')) return null;
+  const m = s.match(CUR_RE);
+  if (!m) return null;
+  const cur = m[1] ? CUR_CODE[m[1]] : m[6];
+  const num = x => Number(String(x).replace(/,/g, ''));
+  const hi = m[3] || m[5];
+  return [num(m[2] || m[4]), ...(hi ? [num(hi)] : [])].map(v => v * FX_KRW[cur]);
+}
+const fmtWon = v => v >= 1e4
+  ? { n: (v / 1e4).toFixed(v >= 1e5 ? 0 : 1).replace(/\.0$/, ''), u: '만 원' }
+  : { n: (Math.round(v / 100) * 100).toLocaleString('ko-KR'), u: '원' };
+function wonText(text) {
+  const r = toKrw(text);
+  if (!r) return '';
+  const [a, b] = r.map(fmtWon);
+  if (!b) return `≈ ${a.n}${a.u}`;
+  return a.u === b.u ? `≈ ${a.n}–${b.n}${a.u}` : `≈ ${a.n}${a.u}–${b.n}${b.u}`;
+}
+// HTML용(작은 회색 글씨) · 텍스트용(괄호) 두 가지
+const krwTag = (text, newLine) => { const w = wonText(text); return w ? `${newLine ? '<br>' : ''}<span class="krw">${w}</span>` : ''; };
+const krwText = text => { const w = wonText(text); return w ? ` (${w})` : ''; };
+
+/* ───────────────── 지도 ───────────────── */
+const map = L.map('map', { zoomControl: false, minZoom: TRIP.minZoom, maxZoom: 16, zoomSnap: .25, attributionControl: true, maxBounds: TRIP.maxBounds });
+const zoomCtl = L.control.zoom({ position: 'topright', zoomInTitle: '확대', zoomOutTitle: '축소' }).addTo(map);
+// +/- 버튼 바로 아래에 "전체 지도" 버튼 (같은 버튼 묶음 안)
+const homeBtn = L.DomUtil.create('a', 'leaflet-control-zoom-home', zoomCtl.getContainer());
+homeBtn.href = '#';
+homeBtn.title = '전체 지도로 돌아가기';
+homeBtn.setAttribute('role', 'button');
+homeBtn.setAttribute('aria-label', '전체 지도로 돌아가기');
+homeBtn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>';
+L.DomEvent.on(homeBtn, 'click', e => { L.DomEvent.preventDefault(e); showView('all'); });
+map.attributionControl.setPrefix(false).addAttribution('경계 © Natural Earth · 사진 © Wikimedia Commons');
+const OVERVIEW = TRIP.overview;
+map.fitBounds(OVERVIEW, { padding: [20, 20] });
+
+const css = getComputedStyle(document.documentElement);
+const tok = n => css.getPropertyValue(n).trim();
+let countryLayer;
+if (REGION) {
+  countryLayer = L.geoJSON(REGION, {
+    interactive: false,
+    style: f => {
+      const on = COUNTRIES[f.properties.iso];
+      return { className: 'country', color: tok('--land-line'), weight: 1, fillColor: on ? tok('--' + f.properties.iso.toLowerCase()) : tok('--land'), fillOpacity: on ? .38 : 1 };
+    },
+  }).addTo(map);
+}
+// 테마(시스템 설정 또는 data-theme)가 바뀌면 지도 색 재적용
+function restyleCountries() {
+  const c = getComputedStyle(document.documentElement);
+  countryLayer && countryLayer.setStyle(f => {
+    const on = COUNTRIES[f.properties.iso];
+    return { color: c.getPropertyValue('--land-line').trim(), fillColor: on ? c.getPropertyValue('--' + f.properties.iso.toLowerCase()).trim() : c.getPropertyValue('--land').trim() };
+  });
+}
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', restyleCountries);
+new MutationObserver(restyleCountries).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+// 국가 간 큰 동선
+const bigRoute = L.polyline(BIG_ROUTE.map(x => typeof x === 'string' ? P[x].ll : x), { className: 'rt rt-big', weight: 3, dashArray: '8 8', interactive: false }).addTo(map);
+const bigLabels = BIG.map(b => L.tooltip({ permanent: true, direction: 'center', className: 'tip big', interactive: false }).setLatLng(b.at).setContent(b.label).addTo(map));
+const flightLabels = FLIGHTS.map(f => L.tooltip({ permanent: true, direction: f.dir, offset: f.offset, className: 'tip flight' }).setLatLng(P[f.at].ll).setContent(f.text).addTo(map));
+
+// 국가 내 세부 동선 (국가 선택 시 표시)
+const legLayers = LEGS.map(leg => {
+  const pts = [P[leg.from].ll, ...(leg.via || []), P[leg.to].ll];
+  const line = L.polyline(pts, { className: 'rt rt-det ' + leg.c[0], weight: 4, dashArray: leg.dash || null, interactive: false }).addTo(map);
+  const mid = pts.length > 2 ? pts[Math.floor(pts.length / 2)] : [(pts[0][0] + pts[1][0]) / 2, (pts[0][1] + pts[1][1]) / 2];
+  const tip = L.tooltip({ permanent: true, direction: 'center', className: 'tip hide' }).setLatLng(mid)
+    .setContent(`${esc(leg.mode)}<br><b>${esc(leg.time)} · ${esc(leg.cost)}</b>${krwTag(leg.cost, true)}`).addTo(map);
+  return { leg, line, tip };
+});
+
+// 국가 핀
+const countryMarkers = {};
+Object.entries(COUNTRIES).forEach(([code, c]) => {
+  const icon = L.divIcon({ className: 'cpin', iconSize: [0, 0], html: `<div class="c ${code}" role="button" aria-label="${c.name} 관광지 보기"><div class="ring">${code}</div><div class="name">${c.name}</div></div>` });
+  countryMarkers[code] = L.marker(c.pin, { icon, keyboard: true, title: c.name, zIndexOffset: 1000 }).addTo(map).on('click', () => selectCountry(code));
+});
+
+// 관광지 핀 (국가 선택 시 fade-in)
+const placeMarkers = {};
+PLACES.forEach(p => {
+  const flag = p.warn.lv === 'stop' ? '<em>●</em>' : '';
+  const icon = L.divIcon({ className: 'pin-wrap', iconSize: [0, 0], iconAnchor: [0, 36], html: `<div class="pin ${p.c}" data-id="${p.id}"><div class="dot"><span>${p.n}</span></div><div class="lbl">${p.name}${flag}</div></div>` });
+  placeMarkers[p.id] = L.marker(p.ll, { icon, title: p.name, keyboard: true, zIndexOffset: 500 }).addTo(map).on('click', () => selectPlace(p.id));
+});
+
+// 관광지 내 세부 스팟·도보 동선 (관광지 선택 시)
+const spotLayers = {};
+PLACES.forEach(p => {
+  const markers = p.spots.map((s, i) => L.marker(s.ll, { title: s.name, keyboard: true, zIndexOffset: 800, icon: L.divIcon({ className: 'spot-wrap', iconSize: [0, 0], iconAnchor: [0, 11], html: `<div class="spot${s.goto ? ' goto' : ''}"><i>${i + 1}</i><span>${esc(s.name)}${s.closed ? ' <em>휴무</em>' : ''}</span></div>` }) })
+    .addTo(map).on('click', () => s.goto ? selectPlace(s.goto) : selectSpot(p.id, i)));
+  const line = L.polyline(p.spots.map(s => s.ll), { className: 'rt rt-walk', weight: 3, dashArray: '2 7', lineCap: 'round', interactive: false }).addTo(map);
+  const tips = p.spots.slice(1).map((s, i) => {
+    const a = p.spots[i].ll, b = s.ll;
+    return L.tooltip({ permanent: true, direction: 'center', className: 'tip hide' }).setLatLng([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]).setContent(`<b>${esc(s.how)}</b>`).addTo(map);
+  });
+  spotLayers[p.id] = { markers, line, tips };
+});
+
+const setCls = (layer, cls, on) => { const el = layer.getElement ? layer.getElement() : layer._path; el && el.classList.toggle(cls, on); };
+
+/* ───────────────── 상태 전환 ───────────────── */
+let state = { country: null, place: null, spot: null, view: 'all' };
+
+function applyMap() {
+  const { country, place, spot } = state;
+  Object.entries(countryMarkers).forEach(([code, m]) => setCls(m, 'dim', !!country && country !== code));
+  PLACES.forEach(p => {
+    // 관광지를 고르면 관광지 핀은 숨기고 세부 스팟 핀이 대신함
+    const show = country === p.c && !place;
+    setCls(placeMarkers[p.id], 'on', show);
+    const pin = placeMarkers[p.id].getElement()?.querySelector('.pin');
+    pin && pin.classList.toggle('sel', place === p.id);
+  });
+  const activeC = country || (place && P[place].c);
+  legLayers.forEach(({ leg, line, tip }) => {
+    const on = !!activeC && leg.c.includes(activeC);
+    setCls(line, 'on', on);
+    setCls(tip, 'hide', !on || !!place);
+  });
+  bigLabels.forEach(t => setCls(t, 'hide', !!activeC));
+  flightLabels.forEach(t => setCls(t, 'hide', !!place));
+  Object.entries(spotLayers).forEach(([id, s]) => {
+    const on = place === id;
+    s.markers.forEach((m, i) => {
+      setCls(m, 'on', on);
+      const el = m.getElement()?.querySelector('.spot');
+      el && el.classList.toggle('sel', on && spot === i);
+    });
+    setCls(s.line, 'on', on);
+    s.tips.forEach(t => setCls(t, 'hide', !on));
+  });
+  if (countryLayer) countryLayer.eachLayer(l => {
+    const iso = l.feature.properties.iso;
+    if (COUNTRIES[iso]) l.setStyle({ fillOpacity: activeC ? (iso === activeC ? .55 : .15) : .38 });
+  });
+  $('#hint').style.opacity = activeC ? 0 : 1;
+  document.querySelectorAll('.rail button').forEach(b => {
+    const pressed = (b.dataset.c && b.dataset.c === activeC && !place) || (b.dataset.view && !activeC && b.dataset.view === state.view);
+    b.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+  });
+}
+
+/* 모바일 바텀시트: 지도에서 고른 내용이 바로 보이도록 패널을 지도 위로 띄움 */
+const mobileMQ = matchMedia('(max-width: 820px)');
+const isMobile = () => mobileMQ.matches;
+function openSheet() {
+  if (!isMobile()) return;
+  const wasOpen = $('#panel').classList.contains('sheet');
+  $('#panel').classList.add('sheet');
+  document.body.classList.add('sheet-open');
+  if (!wasOpen) {
+    // 지도가 화면 맨 위(버튼 줄 아래)에 오도록 스크롤
+    const railH = $('.rail').offsetHeight;
+    scrollTo({ top: $('.map-wrap').getBoundingClientRect().top + scrollY - railH, behavior: 'smooth' });
+  }
+}
+function closeSheet() {
+  const el = $('#panel');
+  el.classList.remove('sheet', 'full', 'dragging');
+  el.style.height = '';
+  document.body.classList.remove('sheet-open');
+  updateSheetHint();
+}
+
+/* ── 바텀시트 스와이프 ──
+   반 높이에서 위로 → 상단 버튼 줄 바로 아래까지 확장
+   확장 상태에서 아래로 → 반 높이로 복귀 / 반 높이에서 아래로 → 닫힘(누르기 전 상태) */
+const sheetEl = $('#panel');
+// 버튼 줄이 화면 맨 위에 붙은(sticky) 상태 기준: 화면 높이 - (상단 안전영역 + 버튼 줄 높이)
+const railStuckBottom = () => (parseFloat(getComputedStyle($('.rail')).top) || 0) + $('.rail').offsetHeight;
+const sheetFullPx = () => innerHeight - railStuckBottom();
+const sheetHalfPx = () => innerHeight * .52;
+function updateSheetHint() {
+  const h = $('#sheet-hint');
+  if (h) h.textContent = sheetEl.classList.contains('full') ? '아래로 밀면 작게' : '위로 밀면 크게 · 아래로 밀면 닫기';
+}
+function setSheetFull(full) {
+  if (full) {
+    // 헤더가 보이는 위치라면 버튼 줄이 맨 위에 붙도록 스크롤 (시트 윗변 = 버튼 줄 바로 아래)
+    const target = $('.map-wrap').getBoundingClientRect().top + scrollY - $('.rail').offsetHeight;
+    if (scrollY < target - 1) scrollTo({ top: target, behavior: 'smooth' });
+  }
+  sheetEl.style.setProperty('--sheet-full', sheetFullPx() + 'px');
+  sheetEl.classList.toggle('full', full);
+  sheetEl.style.height = '';
+  updateSheetHint();
+}
+let drag = null;
+sheetEl.addEventListener('touchstart', e => {
+  if (!sheetEl.classList.contains('sheet') || e.touches.length !== 1) return;
+  const onBar = !!e.target.closest('.sheet-bar') && !e.target.closest('button');
+  drag = { y0: e.touches[0].clientY, x0: e.touches[0].clientX, h0: sheetEl.getBoundingClientRect().height, onBar, axis: null, dy: 0, t0: Date.now(), scrollTop: sheetEl.scrollTop };
+}, { passive: true });
+sheetEl.addEventListener('touchmove', e => {
+  if (!drag) return;
+  const dx = e.touches[0].clientX - drag.x0, dy = e.touches[0].clientY - drag.y0;
+  if (!drag.axis) {
+    if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+    drag.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+    const full = sheetEl.classList.contains('full');
+    // 시트를 움직일지, 내용을 스크롤할지 결정
+    drag.active = drag.axis === 'y' && (drag.onBar || (!full && dy < 0) || (drag.scrollTop <= 0 && dy > 0));
+    if (drag.active) sheetEl.classList.add('dragging');
+  }
+  if (!drag.active) return;
+  e.preventDefault();
+  drag.dy = dy;
+  const h = Math.max(0, Math.min(sheetFullPx(), drag.h0 - dy));
+  sheetEl.style.height = h + 'px';
+}, { passive: false });
+function endDrag() {
+  if (!drag) return;
+  const d = drag; drag = null;
+  if (!d.active) return;
+  sheetEl.classList.remove('dragging');
+  const fast = Math.abs(d.dy) / Math.max(1, Date.now() - d.t0) > .5; // 빠르게 튕긴 경우
+  const far = Math.abs(d.dy) > 60;
+  const wasFull = sheetEl.classList.contains('full');
+  if ((far || fast) && d.dy < 0) setSheetFull(true);
+  else if ((far || fast) && d.dy > 0) {
+    if (wasFull && d.h0 - d.dy > sheetHalfPx() * .6) setSheetFull(false);
+    else { sheetEl.style.height = '0px'; setTimeout(closeSheet, 280); } // 아래로 내려가며 닫힘
+  } else { sheetEl.style.height = ''; }
+}
+sheetEl.addEventListener('touchend', endDrag);
+sheetEl.addEventListener('touchcancel', endDrag);
+addEventListener('resize', () => { if (sheetEl.classList.contains('full')) sheetEl.style.setProperty('--sheet-full', sheetFullPx() + 'px'); });
+mobileMQ.addEventListener('change', e => { if (!e.matches) closeSheet(); });
+// 시트에 가려지는 지도 아랫부분만큼 여백을 줘서 핀이 보이는 영역에 오게 함
+function fitOpts(base) {
+  if (!isMobile()) return { padding: [base, base] };
+  const railH = $('.rail').offsetHeight, mapH = $('.map-wrap').offsetHeight;
+  const hidden = railH + mapH - innerHeight * .48;
+  return { paddingTopLeft: [24, 24], paddingBottomRight: [24, Math.max(24, hidden + 16)] };
+}
+
+function selectCountry(code) {
+  state = { country: code, place: null, spot: null, view: 'country' };
+  openSheet();
+  map.flyToBounds(COUNTRIES[code].bounds, { ...fitOpts(40), duration: .8 });
+  renderCountry(code);
+  applyMap();
+}
+function selectPlace(id) {
+  const p = P[id];
+  const samePlace = state.place === id;
+  state = { country: p.c, place: id, spot: null, view: 'place' };
+  openSheet();
+  const b = L.latLngBounds(p.spots.map(s => s.ll));
+  if (!samePlace) map.flyToBounds(b, { ...fitOpts(60), maxZoom: p.zoom, duration: .8 });
+  renderPlace(id);
+  applyMap();
+}
+function selectSpot(id, i) {
+  const p = P[id];
+  const sameView = state.place === id;
+  state = { country: p.c, place: id, spot: i, view: 'spot' };
+  openSheet();
+  if (!sameView) map.flyToBounds(L.latLngBounds(p.spots.map(s => s.ll)), { ...fitOpts(60), maxZoom: p.zoom, duration: .8 });
+  else {
+    // 같은 관광지 안에서는 줌을 다시 하지 않음(떨림 방지). 가려진 경우에만 필요한 만큼 이동
+    const o = fitOpts(60);
+    map.panInside(p.spots[i].ll, { paddingTopLeft: o.paddingTopLeft || o.padding, paddingBottomRight: o.paddingBottomRight || o.padding });
+  }
+  renderSpot(id, i);
+  applyMap();
+}
+function showView(view) {
+  state = { country: null, place: null, spot: null, view };
+  closeSheet();
+  map.flyToBounds(OVERVIEW, { padding: [20, 20], duration: .8 });
+  ({ all: renderAll, cost: renderCost, check: renderCheck })[view]();
+  applyMap();
+}
+
+/* ───────────────── 패널 렌더링 ───────────────── */
+const panel = $('#panel-in');
+const setPanel = html => { panel.innerHTML = html; $('#panel').scrollTop = 0; };
+$('#sheet-close').addEventListener('click', closeSheet);
+
+function dayList(filter) {
+  return `<ol class="days">${DAYS.filter(filter || (() => true)).map(d => {
+    const p = d.place && P[d.place];
+    return `<li${p ? ` class="${p.c}"` : ''}><div class="d">Day<b>${d.d}</b>${d.date} ${d.w}</div><div>
+      <div class="t">${p ? `<button class="linkish" data-place="${p.id}">${esc(d.title)}</button>` : esc(d.title)}${p ? `<span class="chip ${p.c}">${COUNTRIES[p.c].name}</span>` : ''}</div>
+      ${d.move ? `<div class="mv">${esc(d.move)}</div>` : ''}
+      <div class="s">${esc(d.body)}</div></div></li>`;
+  }).join('')}</ol>`;
+}
+
+// 국가별 루트 보드: 국가 카드(컬러 상단 띠 · 일차 배지) 안에 관광지를 묶어 한눈에 보여줌
+function routeBoard() {
+  return `<div class="board">${Object.entries(COUNTRIES).map(([code, c]) => {
+    const places = PLACES.filter(p => p.c === code);
+    const days = DAYS.filter(d => d.place && P[d.place].c === code).map(d => d.d);
+    return `<section class="col ${code}" aria-label="${c.name} 관광지">
+      <div class="col-head"><div><button class="linkish col-title" data-country="${code}">${c.name}</button><div class="col-sub">${esc(c.nights.split(' (')[0])} · 관광지 ${places.length}곳</div></div>
+      <span class="chip ${code}">Day ${Math.min(...days)}–${Math.max(...days)}</span></div>
+      <ul class="col-items">${places.map(p => `<li><button type="button" data-place="${p.id}"><span class="num ${p.c}">${p.n}</span>${p.name}${p.warn.lv === 'stop' ? '<em>제한</em>' : ''}<span class="dd">${esc(p.days.split(' · ')[0])}</span></button></li>`).join('')}</ul>
+    </section>`;
+  }).join('')}</div>`;
+}
+
+// 항공편 카드 (FLIGHT_PLAN이 비면 표시 안 함)
+function flightCard() {
+  if (!FLIGHT_PLAN.length) return '';
+  return `<div><h3>항공편${FLIGHT_NOTE ? ` · ${esc(FLIGHT_NOTE)}` : ''}</h3><ol class="flights">${FLIGHT_PLAN.map(f => `
+    <li><div class="fl-date">${esc(f.date)}${f.kind ? `<span class="chip">${esc(f.kind)}</span>` : ''}</div>
+      <div class="fl-route">
+        <div class="fl-pt"><b class="mono">${esc(f.dep)}</b><span>${esc(f.from)}</span></div>
+        <div class="fl-mid"><span class="mono">${esc(f.dur)}</span><i aria-hidden="true"></i><span>${esc(f.carrier)} · 직항</span></div>
+        <div class="fl-pt end"><b class="mono">${esc(f.arr)}${f.plus ? `<sup>+${f.plus}일</sup>` : ''}</b><span>${esc(f.to)}</span></div>
+      </div>${f.note ? `<div class="fl-note">${esc(f.note)}</div>` : ''}</li>`).join('')}</ol></div>`;
+}
+
+// 관광지 화면 아래 이전·다음 관광지 버튼 (번호 순)
+function placeNav(id) {
+  const i = PLACES.findIndex(p => p.id === id), prev = PLACES[i - 1], next = PLACES[i + 1];
+  if (!prev && !next) return '';
+  return `<div class="place-nav">${prev ? `<button class="back" data-place="${prev.id}">‹ ${prev.n}. ${esc(prev.name)}</button>` : ''}${next ? `<button class="back" data-place="${next.id}">${next.n}. ${esc(next.name)} ›</button>` : ''}</div>`;
+}
+
+function renderAll() {
+  setPanel(`
+    <div class="eyebrow">2027년 3월 · 10박 12일 · 2개국 3개 지역 9곳</div>
+    <h2>시드니로 들어가 남섬을 거쳐 오클랜드에서 나오는 한 방향 동선</h2>
+    <p class="lead">되돌아가는 구간 없이 시드니 → 뉴질랜드 남섬 → 북섬으로 이동합니다. 3월은 남반구 늦여름~초가을이라 해가 길어 밀포드 사운드·후커 밸리 같은 야외 일정을 넣기 좋습니다. 남섬은 렌터카로 퀸스타운에서 빌려 크라이스트처치에서 반납합니다.</p>
+    ${routeBoard()}
+    ${flightCard()}
+    <div class="alert stop"><strong>3월에 꼭 알아둘 것</strong><span>테카포 루핀 꽃은 11~12월에만 피고, 밀포드 사운드는 날씨에 따라 도로·크루즈가 멈출 수 있습니다. 귀국일 3/26은 뉴질랜드 공휴일(성금요일)입니다. 왼쪽 <b>3월 운영</b> 버튼에서 전체 목록을 볼 수 있어요.</span></div>
+    <div><h3>DAY BY DAY</h3>${dayList()}</div>`);
+}
+
+function renderCountry(code) {
+  const c = COUNTRIES[code];
+  const places = PLACES.filter(p => p.c === code);
+  const legs = LEGS.filter(l => l.c.includes(code));
+  setPanel(`
+    <button class="back" data-back>← 전체 일정</button>
+    <div class="eyebrow"><span class="chip ${code}">${code}</span>${esc(c.nights)}</div>
+    <h2>${c.name}</h2>
+    <dl class="kv"><dt>통화</dt><dd>${esc(c.money)}</dd><dt>관광지</dt><dd>${places.map(p => `<button class="linkish" data-place="${p.id}">${p.n}. ${p.name}</button>`).join(' · ')}</dd></dl>
+    <div><h3>국가 내 이동</h3><ol class="steps">${legs.map(l => `<li><div>${P[l.from].name} → ${P[l.to].name} <span class="chip">${esc(l.day)}</span><span class="how">${esc(l.mode)} · ${esc(l.time)} · ${esc(l.cost)}${krwTag(l.cost)}</span></div></li>`).join('')}</ol></div>
+    <div><h3>일정</h3>${dayList(d => d.place && P[d.place].c === code)}</div>`);
+}
+
+const fmtViews = n => n >= 1e4 ? `${(n / 1e4).toFixed(n >= 1e5 ? 0 : 1)}만` : n.toLocaleString();
+// 좋아요 = Commons 커뮤니티 투표 평가 (추천 3 · 우수/가치/오늘의 사진 각 1), 점수 = 조회수 × (1 + 0.5 × 좋아요)
+const score = s => (s.views || 1) * (1 + .5 * (s.likes || 0)); // 조회수가 없으면 평가만으로 순위
+const TAG_KO = { featured: '추천 사진', quality: '우수 사진', valued: '가치 사진', potd: '오늘의 사진', poty: '올해의 사진' };
+const likeLabel = s => (s.tags || []).map(t => TAG_KO[t]).filter(Boolean).join('·');
+const spotShots = (id, i) => ((SPOT_PHOTOS[id] || [])[i] || []).map(s => ({ ...s, spot: P[id].spots[i].name }));
+
+// 관광지 대표 갤러리: 각 스팟의 1위 사진을 점수 순으로, 이어서 나머지 사진 (최대 10장, 중복 제외)
+function placeShots(id) {
+  const lists = P[id].spots.map((s, i) => s.goto ? [] : spotShots(id, i));
+  const firsts = lists.map(l => l[0]).filter(Boolean).sort((a, b) => score(b) - score(a));
+  const rest = lists.flatMap(l => l.slice(1)).sort((a, b) => score(b) - score(a));
+  const seen = new Set();
+  return [...firsts, ...rest].filter(s => !seen.has(s.title) && seen.add(s.title)).slice(0, 10);
+}
+
+function gallery(shots, label) {
+  if (!shots.length) return Object.keys(SPOT_PHOTOS).length
+    ? '<p class="lead" style="color:var(--muted);font-size:.85rem">이 장소는 공개 사진이 충분하지 않아 사진을 싣지 않았습니다.</p>'
+    : '<p class="lead" style="color:var(--muted);font-size:.85rem">장소 사진은 준비 중입니다.</p>';
+  return `<div class="gallery"><div class="shots" id="shots" tabindex="0" aria-label="사진 갤러리">${shots.map((s, i) => `
+    <figure><img src="${esc(s.file)}" alt="${esc(s.spot || label)} 사진 ${i + 1}" loading="${i ? 'lazy' : 'eager'}" width="800" height="533">
+    <figcaption><b>${esc(s.spot || label)}</b>${s.views ? ` · 조회 <span class="views">${fmtViews(s.views)}</span>회/년` : ''}${s.likes ? ` · <span style="color:var(--accent)">★ ${esc(likeLabel(s))}</span>` : ''} ·${esc(s.artist || '작자 미상')} · ${esc(s.license)} · <a href="${esc(s.page)}" target="_blank" rel="noopener">원본</a></figcaption></figure>`).join('')}</div>
+    ${shots.length > 1 ? `<button class="gal-btn prev" data-gal="-1" aria-label="이전 사진">‹</button><button class="gal-btn next" data-gal="1" aria-label="다음 사진">›</button>` : ''}
+    <span class="gal-count" id="gal-count">1 / ${shots.length}</span></div>`;
+}
+
+function renderPlace(id) {
+  const p = P[id];
+  setPanel(`
+    <button class="back" data-country="${p.c}">← ${COUNTRIES[p.c].name}</button>
+    <div class="eyebrow"><span class="chip ${p.c}">${p.n}</span>${esc(p.days)}</div>
+    <h2>${p.name} <span style="font-size:.8rem;color:var(--muted);font-family:var(--f-body)">${esc(p.en)}</span></h2>
+    ${gallery(placeShots(id), p.name)}
+    <p class="lead">${esc(p.desc)}</p>
+    <div class="alert ${p.warn.lv}"><strong>${LV[p.warn.lv]} · ${esc(p.warn.t)}</strong>${esc(p.warn.d)}</div>
+    <div><h3>유명한 것</h3><ul class="bul">${p.famous.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div><h3>즐길거리</h3><ul class="bul">${p.enjoy.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div><h3>경비 (1인 · 예상)</h3><dl class="kv">${p.cost.map(([k, v]) => `<dt>${esc(k)}</dt><dd class="mono">${esc(v)}${krwTag(v)}</dd>`).join('')}</dl></div>
+    <div><h3>세부 동선 · 눌러서 장소별 사진 보기</h3><ol class="steps">${p.spots.map((s, i) => `<li><div><button class="linkish" ${s.goto ? `data-place="${s.goto}"` : `data-spot="${i}" data-of="${p.id}"`}>${i + 1}. ${esc(s.name)}${s.goto ? ' ›' : ''}</button>${s.closed ? ' <span class="chip" style="color:var(--stop)">휴무</span>' : ''}${s.how ? `<span class="how">${esc(s.how)}</span>` : ''}</div></li>`).join('')}</ol></div>`);
+  panel.insertAdjacentHTML('beforeend', placeNav(id));
+  bindGallery();
+}
+
+function renderSpot(id, i) {
+  const p = P[id], s = p.spots[i];
+  const prev = i > 0 && !p.spots[i - 1].goto ? i - 1 : null;
+  const next = i < p.spots.length - 1 && !p.spots[i + 1].goto ? i + 1 : null;
+  setPanel(`
+    <button class="back" data-place="${id}">← ${p.name}</button>
+    <div class="eyebrow"><span class="chip ${p.c}">${p.n}-${i + 1}</span>${p.name} 세부 스팟 ${i + 1} / ${p.spots.length}${s.how ? ` · 이전 스팟에서 ${esc(s.how)}` : ''}</div>
+    <h2>${esc(s.name)}</h2>
+    ${gallery(spotShots(id, i), s.name)}
+    <p class="lead">${esc(s.desc || '')}</p>
+    ${s.closed ? `<div class="alert stop"><strong>휴무 · 3월 미운영</strong>${esc(p.warn.d)}</div>` : ''}
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      ${prev !== null ? `<button class="back" data-spot="${prev}" data-of="${id}">‹ ${esc(p.spots[prev].name)}</button>` : ''}
+      ${next !== null ? `<button class="back" data-spot="${next}" data-of="${id}">${esc(p.spots[next].name)} ›</button>` : ''}
+    </div>`);
+  bindGallery();
+}
+
+function bindGallery() {
+  const shots = $('#shots');
+  if (shots) shots.addEventListener('scroll', () => {
+    const i = Math.round(shots.scrollLeft / shots.clientWidth);
+    $('#gal-count').textContent = `${i + 1} / ${shots.children.length}`;
+  }, { passive: true });
+}
+
+function renderCost() {
+  const local = COSTS.reduce((a, r) => a + (r[2] || 0), 0); // 만 원
+  setPanel(`
+    <div class="eyebrow">IN–OUT 최적화 · 1인 예상 경비</div>
+    <h2>왜 시드니 IN, 오클랜드 OUT인가</h2>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>방식</th><th>되돌아가는 이동</th><th>판단</th></tr></thead>
+      <tbody>${INOUT.map(([a, b, c]) => `<tr><td>${a}</td><td>${esc(b)}</td><td>${esc(c)}</td></tr>`).join('')}</tbody></table></div>
+    <div><h3>지역 간 · 도시 간 이동</h3><div class="tbl-wrap"><table>
+      <thead><tr><th>구간</th><th>수단 · 시간</th><th class="num">1인</th></tr></thead>
+      <tbody>${LEGS.map(l => `<tr><td>${P[l.from].name} → ${P[l.to].name}</td><td>${esc(l.mode)}<span class="sub">${esc(l.time)}</span></td><td class="num cost">${esc(l.cost)}${krwTag(l.cost)}</td></tr>`).join('')}</tbody></table></div></div>
+    <div><h3>1인 총경비 (2인 여행 기준)</h3><div class="tbl-wrap"><table>
+      <tbody>${COSTS.map(([k, v]) => `<tr><td>${esc(k)}</td><td class="num cost">${esc(v)}${krwTag(v)}</td></tr>`).join('')}
+      <tr class="sum"><td>현지 경비 합계 (항공권 제외)</td><td class="num">약 ${local}만 원</td></tr>
+      <tr class="sum"><td>항공권 포함 총액</td><td class="num">약 ${local + AIR_KRW[0]}–${local + AIR_KRW[1]}만 원</td></tr></tbody></table></div>
+    <p class="s" style="font-size:.8rem;color:var(--muted);margin:6px 0 0">원화는 ${FX_NOTE} 환산: A$1 = ${FX_KRW.AUD}원, NZ$1 = ${FX_KRW.NZD}원. 공개 요금을 바탕으로 한 대략적인 예상치이며 2027년 요금은 달라질 수 있습니다. 항공권은 출발 3–5개월 전 다구간으로 검색하세요.</p></div>`);
+}
+
+function renderCheck() {
+  const order = { stop: 0, warn: 1, ok: 2 };
+  setPanel(`
+    <div class="eyebrow">2027.03.15 – 03.26 · 작성일 2026.12.02</div>
+    <h2>3월에 제한되거나 확인할 것</h2>
+    <p class="lead">요금·입국 서류는 2026.12.02에 공식 사이트와 판매처를 확인해 반영했습니다(대부분 2026년 요금). 2027년 요금과 날씨에 좌우되는 일정은 출발 2주 전과 전날에 한 번 더 확인하세요.</p>
+    <div style="display:grid;gap:10px">${CHECKS.slice().sort((a, b) => order[a.lv] - order[b.lv]).map(c => `
+      <div class="alert ${c.lv}"><strong>${LV[c.lv]}${c.place ? ` · <button class="linkish" data-place="${c.place}" style="font-size:inherit">${P[c.place].name}</button>` : ''}</strong><b>${esc(c.t)}</b>${esc(c.d)}</div>`).join('')}</div>
+    <div><h3>출처</h3><ul class="bul" style="font-size:.82rem">${SOURCES.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul></div>`);
+}
+
+/* ───────────────── 총정리 텍스트 ───────────────── */
+function summaryText() {
+  const local = COSTS.reduce((a, r) => a + (r[2] || 0), 0); // 만 원
+  const lines = [], L = { push: s => lines.push(s), join: j => lines.join(j) };
+  L.push(`■ ${TRIP.title} (${TRIP.dates})`);
+  L.push(`동선: ${TRIP.route}`);
+  L.push(`IN/OUT: ${TRIP.inout}`);
+  L.push(`숙박: ${TRIP.stay}`);
+  if (FLIGHT_PLAN.length) {
+    L.push('');
+    L.push(`■ 항공편${FLIGHT_NOTE ? ` (${FLIGHT_NOTE})` : ''}`);
+    FLIGHT_PLAN.forEach(f => L.push(`- ${f.date} ${f.from} ${f.dep} → ${f.to} ${f.arr}${f.plus ? `(+${f.plus}일)` : ''} · ${f.carrier} 직항 ${f.dur}${f.note ? ` · ${f.note}` : ''}`));
+  }
+  L.push('');
+  L.push('■ 일정');
+  DAYS.forEach(d => L.push(`Day ${d.d} (${d.date} ${d.w}) ${d.title}${d.move ? ` [${d.move}]` : ''}\n  - ${d.body}`));
+  L.push('');
+  L.push('■ 이동 수단·소요 시간 (1인)');
+  LEGS.forEach(l => L.push(`- ${P[l.from].name} → ${P[l.to].name}: ${l.mode}, ${l.time}, ${l.cost}${krwText(l.cost)}`));
+  L.push('');
+  L.push('■ 관광지 요약');
+  PLACES.forEach(p => {
+    L.push(`[${p.n}] ${p.name} (${p.days})`);
+    L.push(`  ${p.desc}`);
+    L.push(`  유명: ${p.famous.join(' / ')}`);
+    L.push(`  즐길거리: ${p.enjoy.join(' / ')}`);
+    L.push(`  경비: ${p.cost.map(([k, v]) => `${k} ${v}${krwText(v)}`).join(' / ')}`);
+    L.push(`  3월 주의: ${p.warn.t} - ${p.warn.d}`);
+  });
+  L.push('');
+  L.push('■ 1인 예상 경비 (2인 여행)');
+  COSTS.forEach(([k, v]) => L.push(`- ${k}: ${v}${krwText(v)}`));
+  L.push(`- 현지 경비 합계 약 ${local}만 원 (A$1=${FX_KRW.AUD}원, NZ$1=${FX_KRW.NZD}원, ${FX_NOTE}), 항공권 포함 약 ${local + AIR_KRW[0]}–${local + AIR_KRW[1]}만 원`);
+  L.push('');
+  L.push('■ 3월 15–26일 확인 사항');
+  CHECKS.forEach(c => L.push(`- [${LV[c.lv]}] ${c.t}: ${c.d}`));
+  L.push('');
+  L.push('■ 예약 체크리스트');
+  ['4구간 다구간 항공권 (ICN→SYD 3/15 · SYD→ZQN 3/19 · CHC→AKL 3/23 · AKL→ICN 3/26) · 에어뉴질랜드 구간 위탁 수하물 포함 운임', '호주 ETA · 뉴질랜드 NZeTA + 관광세(IVL)', '밀포드 사운드 투어 (3/20, 환불 조건 확인)', '렌터카 (퀸스타운 인수 → 크라이스트처치 반납)', '테카포 숙소 · 별 관측 투어', '호비튼 투어 (3/24, 조기 매진)'].forEach(x => L.push(`□ ${x}`));
+  return L.join('\n');
+}
+
+/* ───────────────── 이벤트 ───────────────── */
+document.querySelector('.rail').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'btn-sum') return openSummary();
+  if (b.dataset.c) return selectCountry(b.dataset.c);
+  if (b.dataset.view) return showView(b.dataset.view);
+});
+panel.addEventListener('click', e => {
+  const t = e.target.closest('[data-place],[data-country],[data-back],[data-gal],[data-spot]'); if (!t) return;
+  if (t.dataset.spot) selectSpot(t.dataset.of, +t.dataset.spot);
+  else if (t.dataset.place) selectPlace(t.dataset.place);
+  else if (t.dataset.country) selectCountry(t.dataset.country);
+  else if ('back' in t.dataset) showView('all');
+  else if (t.dataset.gal) {
+    const s = $('#shots'); s.scrollBy({ left: s.clientWidth * +t.dataset.gal, behavior: 'smooth' });
+  }
+});
+panel.addEventListener('keydown', e => {
+  if (e.target.id !== 'shots' || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+  e.preventDefault();
+  e.target.scrollBy({ left: e.target.clientWidth * (e.key === 'ArrowRight' ? 1 : -1), behavior: 'smooth' });
+});
+
+const modal = $('#modal');
+function openSummary() {
+  try { $('#summary-text').textContent = summaryText(); }
+  catch (err) { $('#summary-text').textContent = '총정리를 만드는 중 문제가 생겼습니다. 페이지를 새로고침한 뒤 다시 눌러 주세요.\n(' + err.message + ')'; }
+  modal.hidden = false;
+  document.documentElement.style.overflow = 'hidden'; // 뒤 페이지 스크롤 잠금
+  $('#btn-sum').setAttribute('aria-pressed', 'true');
+  $('.modal-body').scrollTop = 0;
+  $('#close-btn').focus({ preventScroll: true });
+}
+function closeSummary() {
+  modal.hidden = true;
+  document.documentElement.style.overflow = '';
+  $('#btn-sum').setAttribute('aria-pressed', 'false');
+  $('#btn-sum').focus({ preventScroll: true });
+}
+$('#close-btn').addEventListener('click', closeSummary);
+modal.addEventListener('click', e => { if (e.target === modal) closeSummary(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeSummary(); });
+// 복사: 클립보드 API → execCommand → 텍스트 선택 순으로 시도 (게시 화면에선 클립보드가 막히거나 응답이 없을 수 있음)
+$('#copy-btn').addEventListener('click', async () => {
+  const btn = $('#copy-btn'), text = $('#summary-text').textContent;
+  const done = msg => { btn.textContent = msg; setTimeout(() => { btn.textContent = '텍스트 복사'; }, 2500); };
+  try {
+    if (!navigator.clipboard) throw new Error('no clipboard');
+    await Promise.race([navigator.clipboard.writeText(text), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 1500))]);
+    return done('복사됨');
+  } catch {}
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
+    document.body.appendChild(ta); ta.select();
+    const ok = document.execCommand('copy'); ta.remove();
+    if (ok) return done('복사됨');
+  } catch {}
+  const r = document.createRange(); r.selectNodeContents($('#summary-text'));
+  const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+  done('텍스트를 선택했어요 · 길게 눌러 복사');
+});
+
+// 첫 화면: 전체 일정
+renderAll();
+map.whenReady(() => setTimeout(applyMap, 0));
+</script>
+
+</html>

@@ -1,0 +1,179 @@
+{
+ "prague": [
+  {
+   "file": "img/prague-1.jpg",
+   "title": "Prague 07-2016 View from Old Town Hall Tower img3.jpg",
+   "artist": "A.Savin",
+   "license": "FAL",
+   "page": "https://commons.wikimedia.org/wiki/File:Prague_07-2016_View_from_Old_Town_Hall_Tower_img3.jpg"
+  },
+  {
+   "file": "img/prague-2.jpg",
+   "title": "Prague 07-2016 view from Lesser Town Tower of Charles Bridge img3.jpg",
+   "artist": "A.Savin",
+   "license": "FAL",
+   "page": "https://commons.wikimedia.org/wiki/File:Prague_07-2016_view_from_Lesser_Town_Tower_of_Charles_Bridge_img3.jpg"
+  },
+  {
+   "file": "img/prague-3.jpg",
+   "title": "Karlův most Praha, Staré Město 20170810 007.jpg",
+   "artist": "Tilman2007",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Karl%C5%AFv_most_Praha,_Star%C3%A9_M%C4%9Bsto_20170810_007.jpg"
+  }
+ ],
+ "krumlov": [
+  {
+   "file": "img/krumlov-1.jpg",
+   "title": "Český Krumlov, zámek celý z vyhlídky.jpg",
+   "artist": "VitVit",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%C4%8Cesk%C3%BD_Krumlov,_z%C3%A1mek_cel%C3%BD_z_vyhl%C3%ADdky.jpg"
+  },
+  {
+   "file": "img/krumlov-2.jpg",
+   "title": "Blick auf das Stadtzentrum von Krumau (2026).jpg",
+   "artist": "DominikCK1999",
+   "license": "CC BY 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Blick_auf_das_Stadtzentrum_von_Krumau_(2026).jpg"
+  },
+  {
+   "file": "img/krumlov-3.jpg",
+   "title": "Český Krumlov - Hradní - View SE on Castle & Plášťový most - Cloak Bridge - Mantelbrücke 1777.jpg",
+   "artist": "Txllxt TxllxT",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%C4%8Cesk%C3%BD_Krumlov_-_Hradn%C3%AD_-_View_SE_on_Castle_%26_Pl%C3%A1%C5%A1%C5%A5ov%C3%BD_most_-_Cloak_Bridge_-_Mantelbr%C3%BCcke_1777.jpg"
+  }
+ ],
+ "hallstatt": [
+  {
+   "file": "img/hallstatt-1.jpg",
+   "title": "Hallstatt - Zentrum .JPG",
+   "artist": "C.Stadler/Bwag",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hallstatt_-_Zentrum_.JPG"
+  },
+  {
+   "file": "img/hallstatt-2.jpg",
+   "title": "Hallstätter See 20210918.jpg",
+   "artist": "Tigerente",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hallst%C3%A4tter_See_20210918.jpg"
+  }
+ ],
+ "schafberg": [
+  {
+   "file": "img/schafberg-1.jpg",
+   "title": "Schafberg Bahn.jpg",
+   "artist": "PeterGerstbach at German Wikipedia",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Schafberg_Bahn.jpg"
+  },
+  {
+   "file": "img/schafberg-2.jpg",
+   "title": "St. Wolfgang im Salzkammergut - Ortsansicht.JPG",
+   "artist": "C.Stadler/Bwag",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:St._Wolfgang_im_Salzkammergut_-_Ortsansicht.JPG"
+  },
+  {
+   "file": "img/schafberg-3.jpg",
+   "title": "Aerial image of the Wolfgangsee (view from the southeast).jpg",
+   "artist": "Carsten Steger",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Aerial_image_of_the_Wolfgangsee_(view_from_the_southeast).jpg"
+  }
+ ],
+ "salzburg": [
+  {
+   "file": "img/salzburg-1.jpg",
+   "title": "Getreidegasse am Nachmittag, Salzburg.jpg",
+   "artist": "Snotty",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Getreidegasse_am_Nachmittag,_Salzburg.jpg"
+  },
+  {
+   "file": "img/salzburg-2.jpg",
+   "title": "Palatul Mirabell1.jpg",
+   "artist": "Cezar Suceveanu",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Palatul_Mirabell1.jpg"
+  },
+  {
+   "file": "img/salzburg-3.jpg",
+   "title": "Salzburg Cathedral 1.jpg",
+   "artist": "Bede735c",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Salzburg_Cathedral_1.jpg"
+  }
+ ],
+ "vienna": [
+  {
+   "file": "img/vienna-1.jpg",
+   "title": "Wien - Stephansdom (1).JPG",
+   "artist": "C.Stadler/Bwag",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Wien_-_Stephansdom_(1).JPG"
+  },
+  {
+   "file": "img/vienna-2.jpg",
+   "title": "Palacio Belvedere, Viena, Austria, 2020-02-01, DD 93-95 HDR.jpg",
+   "artist": "Diego Delso",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Palacio_Belvedere,_Viena,_Austria,_2020-02-01,_DD_93-95_HDR.jpg"
+  },
+  {
+   "file": "img/vienna-3.jpg",
+   "title": "Wien - Schloss Schönbrunn.JPG",
+   "artist": "C.Stadler/Bwag",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Wien_-_Schloss_Sch%C3%B6nbrunn.JPG"
+  }
+ ],
+ "budapest": [
+  {
+   "file": "img/budapest-1.jpg",
+   "title": "Budapest Széchenyi Baths R02.jpg",
+   "artist": "Marc Ryckaert (MJJR)",
+   "license": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Budapest_Sz%C3%A9chenyi_Baths_R02.jpg"
+  },
+  {
+   "file": "img/budapest-2.jpg",
+   "title": "Széchenyi Chain Bridge in Budapest at night.jpg",
+   "artist": "Wilfredor",
+   "license": "CC0",
+   "page": "https://commons.wikimedia.org/wiki/File:Sz%C3%A9chenyi_Chain_Bridge_in_Budapest_at_night.jpg"
+  },
+  {
+   "file": "img/budapest-3.jpg",
+   "title": "Budavári Palota, ABCDEF épület.jpg",
+   "artist": "Varius",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Budav%C3%A1ri_Palota,_ABCDEF_%C3%A9p%C3%BClet.jpg"
+  }
+ ],
+ "parliament": [
+  {
+   "file": "img/parliament-1.jpg",
+   "title": "Hungarian Parliament Building 2023-9.jpg",
+   "artist": "Pierre Blaché",
+   "license": "CC0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hungarian_Parliament_Building_2023-9.jpg"
+  },
+  {
+   "file": "img/parliament-2.jpg",
+   "title": "Crown, Sword and Globus Cruciger of Hungary2.jpg",
+   "artist": "User:CSvBibra",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Crown,_Sword_and_Globus_Cruciger_of_Hungary2.jpg"
+  },
+  {
+   "file": "img/parliament-3.jpg",
+   "title": "HUN-2015-Budapest-Hungarian Parliament (Budapest) 2015-02.jpg",
+   "artist": "Godot13",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:HUN-2015-Budapest-Hungarian_Parliament_(Budapest)_2015-02.jpg"
+  }
+ ]
+}

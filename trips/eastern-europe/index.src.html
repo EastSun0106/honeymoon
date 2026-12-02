@@ -1,0 +1,1290 @@
+<title>동유럽 허니문 지도</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="2027년 3월 15일~25일, 프라하 IN · 부다페스트 OUT 9박 11일 동유럽 신혼여행 지도">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* 레이아웃: 왼쪽 버튼 레일 · 가운데 지도 · 오른쪽 상세 패널 (모바일은 지도 위, 패널 아래로 쌓임) */
+/* 디자인: "루트 보드" — 밝은 바탕 위 흰 카드, 국가별 컬러 상단 띠·배지, 초록 포인트 */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --ink: #18202b;
+  --muted: #52606f;
+  --line: #d3d9e0;
+  --line-soft: #e3e7ec;
+  --sea: #dde6ec;
+  --land: #ffffff;
+  --land-line: #c3ccd5;
+  --cz: #f8bd9f; --cz-line: #c2410c; --cz-bg: #ffedd5; --cz-ink: #9a3412;
+  --at: #adc4f6; --at-line: #1d4ed8; --at-bg: #dbeafe; --at-ink: #1e3a8a;
+  --hu: #d3b8f2; --hu-line: #7e22ce; --hu-bg: #f3e8ff; --hu-ink: #581c87;
+  --accent: #1f6f5c;
+  --accent-bg: #e3f1ec;
+  --radius: 16px;
+  --warn: #b25a12;
+  --warn-bg: #fbeedd;
+  --stop: #a3312a;
+  --stop-bg: #f8e1de;
+  --ok: #2f6f45;
+  --ok-bg: #e1f0e5;
+  --shadow: 0 6px 24px rgba(27, 37, 48, .12);
+  --f-display: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --f-body: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f141a; --surface: #182029; --ink: #e6ebf0; --muted: #9aa7b4; --line: #2c3742; --line-soft: #24303a;
+    --sea: #0c1116; --land: #1a222b; --land-line: #3a4753;
+    --cz: #f8bd9f; --cz-line: #f0915a; --cz-bg: #3a2216; --cz-ink: #f5b48a;
+    --at: #adc4f6; --at-line: #7aa2f7; --at-bg: #1c2a4a; --at-ink: #a9c2fa;
+    --hu: #d3b8f2; --hu-line: #c39af2; --hu-bg: #2f2042; --hu-ink: #d8bdf7;
+    --accent: #5cc2a6; --accent-bg: #17302a;
+    --warn: #f0a45a; --warn-bg: #3a2a17; --stop: #f08a80; --stop-bg: #3d1f1c; --ok: #7ccb94; --ok-bg: #18301f;
+    --shadow: 0 6px 24px rgba(0, 0, 0, .45);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f141a; --surface: #182029; --ink: #e6ebf0; --muted: #9aa7b4; --line: #2c3742; --line-soft: #24303a;
+  --sea: #0c1116; --land: #1a222b; --land-line: #3a4753;
+  --cz: #f8bd9f; --cz-line: #f0915a; --cz-bg: #3a2216; --cz-ink: #f5b48a;
+  --at: #adc4f6; --at-line: #7aa2f7; --at-bg: #1c2a4a; --at-ink: #a9c2fa;
+  --hu: #d3b8f2; --hu-line: #c39af2; --hu-bg: #2f2042; --hu-ink: #d8bdf7;
+  --accent: #5cc2a6; --accent-bg: #17302a;
+  --warn: #f0a45a; --warn-bg: #3a2a17; --stop: #f08a80; --stop-bg: #3d1f1c; --ok: #7ccb94; --ok-bg: #18301f;
+  --shadow: 0 6px 24px rgba(0, 0, 0, .45);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.6; display: flex; flex-direction: column; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+button { font: inherit; color: inherit; }
+a { color: var(--at-ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+/* 원화 병기: 본문보다 작고 흐리게, 줄바꿈 시 한 덩어리로. 표의 숫자 칸(줄바꿈 금지)에서는 아래 줄로 */
+.krw { font: 400 .72rem/1.3 var(--f-body); color: var(--muted); white-space: nowrap; margin-left: 5px; letter-spacing: 0; }
+td.num .krw { display: block; margin-left: 0; }
+/* 패널 카드가 표 내용 때문에 패널 밖으로 늘어나지 않게 (넘치는 표는 .tbl-wrap 안에서 가로 스크롤) */
+.panel-in > * { min-width: 0; }
+/* 금액 칸: 원화 병기로 길어지므로 줄바꿈 허용, 구간·항목 칸은 최소 너비 확보 */
+td.num.cost { white-space: normal; min-width: 6.5em; }
+td .sub { display: block; font: 500 .78rem var(--f-mono); color: var(--muted); }
+.tbl-wrap td:first-child { min-width: 6.5em; }
+.leaflet-tooltip .krw { margin-left: 0; font-size: .66rem; }
+
+/* ── 헤더 ── */
+.top {
+  background: var(--surface); border-bottom: 1px solid var(--line);
+  padding-block: 12px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px;
+}
+.top-title { display: grid; gap: 2px; min-width: 0; }
+.home-link { justify-self: start; font-size: .8rem; font-weight: 500; color: var(--accent); text-decoration: none; }
+.home-link:hover { text-decoration: underline; }
+.top h1 { font-family: var(--f-display); font-weight: 700; font-size: 1.45rem; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+.top .meta { color: var(--muted); font-size: .88rem; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+/* 헤더 오른쪽: 국가별 숙박 비율 진행 바 */
+.trip-bar { margin-left: auto; width: min(320px, 100%); display: grid; gap: 6px; }
+.trip-bar-head { display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted); }
+.trip-bar-head b { color: var(--ink); }
+.trip-bar-track { display: flex; gap: 3px; height: 10px; }
+.trip-bar-track i { border-radius: 5px; }
+.trip-bar-track i.CZ { flex: 3; background: var(--cz); }
+.trip-bar-track i.AT { flex: 5; background: var(--at); }
+.trip-bar-track i.HU { flex: 1; background: var(--hu); }
+.trip-bar-legend { display: flex; gap: 12px; font-size: .74rem; color: var(--muted); }
+.trip-bar-legend span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; vertical-align: 1px; }
+.trip-bar-legend .CZ::before { background: var(--cz); }
+.trip-bar-legend .AT::before { background: var(--at); }
+.trip-bar-legend .HU::before { background: var(--hu); }
+.route-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: .85rem; }
+.route-line b { font-weight: 500; }
+.route-line .arr { color: var(--muted); }
+
+/* ── 본문 3단 ── */
+.app {
+  display: grid; grid-template-columns: 76px minmax(0, 1fr) 400px;
+  flex: 1; min-height: 560px;
+}
+.rail {
+  background: var(--surface); border-right: 1px solid var(--line);
+  display: flex; flex-direction: column; gap: 6px; padding: 12px 8px;
+  padding-left: max(8px, env(safe-area-inset-left, 0px));
+}
+.rail button {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  border: 1px solid transparent; background: none; border-radius: 10px;
+  padding: 8px 2px; cursor: pointer; font-size: .74rem; color: var(--muted); line-height: 1.25;
+}
+.rail button .dot { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: .72rem; font-weight: 700; color: #fff; background: var(--ink); }
+.rail button[data-c="CZ"] .dot { background: var(--cz); }
+.rail button[data-c="AT"] .dot { background: var(--at); }
+.rail button[data-c="HU"] .dot { background: var(--hu); }
+.rail button .ico { width: 22px; height: 22px; }
+.rail button:hover { background: var(--bg); color: var(--ink); }
+.rail button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-bg); color: var(--ink); font-weight: 700; }
+.rail hr { width: 70%; border: 0; border-top: 1px solid var(--line); margin: 4px auto; }
+
+.map-wrap { position: relative; min-width: 0; }
+#map { position: absolute; inset: 0; background: var(--sea); }
+.legend {
+  position: absolute; left: 12px; bottom: 12px; z-index: 900;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow);
+  padding: 8px 12px; font-size: .78rem; color: var(--muted); display: grid; gap: 3px; max-width: calc(100% - 24px);
+}
+.legend i { display: inline-block; width: 26px; vertical-align: middle; margin-right: 6px; border-top: 3px dashed var(--ink); }
+.legend i.d { border-top: 3px solid var(--at-line); }
+.legend i.w { border-top: 2px dotted var(--accent); }
+.hint {
+  position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 900;
+  background: var(--ink); color: var(--bg); font-size: .8rem; padding: 5px 12px; border-radius: 99px;
+  white-space: nowrap; pointer-events: none; transition: opacity .4s;
+}
+
+.panel { background: var(--bg); border-left: 1px solid var(--line); overflow-y: auto; min-width: 0; padding-right: env(safe-area-inset-right, 0px); }
+.panel-in { padding: 18px 20px 40px; display: grid; gap: 14px; }
+.panel h2 { font-family: var(--f-display); font-weight: 700; font-size: 1.3rem; margin: 0; line-height: 1.35; text-wrap: balance; }
+/* 소제목(h3)이 있는 패널 구획은 흰 보드 카드로 */
+.panel-in > div:has(> h3) { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+.panel h3 { font-size: .78rem; letter-spacing: .08em; color: var(--muted); margin: 0 0 6px; font-weight: 700; }
+.eyebrow { font-size: .78rem; letter-spacing: .06em; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.chip { display: inline-flex; align-items: center; gap: 4px; font-size: .74rem; padding: 1px 8px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.chip.CZ, .chip.AT, .chip.HU { border-color: transparent; font-weight: 700; }
+.chip.CZ { color: var(--cz-ink); background: var(--cz-bg); }
+.chip.AT { color: var(--at-ink); background: var(--at-bg); }
+.chip.HU { color: var(--hu-ink); background: var(--hu-bg); }
+
+/* 국가별 루트 보드 (전체 일정 화면) */
+.board { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.col { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.col.CZ { border-top: 5px solid var(--cz); } .col.AT { border-top: 5px solid var(--at); } .col.HU { border-top: 5px solid var(--hu); }
+.col-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding: 12px 14px 10px; }
+.col-title { font-size: 1.05rem; }
+.col-sub { font-size: .76rem; color: var(--muted); }
+.col-items { list-style: none; margin: 0; padding: 0 12px 12px; display: grid; gap: 6px; }
+.col-items button {
+  width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--line-soft); border-radius: 10px; padding: 8px 10px; min-height: 44px; font-size: .9rem; font-weight: 500;
+}
+.col-items button:hover { border-color: var(--accent); }
+.col-items .num { flex: none; width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; color: #fff; font: 700 .72rem var(--f-mono); }
+.col-items .num.CZ { background: var(--cz); } .col-items .num.AT { background: var(--at); } .col-items .num.HU { background: var(--hu); }
+.col-items .dd { margin-left: auto; font-size: .72rem; color: var(--muted); white-space: nowrap; }
+.col-items em { font-style: normal; font-size: .7rem; font-weight: 700; color: var(--stop); background: var(--stop-bg); padding: 0 6px; border-radius: 99px; }
+.back { justify-self: start; background: none; border: 1px solid var(--line); border-radius: 8px; padding: 3px 10px; cursor: pointer; font-size: .82rem; color: var(--muted); }
+.back:hover { color: var(--ink); }
+
+/* 항공편 카드 */
+.flights { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.flights li { border: 1px solid var(--line-soft); border-radius: 10px; padding: 10px 12px; display: grid; gap: 6px; }
+.fl-date { font-size: .78rem; color: var(--muted); display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.fl-route { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: center; }
+.fl-pt { display: grid; min-width: 0; }
+.fl-pt b { font-size: 1.15rem; line-height: 1.2; }
+.fl-pt sup { font: 700 .62rem var(--f-body); color: var(--accent); margin-left: 2px; }
+.fl-pt span { font-size: .76rem; color: var(--muted); overflow-wrap: anywhere; }
+.fl-pt.end { text-align: right; }
+.fl-mid { display: grid; justify-items: center; gap: 3px; font-size: .7rem; color: var(--muted); white-space: nowrap; }
+.fl-mid i { display: block; width: 56px; border-top: 2px dashed var(--line); }
+.fl-note { font-size: .74rem; color: var(--accent); }
+/* 이전·다음 관광지 */
+.place-nav { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.place-nav .back { min-height: 36px; }
+.place-nav .back:last-child { margin-left: auto; }
+/* PC: 긴 패널을 스크롤해도 뒤로가기 버튼이 위에 남도록 */
+@media (min-width: 821px) {
+  .panel-in > .back:first-child { position: sticky; top: 10px; z-index: 3; background: var(--surface); box-shadow: 0 2px 8px rgba(0, 0, 0, .08); }
+}
+
+/* 일정 타임라인 */
+.days { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.days li { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 12px; padding: 10px 12px; border: 1px solid var(--line-soft); border-radius: 10px; background: var(--surface); }
+.days .d { font-family: var(--f-mono); font-size: .8rem; color: var(--muted); line-height: 1.35; }
+.days .d b { display: block; font-size: 1rem; color: var(--ink); }
+.days li.CZ .d b { color: var(--cz-ink); } .days li.AT .d b { color: var(--at-ink); } .days li.HU .d b { color: var(--hu-ink); }
+.days .t { font-weight: 700; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+.days .s { font-size: .86rem; color: var(--muted); }
+.days .mv { font-size: .8rem; color: var(--accent); font-family: var(--f-mono); }
+.linkish { background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); font-weight: 700; }
+.linkish:hover { text-decoration-color: currentColor; }
+
+/* 사진 캐러셀 */
+.gallery { position: relative; }
+.shots { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 8px; border-radius: 12px; scrollbar-width: none; }
+.shots::-webkit-scrollbar { display: none; }
+.shots figure { flex: 0 0 100%; margin: 0; scroll-snap-align: start; min-width: 0; }
+.shots img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 12px; display: block; max-width: 100%; background: var(--line); }
+.shots figcaption { font-size: .7rem; color: var(--muted); margin-top: 4px; overflow-wrap: anywhere; }
+.gal-btn {
+  position: absolute; top: calc(50% - 30px); width: 34px; height: 34px; border-radius: 50%;
+  border: 0; background: rgba(0, 0, 0, .55); color: #fff; cursor: pointer; display: grid; place-items: center; font-size: 1.1rem;
+}
+.gal-btn.prev { left: 8px; } .gal-btn.next { right: 8px; }
+.gal-count { position: absolute; top: 8px; right: 8px; background: rgba(0, 0, 0, .55); color: #fff; font-size: .72rem; padding: 1px 8px; border-radius: 99px; font-family: var(--f-mono); }
+
+.lead { margin: 0; }
+.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; margin: 0; font-size: .9rem; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; }
+.bul { margin: 0; padding-left: 1.1em; display: grid; gap: 3px; font-size: .92rem; }
+.alert { border-radius: 10px; padding: 10px 12px; font-size: .88rem; display: grid; gap: 4px; }
+.alert.warn { background: var(--warn-bg); color: var(--ink); }
+.alert.stop { background: var(--stop-bg); color: var(--ink); }
+.alert.ok { background: var(--ok-bg); color: var(--ink); }
+.alert strong { font-size: .8rem; letter-spacing: .04em; }
+.alert.warn strong { color: var(--warn); } .alert.stop strong { color: var(--stop); } .alert.ok strong { color: var(--ok); }
+.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; font-size: .9rem; }
+.steps li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 10px; position: relative; padding-bottom: 10px; }
+.steps li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--accent); background: var(--surface); margin-top: 6px; z-index: 1; }
+.steps li:not(:last-child)::after { content: ""; position: absolute; left: 6px; top: 18px; bottom: -2px; border-left: 2px dotted var(--accent); }
+.steps .how { display: block; color: var(--accent); font-family: var(--f-mono); font-size: .78rem; }
+
+/* 표 */
+.tbl-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .86rem; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 500; font-size: .78rem; }
+td.num, th.num { text-align: right; font-family: var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.sum td { font-weight: 700; border-bottom: 0; }
+
+/* 모달(총정리) */
+/* 총정리 창: % 크기 순환 계산을 피하려고 화면(vw/vh) 기준으로 직접 위치·크기 지정 */
+.modal { position: fixed; inset: 0; z-index: 2000; background: rgba(10, 14, 18, .55); animation: fade .25s ease; }
+.modal-box {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: min(760px, calc(100vw - 32px)); max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px);
+  background: var(--surface); color: var(--ink); border-radius: 16px; box-shadow: var(--shadow);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.modal-body { flex: 1 1 auto; min-height: 0; }
+.modal-head { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.modal-head h2 { font-family: var(--f-display); margin: 0; font-size: 1.25rem; flex: 1; }
+.modal-head button { border: 1px solid var(--line); background: var(--bg); border-radius: 8px; padding: 5px 12px; cursor: pointer; font-size: .85rem; }
+.modal-body { overflow-y: auto; padding: 16px 18px 24px; }
+.modal-body pre { white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; font-family: var(--f-body); font-size: .92rem; line-height: 1.75; margin: 0; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sheet-up { from { transform: translateY(40%); opacity: .4; } to { transform: none; opacity: 1; } }
+.sheet-bar {
+  display: none; position: sticky; top: 0; z-index: 2; background: var(--bg); align-items: center; justify-content: space-between;
+  padding: 8px max(16px, env(safe-area-inset-right, 0px)) 6px max(16px, env(safe-area-inset-left, 0px));
+}
+.sheet-bar::before { content: ""; position: absolute; top: 6px; left: 50%; width: 40px; height: 4px; margin-left: -20px; border-radius: 4px; background: var(--line); }
+.sheet-bar button { border: 1px solid var(--line); background: var(--bg); border-radius: 8px; padding: 4px 12px; font-size: .82rem; cursor: pointer; margin-top: 8px; }
+.sheet-bar span { font-size: .76rem; color: var(--muted); margin-top: 8px; }
+
+/* ── 지도 마커 (Leaflet divIcon) ── */
+.pin-wrap { pointer-events: none; }
+.pin-wrap.on { pointer-events: auto; }
+.pin {
+  opacity: 0; transform: translateY(6px) scale(.7); transition: opacity .5s ease, transform .5s ease;
+  display: flex; flex-direction: column; align-items: center; cursor: pointer; width: 140px; margin-left: -70px;
+}
+.pin-wrap.on .pin { opacity: 1; transform: none; }
+.pin .dot {
+  width: 30px; height: 30px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+  border: 2px solid var(--surface); box-shadow: 0 2px 6px rgba(0, 0, 0, .3); display: grid; place-items: center;
+}
+.pin .dot span { transform: rotate(45deg); color: #fff; font: 700 .75rem var(--f-mono); }
+.pin .lbl {
+  margin-top: 6px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 6px;
+  padding: 0 7px; font-size: .78rem; font-weight: 700; white-space: nowrap; box-shadow: 0 1px 3px rgba(0, 0, 0, .15);
+}
+.pin .lbl em { font-style: normal; color: var(--warn); margin-left: 3px; }
+.pin.CZ .dot { background: var(--cz); } .pin.AT .dot { background: var(--at); } .pin.HU .dot { background: var(--hu); }
+.pin.sel .lbl { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+
+.cpin { pointer-events: auto; }
+.cpin .c {
+  width: 120px; margin-left: -60px; display: flex; flex-direction: column; align-items: center; cursor: pointer;
+  transition: opacity .4s ease, transform .4s ease;
+}
+.cpin .ring {
+  width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; color: #fff;
+  font: 700 .95rem var(--f-display); border: 3px solid var(--surface); box-shadow: 0 3px 12px rgba(0, 0, 0, .3);
+}
+.cpin .c.CZ .ring { background: var(--cz); } .cpin .c.AT .ring { background: var(--at); } .cpin .c.HU .ring { background: var(--hu); }
+.cpin .name { margin-top: 4px; font: 700 .85rem var(--f-display); background: var(--surface); border-radius: 6px; padding: 0 8px; border: 1px solid var(--line); white-space: nowrap; }
+.cpin .c:hover .ring { transform: scale(1.06); }
+.cpin.dim .c { opacity: .25; transform: scale(.8); }
+
+.spot-wrap { pointer-events: none; }
+.spot-wrap.on { pointer-events: auto; }
+/* 숨겨진 핀은 클릭되지 않게 (Leaflet의 .leaflet-interactive보다 우선) */
+.leaflet-marker-icon.pin-wrap:not(.on), .leaflet-marker-icon.spot-wrap:not(.on) { pointer-events: none !important; }
+.spot { opacity: 0; transform: scale(.7); transform-origin: 8px 50%; transition: opacity .5s ease, transform .5s ease; display: flex; align-items: center; gap: 5px; width: max-content; margin-left: -8px; cursor: pointer; padding: 3px 0; }
+.spot-wrap.on .spot { opacity: 1; transform: none; }
+.spot i { width: 16px; height: 16px; border-radius: 50%; background: var(--accent); border: 2px solid var(--surface); flex: none; box-shadow: 0 1px 3px rgba(0, 0, 0, .35); display: grid; place-items: center; color: #fff; font: 700 .6rem var(--f-mono); font-style: normal; }
+.spot span { font-size: .76rem; font-weight: 500; background: var(--surface); border: 1px solid var(--line); border-radius: 5px; padding: 0 6px; white-space: nowrap; box-shadow: 0 1px 3px rgba(0, 0, 0, .15); }
+.spot:hover span { border-color: var(--accent); }
+.spot.sel i { background: var(--ink); transform: scale(1.25); }
+.spot.sel span { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.spot.goto span::after { content: " ›"; }
+.steps button.linkish { font-weight: 500; text-align: left; }
+.views { font-family: var(--f-mono); }
+.spot span em { font-style: normal; color: var(--stop); }
+
+.rt { transition: opacity .5s ease; }
+.rt-big { stroke: var(--ink); }
+.rt-det { opacity: 0; }
+.rt-det.on { opacity: .9; }
+.rt-walk { opacity: 0; stroke: var(--accent); }
+.rt-walk.on { opacity: 1; }
+.rt-det.CZ { stroke: var(--cz-line); } .rt-det.AT { stroke: var(--at-line); } .rt-det.HU { stroke: var(--hu-line); }
+.country { transition: fill-opacity .4s; }
+
+.leaflet-tooltip.tip {
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 1px 4px rgba(0, 0, 0, .2);
+  font-size: .72rem; line-height: 1.35; padding: 2px 7px; border-radius: 6px; transition: opacity .5s ease; text-align: center;
+}
+.leaflet-tooltip.tip b { font-family: var(--f-mono); font-weight: 500; color: var(--accent); }
+.leaflet-tooltip.tip.big { font-size: .78rem; border-color: var(--ink); }
+.leaflet-tooltip.tip.flight { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.leaflet-tooltip.tip.flight b { color: var(--surface); }
+.tip.hide { opacity: 0 !important; }
+.leaflet-tooltip.country-name { background: none; border: 0; box-shadow: none; color: var(--muted); font: 700 .8rem var(--f-display); letter-spacing: .3em; padding: 0; }
+
+/* ── Leaflet 필수 스타일 (CSP로 외부 스타일시트를 못 쓰므로 인라인) ── */
+.leaflet-pane, .leaflet-marker-icon, .leaflet-marker-shadow, .leaflet-tile-container, .leaflet-pane > svg, .leaflet-pane > canvas, .leaflet-zoom-box, .leaflet-image-layer, .leaflet-layer { position: absolute; left: 0; top: 0; }
+.leaflet-container { overflow: hidden; font-family: var(--f-body); -webkit-tap-highlight-color: transparent; outline-offset: 1px; }
+.leaflet-container .leaflet-overlay-pane svg { max-width: none !important; max-height: none !important; }
+.leaflet-marker-icon, .leaflet-marker-shadow { display: block; user-select: none; }
+.leaflet-pane { z-index: 400; }
+.leaflet-tile-pane { z-index: 200; }
+.leaflet-overlay-pane { z-index: 400; }
+.leaflet-shadow-pane { z-index: 500; }
+.leaflet-marker-pane { z-index: 600; }
+.leaflet-tooltip-pane { z-index: 650; }
+.leaflet-popup-pane { z-index: 700; }
+.leaflet-zoom-box { width: 0; height: 0; z-index: 800; }
+.leaflet-control { position: relative; z-index: 800; pointer-events: auto; float: left; clear: both; }
+.leaflet-top, .leaflet-bottom { position: absolute; z-index: 1000; pointer-events: none; }
+.leaflet-top { top: 0; } .leaflet-right { right: 0; } .leaflet-bottom { bottom: 0; } .leaflet-left { left: 0; }
+.leaflet-right .leaflet-control { float: right; }
+.leaflet-top .leaflet-control { margin-top: 12px; }
+.leaflet-right .leaflet-control { margin-right: 12px; }
+.leaflet-zoom-animated { transform-origin: 0 0; }
+.leaflet-zoom-anim .leaflet-zoom-animated { transition: transform .25s cubic-bezier(0, 0, .25, 1); }
+.leaflet-zoom-anim .leaflet-zoom-hide { visibility: hidden; }
+.leaflet-pan-anim .leaflet-tile, .leaflet-zoom-anim .leaflet-tile { transition: none; }
+.leaflet-interactive { cursor: pointer; }
+.leaflet-grab { cursor: grab; }
+.leaflet-dragging .leaflet-grab { cursor: grabbing; }
+.leaflet-marker-icon.leaflet-interactive, svg path.leaflet-interactive { pointer-events: auto; }
+.leaflet-pane > svg path { pointer-events: none; }
+.leaflet-pane > svg path.leaflet-interactive { pointer-events: auto; }
+.leaflet-touch-zoom { touch-action: pan-x pan-y; }
+.leaflet-touch-drag { touch-action: pinch-zoom; }
+.leaflet-touch-drag.leaflet-touch-zoom { touch-action: none; }
+.leaflet-tooltip { position: absolute; white-space: nowrap; user-select: none; pointer-events: none; }
+.leaflet-bar { box-shadow: var(--shadow); border-radius: 8px; border: 1px solid var(--line); overflow: hidden; }
+.leaflet-bar a { display: block; width: 34px; height: 34px; line-height: 32px; text-align: center; text-decoration: none; background: var(--surface); color: var(--ink); font: 700 18px var(--f-mono); }
+.leaflet-bar a + a { border-top: 1px solid var(--line); }
+.leaflet-bar a.leaflet-disabled { color: var(--line); cursor: default; }
+.leaflet-bar a.leaflet-control-zoom-home { display: grid; place-items: center; }
+.leaflet-bar a:hover { background: var(--bg); }
+.leaflet-control-attribution { font-size: .66rem; color: var(--muted); background: var(--surface); padding: 0 6px; margin: 0 !important; opacity: .85; }
+.leaflet-control-attribution a { color: var(--muted); }
+
+/* 지명 아이콘 파스텔 톤: 연한 배경 + 진한 글자 (라이트·다크 공통, 글자 대비 4.5:1 이상) */
+:root { --pin-fg: #1f2a37; --pin-1: var(--cz); --pin-2: var(--at); --pin-3: var(--hu); --pin-spot: #a6dcc9; }
+.cpin .ring, .pin .dot span, .rail button .dot, .col-items .num, .spot i { color: var(--pin-fg); }
+.cpin .ring { box-shadow: 0 3px 10px rgba(0, 0, 0, .18); }
+.pin .dot { box-shadow: 0 2px 6px rgba(0, 0, 0, .2); }
+.cpin .c.CZ .ring, .pin.CZ .dot, .rail button[data-c="CZ"] .dot, .col-items .num.CZ { background: var(--pin-1); }
+.cpin .c.AT .ring, .pin.AT .dot, .rail button[data-c="AT"] .dot, .col-items .num.AT { background: var(--pin-2); }
+.cpin .c.HU .ring, .pin.HU .dot, .rail button[data-c="HU"] .dot, .col-items .num.HU { background: var(--pin-3); }
+.spot i { background: var(--pin-spot); }
+.spot.sel i { background: var(--ink); color: var(--surface); }
+
+/* ── 반응형 ── */
+@media (max-width: 1080px) { .app { grid-template-columns: 70px minmax(0, 1fr) 340px; } }
+@media (max-width: 820px) {
+  html, body { height: auto; }
+  body { display: block; }
+  .top { padding-block: 10px; }
+  .top h1 { font-size: 1.2rem; }
+  .app { display: block; height: auto; min-height: 0; }
+  .rail {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 1500; flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--line);
+    padding: 6px max(10px, env(safe-area-inset-right, 0px)) 6px max(10px, env(safe-area-inset-left, 0px)); gap: 2px;
+  }
+  .rail button { flex: 0 0 auto; min-width: 58px; padding: 5px 4px; }
+  .rail hr { width: 1px; height: 32px; border: 0; border-left: 1px solid var(--line); margin: auto 4px; }
+  .map-wrap { height: 58vh; min-height: 340px; }
+  .panel { border-left: 0; padding-right: 0; overflow: visible; }
+  /* 모바일: 국가·관광지·스팟을 고르면 패널이 지도 위로 올라오는 바텀시트가 됨 */
+  /* 반 높이(기본) ↔ 상단 버튼 줄 바로 아래까지(.full). 높이는 드래그 중 JS가 직접 조정 */
+  .panel.sheet {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 1600; height: 52vh; height: 52dvh; overflow-y: auto; overscroll-behavior: contain;
+    border-radius: 18px 18px 0 0; border-top: 1px solid var(--line); box-shadow: 0 -8px 30px rgba(0, 0, 0, .25);
+    padding-bottom: env(safe-area-inset-bottom, 0px); animation: sheet-up .3s ease;
+    transition: height .28s cubic-bezier(.2, .8, .2, 1), border-radius .28s;
+  }
+  .panel.sheet.full { height: var(--sheet-full, 85vh); border-radius: 0; }
+  .panel.sheet.dragging { transition: none; }
+  .panel.sheet .sheet-bar { touch-action: none; cursor: grab; }
+  .panel.sheet .sheet-bar { display: flex; }
+  .panel.sheet .panel-in { padding-top: 4px; }
+  body.sheet-open { padding-bottom: 52vh; }
+  .panel-in { padding: 16px max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px)); }
+  .legend { font-size: .7rem; padding: 6px 8px; }
+  .hint { font-size: .72rem; }
+  .modal-box {
+    left: 0; right: 0; top: auto; bottom: 0; transform: none; width: auto;
+    max-height: 88vh; max-height: 88dvh; border-radius: 16px 16px 0 0; padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .modal-head { padding: 12px 16px; }
+  .modal-body { padding: 14px 16px 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+
+<header class="top">
+  <div class="top-title">
+    <a class="home-link" href="../../index.html">← 신혼여행지 목록</a>
+    <h1>동유럽 허니문 9박 11일</h1>
+    <div class="meta">
+      <span class="mono">2027.03.15 (월) – 03.25 (목)</span>
+      <div class="route-line" aria-label="전체 동선">
+        <b>인천 ✈ 프라하</b><span class="arr">→</span>체스키크룸로프<span class="arr">→</span>할슈타트<span class="arr">→</span>잘츠부르크·샤프베르크<span class="arr">→</span>비엔나<span class="arr">→</span><b>부다페스트 ✈ 인천</b>
+      </div>
+    </div>
+  </div>
+  <div class="trip-bar" role="img" aria-label="9박 중 체코 3박, 오스트리아 5박, 헝가리 1박">
+    <div class="trip-bar-head"><span>국가별 숙박</span><b class="mono">9박</b></div>
+    <div class="trip-bar-track" aria-hidden="true"><i class="CZ"></i><i class="AT"></i><i class="HU"></i></div>
+    <div class="trip-bar-legend" aria-hidden="true"><span class="CZ">체코 3</span><span class="AT">오스트리아 5</span><span class="HU">헝가리 1</span></div>
+  </div>
+</header>
+
+<div class="app">
+  <nav class="rail" aria-label="보기 선택">
+    <button type="button" id="btn-all" data-view="all" aria-pressed="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>전체 일정</button>
+    <button type="button" id="btn-cz" data-c="CZ" aria-pressed="false"><span class="dot">CZ</span>체코</button>
+    <button type="button" id="btn-at" data-c="AT" aria-pressed="false"><span class="dot">AT</span>오스트리아</button>
+    <button type="button" id="btn-hu" data-c="HU" aria-pressed="false"><span class="dot">HU</span>헝가리</button>
+    <hr>
+    <button type="button" id="btn-cost" data-view="cost" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.6 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5V8M12 16v1.5"/></svg>경비·동선</button>
+    <button type="button" id="btn-check" data-view="check" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg>3월 운영</button>
+    <button type="button" id="btn-sum" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>총정리</button>
+  </nav>
+
+  <div class="map-wrap">
+    <div id="map" role="region" aria-label="여행 지도"></div>
+    <div class="hint" id="hint">국가 핀을 누르면 관광지 핀이 나타나요</div>
+    <div class="legend" aria-hidden="true">
+      <span><i></i>국가 간 큰 동선</span>
+      <span><i class="d"></i>국가 내 이동 (수단·시간)</span>
+      <span><i class="w"></i>관광지 내 도보·대중교통</span>
+    </div>
+  </div>
+
+  <aside class="panel" id="panel" aria-live="polite">
+    <div class="sheet-bar"><span id="sheet-hint">위로 밀면 크게 · 아래로 밀면 닫기</span><button type="button" id="sheet-close">지도 크게 보기</button></div>
+    <div class="panel-in" id="panel-in"></div>
+  </aside>
+</div>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2 id="modal-title">여행 총정리</h2>
+      <button type="button" id="copy-btn">텍스트 복사</button>
+      <button type="button" id="close-btn" aria-label="닫기">닫기</button>
+    </div>
+    <div class="modal-body"><pre id="summary-text"></pre></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script>
+// 지도 경계 데이터 (Natural Earth 1:50m, world-atlas에서 추출)
+const REGION = /*REGION*/null;
+// 스팟별 사진: Wikimedia 미디어 조회수(2025.12–2026.11) 상위 순
+const SPOT_PHOTOS = /*CREDITS*/{};
+</script>
+<script>
+/* ───────────────── 데이터 ───────────────── */
+// 원화 환산 환율 (원 / 1단위): 2026-12-02 매매기준율 = 환율우대 100%(최고우대)로 바꿀 때의 환율
+// EUR·AUD 하나은행, NZD 우리은행 12/2 고시. CZK·HUF는 원화 고시값이 없어 12/2 유로 고시(1,441원) ÷ ECB 기준환율(12/1: 24.357 CZK, 368.55 HUF)
+const FX_KRW = { EUR: 1441.00, AUD: 878.54, NZD: 719.74, CZK: 59.16, HUF: 3.91 };
+const FX_NOTE = '2026.12.02 매매기준율(환율우대 100% 기준)';
+// 항공편 (비어 있으면 항공편 카드를 숨김). plus: 도착이 다음 날이면 1
+const FLIGHT_PLAN = [];
+const FLIGHT_NOTE = '';
+const COUNTRIES = {
+  CZ: { name: '체코', en: 'CZECHIA', pin: [49.75, 15.6], bounds: [[48.55, 13.9], [50.35, 14.85]], money: '코루나(CZK) · 1€ ≈ 25 CZK · 1 CZK ≈ 59.16원', nights: '3박 (프라하 2 · 체스키크룸로프 1)' },
+  AT: { name: '오스트리아', en: 'AUSTRIA', pin: [47.25, 14.9], bounds: [[47.45, 12.85], [48.4, 16.55]], money: '유로(EUR) · 1€ ≈ 1,441원', nights: '5박 (할슈타트 1 · 잘츠부르크 2 · 비엔나 2)' },
+  HU: { name: '헝가리', en: 'HUNGARY', pin: [46.95, 19.9], bounds: [[47.46, 18.98], [47.55, 19.11]], money: '포린트(HUF) · 1€ ≈ 400 HUF · 100 HUF ≈ 391원', nights: '1박 (부다페스트)' },
+};
+
+// 반드시 포함할 8곳 = 상세 핀
+const PLACES = [
+  {
+    id: 'prague', c: 'CZ', n: 1, name: '프라하', en: 'Praha', ll: [50.0875, 14.4213], days: 'Day 1–3 · 2박', zoom: 15,
+    desc: '블타바 강을 사이에 두고 구시가와 프라하성이 마주 보는 체코의 수도. 천 년 넘게 쌓인 고딕·바로크 건물이 거의 그대로 남아 있어 도시 전체가 유네스코 세계유산입니다.',
+    famous: ['카를교와 30개의 성인 조각상', '구시청사 천문시계 (매 정시 인형 행렬)', '세계 최대 규모의 고성(古城) 단지, 프라하성', '필스너 원조 체코 맥주'],
+    enjoy: ['해 질 녘 카를교 → 프라하성 야경 산책', '구시청사 탑 전망대에서 붉은 지붕 내려다보기', '콜레뇨(돼지 무릎 요리)와 흑맥주', '스트라호프 수도원 도서관'],
+    cost: [['프라하성 기본 관람권', '약 450 CZK (≈ €18)'], ['구시청사 탑', '약 300 CZK (≈ €12)'], ['대중교통 24시간권', '120 CZK (≈ €5)'], ['숙박 (2인 1실)', '€110–150 / 박'], ['식사 1인', '€12–25']],
+    spots: [
+      { name: '구시가 광장·천문시계', ll: [50.0870, 14.4207], desc: '틴 성당과 구시청사가 둘러싼 프라하의 중심 광장. 1410년에 만든 천문시계에서 매 정시 12사도 인형이 나옵니다.' },
+      { name: '카를교', ll: [50.0865, 14.4114], how: '도보 10분', desc: '1357년 착공한 블타바 강의 돌다리. 성인 조각상 30개가 늘어서 있고, 이른 아침과 야경이 가장 아름답습니다.' },
+      { name: '말라스트라나', ll: [50.0880, 14.4040], how: '도보 8분', desc: '프라하성 아래 바로크 거리. 초록 돔의 성 미쿨라시 성당과 존 레논 벽이 있습니다.' },
+      { name: '프라하성', ll: [50.0909, 14.4005], how: '도보 15분 (오르막) · 트램 22번', desc: '세계 최대 규모의 고성 단지. 성 비투스 대성당·구왕궁·황금소로를 기본 관람권 하나로 둘러봅니다.' },
+    ],
+    warn: { lv: 'warn', t: '동절기 운영 시간', d: '3월 31일까지 프라하성 내부는 오후 4시 무렵 일찍 닫습니다. 성은 오전에, 카를교와 야경은 오후·저녁에 배치했습니다.' },
+  },
+  {
+    id: 'krumlov', c: 'CZ', n: 2, name: '체스키크룸로프', en: 'Český Krumlov', ll: [48.8106, 14.3152], days: 'Day 3–4 · 1박', zoom: 16,
+    desc: 'S자로 굽이치는 블타바 강이 감싸 안은 남보헤미아의 중세 마을. 언덕 위 성과 붉은 지붕이 동화처럼 내려다보이는 체코 제2의 관광지입니다.',
+    famous: ['체스키크룸로프 성과 분홍빛 성탑', '3층 아치 다리 망토교(Plášťový most)', '구불구불한 강과 중세 골목 전경', '에겐베르크 양조장 맥주'],
+    enjoy: ['세미나리 정원 전망대에서 마을 전경 사진', '골목 산책과 구시가 광장 카페', '강변 레스토랑에서 송어 요리', '해 질 녘 성 마당 산책'],
+    cost: [['성탑 + 성 박물관', '약 200 CZK (≈ €8) · 동절기 운영 확인'], ['성 마당·망토교', '무료'], ['숙박 (2인 1실)', '€80–120 / 박'], ['식사 1인', '€10–20']],
+    spots: [
+      { name: '구시가 광장', ll: [48.8106, 14.3152], desc: '페스트 기념비와 르네상스 건물이 둘러싼 마을 중심 광장(스보르노스티 광장).' },
+      { name: '세미나리 정원 전망', ll: [48.8117, 14.3170], how: '도보 3분', desc: '성과 블타바 강 굽이가 한 화면에 들어오는 대표 전망 포인트. 무료입니다.' },
+      { name: '성탑', ll: [48.8124, 14.3159], how: '도보 5분', desc: '분홍·초록 르네상스 장식의 성탑. 계단을 오르면 붉은 지붕 마을 전체가 내려다보입니다.' },
+      { name: '망토교', ll: [48.8128, 14.3133], how: '성 마당 경유 도보 5분', desc: '성 건물을 잇는 3층 아치 다리. 다리 위 통로에서 구시가와 강이 내려다보입니다.' },
+      { name: '성 정원 (4/1 개장)', ll: [48.8140, 14.3100], how: '도보 5분', closed: true, desc: '분수와 회전식 야외극장이 있는 바로크 정원. 3월에는 닫혀 있습니다.' },
+    ],
+    warn: { lv: 'stop', t: '성 내부 투어·성 정원 휴무', d: '성 내부 가이드 투어(1·2코스)는 4월 1일부터, 성 정원도 4월 1일에 문을 엽니다. 3월에는 성 마당·망토교·전망대 등 외부만 자유롭게 둘러볼 수 있습니다.' },
+  },
+  {
+    id: 'hallstatt', c: 'AT', n: 3, name: '할슈타트', en: 'Hallstatt', ll: [47.5622, 13.6493], days: 'Day 4–5 · 1박', zoom: 15,
+    desc: '할슈타트 호수와 다흐슈타인 산 사이 좁은 비탈에 자리한 소금 마을. 7천 년 전부터 소금을 캐온 세계에서 가장 오래된 소금광산이 있습니다.',
+    famous: ['호숫가 교회 첨탑이 보이는 "엽서 뷰포인트"', '해발 360m 스카이워크 세계유산 전망대', '세계 최古 소금광산 (광부 미끄럼틀)', '두개골을 그려 보관한 납골당'],
+    enjoy: ['이른 아침 인파 전 호숫가 산책', '푸니쿨라 타고 스카이워크 전망', '소금광산 투어의 나무 미끄럼틀', '호수 송어(Reinanke) 요리'],
+    cost: [['소금광산 + 푸니쿨라', '€49 (공식)'], ['푸니쿨라 + 스카이워크만', '약 €22'], ['숙박 (2인 1실)', '€180–280 / 박 · 객실이 적어 조기 예약'], ['식사 1인', '€20–35']],
+    spots: [
+      { name: '마르크트 광장', ll: [47.5622, 13.6493], desc: '삼위일체 기념비와 파스텔톤 집들이 둘러싼 작은 광장. 마을 산책의 출발점입니다.' },
+      { name: '엽서 뷰포인트', ll: [47.5651, 13.6486], how: '도보 5분', desc: '호숫가 교회 첨탑과 마을이 겹쳐 보이는 할슈타트 대표 사진 포인트. 아침 일찍 가야 한산합니다.' },
+      { name: '푸니쿨라 (잘츠베르크반)', ll: [47.5587, 13.6448], how: '도보 10분', desc: '마을에서 소금산 중턱까지 약 3분 만에 오르는 케이블 철도.' },
+      { name: '스카이워크·소금광산', ll: [47.5611, 13.6400], how: '푸니쿨라 3분', desc: '호수 위 360m 높이로 튀어나온 세계유산 전망대와 7천 년 역사의 소금광산. 광부용 나무 미끄럼틀이 명물입니다.' },
+    ],
+    warn: { lv: 'warn', t: '3/19까지 동절기 단축 운영', d: '소금광산은 3/19까지 09:00–14:30(마지막 입장 14:00), 3/20부터 16:30까지. 푸니쿨라는 3/19까지 16:30, 3/20부터 18:00까지. Day 4 오후엔 스카이워크, Day 5 오전 9시에 광산 투어로 배치했습니다.' },
+  },
+  {
+    id: 'schafberg', c: 'AT', n: 4, name: '샤프베르크', en: 'Schafberg · St. Wolfgang', ll: [47.7764, 13.4339], days: 'Day 6 · 잘츠부르크 당일치기', zoom: 13,
+    desc: '볼프강 호수 옆 해발 1,783m 산. 1893년부터 달리는 증기 톱니바퀴 열차 샤프베르크반으로 오르며, 정상에서는 잘츠카머구트 호수들이 한눈에 보입니다.',
+    famous: ['붉은 증기 톱니바퀴 열차 샤프베르크반', '볼프강 호수(Wolfgangsee)와 장크트볼프강 마을', '영화 〈사운드 오브 뮤직〉 촬영 지역', '정상에서 보이는 호수 13개 전망'],
+    enjoy: ['톱니바퀴 열차 타고 샤프베르크알름(1,364m)까지', '장크트볼프강 ↔ 장크트길겐 유람선', '호숫가 마을 순례 교회와 카페', '모차르트 어머니의 고향 장크트길겐 산책'],
+    cost: [['샤프베르크반 (중간역 왕복)', '약 €35–45 · 2027 요금 미공지'], ['볼프강호 유람선 구간권', '€10–15'], ['잘츠부르크 ↔ 장크트길겐 150번 버스', '편도 약 €7'], ['식사 1인', '€15–25']],
+    spots: [
+      { name: '장크트길겐', ll: [47.7666, 13.3650], desc: '볼프강 호수 서쪽 끝 마을. 모차르트 어머니의 고향이며 유람선을 타는 곳입니다.' },
+      { name: '장크트볼프강 (샤프베르크반 역)', ll: [47.7389, 13.4459], how: '유람선 40분 (주말)', desc: '순례 교회와 호숫가 호텔로 유명한 마을. 샤프베르크반 출발역이 있습니다.' },
+      { name: '샤프베르크알름 1,364m', ll: [47.7612, 13.4402], how: '톱니바퀴 열차 약 25분', desc: '증기 톱니바퀴 열차의 중간역. 3월 봄 운행은 여기까지 올라갑니다.' },
+      { name: '정상 1,783m (4월 말 개통)', ll: [47.7764, 13.4339], how: '봄철 미운행', closed: true, desc: '잘츠카머구트 호수들이 한눈에 보이는 정상. 열차는 4월 말부터 올라갑니다.' },
+    ],
+    warn: { lv: 'stop', t: '3월에는 주말·중간역까지만 운행', d: '샤프베르크반은 봄철에 토·일요일만, 중간역 샤프베르크알름(1,364m)까지 운행합니다(2026년 기준 3/7–4/12). 정상 운행은 4월 말부터입니다. 그래서 이 일정은 토요일인 3/20에 배치했습니다. 날씨에 따라 운휴될 수 있으니 전날 운행 여부를 꼭 확인하세요. 2027년 시간표는 아직 공지되지 않았습니다.' },
+  },
+  {
+    id: 'salzburg', c: 'AT', n: 5, name: '잘츠부르크', en: 'Salzburg', ll: [47.7981, 13.0465], days: 'Day 5–7 · 2박', zoom: 15,
+    desc: '모차르트가 태어난 음악의 도시. 잘자흐 강변 바로크 구시가 위로 유럽 최대급 중세 요새 호엔잘츠부르크가 서 있습니다.',
+    famous: ['모차르트 생가 (게트라이데 거리 9번지)', '호엔잘츠부르크 요새', '〈사운드 오브 뮤직〉 도레미 계단, 미라벨 정원', '모차르트 쿠겔 초콜릿'],
+    enjoy: ['요새 전망대에서 알프스와 구시가 파노라마', '철제 간판 늘어선 게트라이데 거리 산책', '아우구스티너 수도원 맥주홀', '저녁 미라벨 궁전 실내악 공연'],
+    cost: [['호엔잘츠부르크 (푸니쿨라 포함)', '약 €17–19'], ['모차르트 생가', '약 €15'], ['잘츠부르크 카드 24h', '약 €35 (입장·교통 포함)'], ['숙박 (2인 1실)', '€120–180 / 박'], ['식사 1인', '€18–30']],
+    spots: [
+      { name: '미라벨 정원', ll: [47.8058, 13.0418], desc: '〈사운드 오브 뮤직〉 도레미 장면을 찍은 바로크 정원. 정면으로 호엔잘츠부르크 요새가 보입니다.' },
+      { name: '게트라이데 거리·모차르트 생가', ll: [47.8000, 13.0433], how: '도보 10분', desc: '철제 간판이 줄지은 좁은 쇼핑 거리. 9번지 노란 건물이 모차르트가 태어난 집입니다.' },
+      { name: '잘츠부르크 대성당', ll: [47.7980, 13.0467], how: '도보 5분', desc: '모차르트가 세례를 받은 바로크 대성당. 하얀 대리석 내부와 파이프오르간이 아름답습니다.' },
+      { name: '호엔잘츠부르크 요새', ll: [47.7949, 13.0476], how: '푸니쿨라 1분', desc: '1077년부터 지은 중유럽 최대급 요새. 성벽에서 알프스와 구시가가 파노라마로 보입니다.' },
+    ],
+    warn: { lv: 'warn', t: '헬브룬 궁전 물의 정원은 시즌 전', d: '근교 헬브룬 궁전 트릭 분수는 3월 말(2026년 3/28) 개장이라 이 기간엔 닫혀 있을 가능성이 높습니다. 3/21(일)은 오스트리아 상점 대부분이 쉽니다(관광지·역 매점은 운영).' },
+  },
+  {
+    id: 'vienna', c: 'AT', n: 6, name: '비엔나', en: 'Wien', ll: [48.2082, 16.3738], days: 'Day 7–9 · 2박', zoom: 13,
+    desc: '600년 합스부르크 제국의 수도. 궁전과 오페라, 커피하우스 문화가 일상처럼 이어지는 음악과 미술의 도시입니다.',
+    famous: ['쇤브룬 궁전과 글로리에테', '벨베데레 궁전의 클림트 〈키스〉', '슈테판 대성당 모자이크 지붕', '자허토르테와 비엔나 커피'],
+    enjoy: ['쇤브룬 정원 끝 글로리에테 언덕 전망', '국립오페라극장 입석(약 €15) 공연', '카페 자허·첸트랄에서 커피', '링 도로를 도는 트램 1·2번'],
+    cost: [['쇤브룬 그랜드 투어', '약 €30'], ['벨베데레 상궁', '약 €17'], ['대중교통 48시간권', '약 €14'], ['숙박 (2인 1실)', '€120–180 / 박'], ['식사 1인', '€18–30']],
+    spots: [
+      { name: '슈테판 대성당', ll: [48.2085, 16.3731], desc: '모자이크 타일 지붕이 상징인 빈의 대성당. 남탑 계단을 오르면 시내가 내려다보입니다.' },
+      { name: '호프부르크 왕궁', ll: [48.2066, 16.3655], how: '도보 10분', desc: '합스부르크 왕가의 겨울 궁전. 시시 박물관과 스페인 승마학교가 있습니다.' },
+      { name: '벨베데레 궁전', ll: [48.1915, 16.3809], how: '트램 D 15분', desc: '상궁에 클림트 〈키스〉가 걸린 바로크 궁전. 정원 너머로 빈 시내가 보입니다.' },
+      { name: '쇤브룬 궁전', ll: [48.1845, 16.3122], how: 'U4 지하철 20분', desc: '방 1,441개의 여름 궁전. 정원 끝 글로리에테 언덕에서 궁전과 시내가 내려다보입니다.' },
+    ],
+    warn: { lv: 'warn', t: '3/22(월) 미술사박물관 확인 필요', d: '미술사박물관은 기본적으로 화–일 운영이고 시기에 따라 월요일 휴관합니다. 월요일 일정은 매일 여는 쇤브룬·벨베데레 위주로 짰습니다.' },
+  },
+  {
+    id: 'budapest', c: 'HU', n: 7, name: '부다페스트', en: 'Budapest', ll: [47.4979, 19.0402], days: 'Day 9–10 · 1박', zoom: 14,
+    desc: '도나우 강을 사이에 둔 부다와 페스트가 합쳐진 도시. "도나우의 진주"라 불리는 야경과 온천 문화로 유명합니다.',
+    famous: ['도나우 강 야경 (세계 3대 야경으로 꼽힘)', '어부의 요새와 마차시 성당', '세체니 다리 (부다–페스트 첫 다리)', '세체니 온천'],
+    enjoy: ['해 질 녘 어부의 요새에서 국회의사당 바라보기', '도나우 야경 유람선', '세체니 노천 온천', '굴라시와 랑고시'],
+    cost: [['세체니 온천 (평일)', '약 14,000 HUF (≈ €35)'], ['도나우 야경 크루즈', '€15–30'], ['어부의 요새 상층 테라스', '약 1,500 HUF · 저녁 무료'], ['숙박 (2인 1실)', '€90–140 / 박'], ['식사 1인', '€10–20']],
+    spots: [
+      { name: '국회의사당', ll: [47.5071, 19.0457], goto: 'parliament', desc: '도나우 강변의 네오고딕 국회의사당. 눌러서 투어·요금 등 상세 정보를 보세요.' },
+      { name: '세체니 다리', ll: [47.4989, 19.0436], how: '트램 2번 10분', desc: '1849년 개통한 부다와 페스트를 잇는 첫 상설 다리. 사자 조각상과 야경이 유명합니다.' },
+      { name: '부다 왕궁', ll: [47.4962, 19.0396], how: '푸니쿨라(시클로) 2분', desc: '부다 언덕 위 옛 왕궁. 헝가리 국립미술관과 부다페스트 역사박물관이 들어서 있습니다.' },
+      { name: '어부의 요새', ll: [47.5022, 19.0348], how: '도보 10분', desc: '흰 고깔 탑 7개가 늘어선 전망 테라스. 국회의사당과 도나우 강을 내려다보는 일몰 명소이며 바로 옆에 마차시 성당이 있습니다.' },
+      { name: '세체니 온천', ll: [47.5186, 19.0828], how: '버스 16 + 지하철 M1 30분', desc: '1913년 문을 연 유럽 최대급 온천. 노란 네오바로크 건물 속 노천탕에서 김이 피어오릅니다.' },
+    ],
+    warn: { lv: 'ok', t: '정상 운영', d: '주요 명소는 모두 연중 운영합니다. 헝가리는 유로 대신 포린트(HUF)를 쓰니 카드 결제를 기본으로 하세요.' },
+  },
+  {
+    id: 'parliament', c: 'HU', n: 8, name: '국회의사당', en: 'Országház', ll: [47.5071, 19.0457], days: 'Day 9 오후', zoom: 16,
+    desc: '도나우 강변에 선 길이 268m의 네오고딕 건물로 헝가리에서 가장 큰 건물입니다. 중앙 돔 홀에 헝가리 왕관(성 이슈트반 왕관)이 보관되어 있습니다.',
+    famous: ['강 건너에서 보는 황금빛 야경', '성 이슈트반 왕관과 왕실 보물', '금박 96kg이 쓰인 중앙 계단', '96m 돔 (헝가리 건국 896년을 뜻함)'],
+    enjoy: ['45분 공식 가이드 투어 (한국어 오디오 가이드 여부 확인)', '근처 "도나우 강변의 신발" 추모비', '코슈트 광장 위병 교대', '밤에 유람선에서 조명 켜진 의사당 감상'],
+    cost: [['공식 가이드 투어 (비EU 성인)', '14,000 HUF (≈ €35) · 2026년 공식가'], ['예매처', 'jegymester.hu (공식) · 재판매처는 2–3배'], ['방문자센터 동절기', '08:00–16:00 (3/31까지)']],
+    spots: [
+      { name: '바차니 광장 (강 건너 전망)', ll: [47.5065, 19.0390], desc: '국회의사당 정면이 한눈에 들어오는 강 건너 광장. 밤 조명을 보기에도 가장 좋은 자리입니다.' },
+      { name: '국회의사당 돔 홀·왕관', ll: [47.5071, 19.0457], how: '지하철 M2 1정거장 · 5분', desc: '가이드 투어(45분)의 하이라이트. 왕 조각상이 둘러싼 돔 홀 가운데 헝가리 왕관이 놓여 있습니다. 내부 일부는 촬영이 금지됩니다.' },
+      { name: '도나우 강변의 신발', ll: [47.5045, 19.0447], how: '도보 5분', desc: '1944–45년 강가에서 희생된 유대인을 기리는 쇠로 만든 신발 60켤레 추모비.' },
+    ],
+    warn: { lv: 'warn', t: '사전 예약 필수 · 행사 시 투어 취소 가능', d: '당일 표는 거의 매진됩니다. 공식 행사·국경일(3/15 헝가리 혁명 기념일)엔 투어가 바뀌거나 취소됩니다. 우리 방문일 3/23(화)은 국경일이 아니지만, 예약 후 공지를 한 번 더 확인하세요.' },
+  },
+];
+const P = Object.fromEntries(PLACES.map(p => [p.id, p]));
+
+// 국가 내·국가 간 이동 구간
+const LEGS = [
+  { from: 'prague', to: 'krumlov', c: ['CZ'], mode: 'RegioJet·FlixBus 버스', time: '약 3시간', cost: '€10–15', day: 'Day 3' },
+  { from: 'krumlov', to: 'hallstatt', c: ['CZ', 'AT'], mode: '도어투도어 셔틀', time: '약 3시간 30분', cost: '€55–70', day: 'Day 4', big: true },
+  { from: 'hallstatt', to: 'salzburg', c: ['AT'], mode: '버스 543·150 (바트이슐 환승)', time: '약 2시간 30분', cost: '약 €20', day: 'Day 5', via: [[47.711, 13.62], [47.766, 13.365]] },
+  { from: 'salzburg', to: 'schafberg', c: ['AT'], mode: '150번 버스 + 유람선 + 톱니열차', time: '편도 약 2시간', cost: '약 €60 (왕복 합계)', day: 'Day 6 당일치기', via: [[47.766, 13.365], [47.7389, 13.4459]], dash: '2 6' },
+  { from: 'salzburg', to: 'vienna', c: ['AT'], mode: 'ÖBB 레일젯·WESTbahn 기차', time: '약 2시간 30분', cost: '€20–45', day: 'Day 7' },
+  { from: 'vienna', to: 'budapest', c: ['AT', 'HU'], mode: 'ÖBB 레일젯 기차', time: '약 2시간 40분', cost: '€15–40', day: 'Day 9', big: true },
+];
+// 국가 간 큰 동선 (전체 보기)
+const BIG = [
+  { pts: ['prague', 'krumlov', 'hallstatt'], label: '<b>CZ → AT</b><br>셔틀 3시간 30분', at: [48.15, 14.05] },
+  { pts: ['hallstatt', 'salzburg', 'vienna', 'budapest'], label: '<b>AT → HU</b><br>기차 2시간 40분', at: [47.85, 17.6] },
+];
+
+const DAYS = [
+  { d: 1, date: '3/15', w: '월', title: '인천 → 프라하', place: 'prague', body: '인천에서 프라하로 출발 (직항 약 13시간 30분, 오후 도착). 공항버스 59번·지하철 또는 택시 30분으로 시내 이동. 저녁 구시가 광장과 천문시계.', move: '✈ ICN → PRG' },
+  { d: 2, date: '3/16', w: '화', title: '프라하 종일', place: 'prague', body: '오전 프라하성·성 비투스 대성당(동절기 16시 마감) → 말라스트라나 → 오후 카를교 → 구시청사 탑 → 저녁 카를교 야경.' },
+  { d: 3, date: '3/17', w: '수', title: '프라하 → 체스키크룸로프', place: 'krumlov', body: '오전 버스로 이동. 오후 구시가 골목, 세미나리 정원 전망대, 성 마당과 망토교. 성 내부 투어는 4월부터라 외부만 관람.', move: '🚌 버스 3시간' },
+  { d: 4, date: '3/18', w: '목', title: '체스키크룸로프 → 할슈타트', place: 'hallstatt', body: '오전 10시 셔틀로 국경을 넘어 오후 1시 반쯤 도착. 푸니쿨라로 스카이워크(16:30까지) → 엽서 뷰포인트 → 호숫가 저녁.', move: '🚐 셔틀 3시간 30분' },
+  { d: 5, date: '3/19', w: '금', title: '할슈타트 → 잘츠부르크', place: 'salzburg', body: '09:00 소금광산 첫 투어 → 점심 후 버스로 이동 → 저녁 잘자흐 강변과 구시가 산책.', move: '🚌 버스 2시간 30분' },
+  { d: 6, date: '3/20', w: '토', title: '샤프베르크·볼프강호 당일치기', place: 'schafberg', body: '토요일 봄 운행에 맞춰 장크트길겐 → 유람선 → 장크트볼프강 → 샤프베르크반으로 샤프베르크알름(1,364m)까지. 저녁 잘츠부르크 복귀.', move: '🚌⛴🚂 편도 약 2시간' },
+  { d: 7, date: '3/21', w: '일', title: '잘츠부르크 → 비엔나', place: 'vienna', body: '오전 미라벨 정원 → 게트라이데 거리 → 호엔잘츠부르크 요새 → 오후 기차 이동. 저녁 슈테판 대성당. 일요일이라 상점 대부분 휴무.', move: '🚆 기차 2시간 30분' },
+  { d: 8, date: '3/22', w: '월', title: '비엔나 종일', place: 'vienna', body: '오전 쇤브룬 궁전·글로리에테 → 오후 벨베데레(클림트 〈키스〉) → 호프부르크 → 저녁 오페라 입석 또는 카페.' },
+  { d: 9, date: '3/23', w: '화', title: '비엔나 → 부다페스트', place: 'parliament', body: '오전 기차로 이동, 정오 도착. 오후 국회의사당 가이드 투어(사전 예약) → 어부의 요새 일몰 → 도나우 야경 유람선.', move: '🚆 기차 2시간 40분' },
+  { d: 10, date: '3/24', w: '수', title: '부다페스트 → 귀국', place: 'budapest', body: '오전 세체니 온천 → 100E 공항버스(약 40분) → 오후·저녁 출발 항공편.', move: '✈ BUD → ICN' },
+  { d: 11, date: '3/25', w: '목', title: '인천 도착', place: null, body: '항공편에 따라 오전–오후 인천 도착.' },
+];
+
+// 3월 15–25일 운영 체크 (조사 기준일 2026-12-01)
+const CHECKS = [
+  { lv: 'stop', place: 'schafberg', t: '샤프베르크반 정상 구간', d: '봄철엔 토·일요일만, 중간역 샤프베르크알름까지 운행(2026: 3/7–4/12). 정상 운행은 4월 말부터. → 3/20(토) 배치, 날씨 따라 운휴 가능.' },
+  { lv: 'warn', place: 'schafberg', t: '볼프강호 유람선', d: '봄철 주말 운항(2026: 3/7–4/12 토·일). 수위가 낮으면 일부 선착장에 서지 않은 사례가 있음.' },
+  { lv: 'stop', place: 'krumlov', t: '체스키크룸로프 성 내부 투어·성 정원', d: '두 곳 모두 4월 1일 개장. 3월엔 성 마당·망토교·전망대만 관람 가능.' },
+  { lv: 'warn', place: 'hallstatt', t: '할슈타트 소금광산·푸니쿨라', d: '3/19까지 동절기 단축 운영(광산 마지막 입장 14:00, 푸니쿨라 16:30). 3/20부터 하절기 시간.' },
+  { lv: 'stop', place: 'hallstatt', t: '다흐슈타인 5핑거스·얼음동굴 (선택 코스)', d: '여름 시즌 5월 1일 시작. 할슈타트 근처지만 이번 일정엔 넣지 않았습니다.' },
+  { lv: 'stop', place: 'salzburg', t: '헬브룬 궁전 물의 정원 (선택 코스)', d: '시즌 개장이 3월 말(2026: 3/28). 여행 기간엔 닫혀 있을 가능성이 높습니다.' },
+  { lv: 'warn', place: 'salzburg', t: '오스트리아 일요일 상점 휴무', d: '3/21(일) 잘츠부르크·비엔나 상점·마트 대부분 휴무. 관광지, 식당, 역 매점은 운영.' },
+  { lv: 'warn', place: 'vienna', t: '빈 미술사박물관 월요일', d: '화–일 운영이 기본이고 시기별로 월요일 휴관. 3/22(월) 방문 전 khm.at 확인.' },
+  { lv: 'warn', place: 'prague', t: '프라하성 동절기 시간', d: '3월 31일까지 내부 관람은 오후 4시 무렵 마감. 오전 방문 권장.' },
+  { lv: 'warn', place: 'parliament', t: '헝가리 국회의사당', d: '3/15 국경일과 공식 행사일엔 투어 변경·취소. 3/23 방문은 해당 없음. 방문자센터 동절기 08:00–16:00, jegymester.hu에서 사전 예약.' },
+  { lv: 'ok', place: 'budapest', t: '부다페스트 온천·야경 크루즈', d: '연중 운영. 크루즈는 겨울 시간표라 출발 횟수가 적을 수 있어 예약 권장.' },
+  { lv: 'ok', place: null, t: '부활절·서머타임', d: '2027년 부활절은 3/28, 서머타임 시작도 3/28이라 여행 기간과 겹치지 않음. 기간 내 시차는 한국보다 8시간 늦음.' },
+];
+const SOURCES = [
+  ['샤프베르크반·볼프강호 봄 운행 (5schaetze.at)', 'https://5schaetze.at/en/spring.html'],
+  ['할슈타트 소금광산 운영 시간·요금 (salzwelten.at)', 'https://www.salzwelten.at/en/hallstatt/prices-opening-times/'],
+  ['체스키크룸로프 성 운영 시간 (zamek-ceskykrumlov.cz)', 'https://zamek-ceskykrumlov.cz/en/plan-your-visit/opening-hours'],
+  ['체스키크룸로프 봄 시즌 (ckrumlov.info)', 'https://www.ckrumlov.info/en/spring-in-cesky-krumlov/'],
+  ['헝가리 국회의사당 요금 (parlament.hu)', 'https://www.parlament.hu/web/visitors/ticket-prices'],
+  ['헝가리 국회의사당 3/15 안내 (parlament.hu)', 'https://www.parlament.hu/en/web/visitors/home/-/asset_publisher/Nx46spxFaqi1/content/visiting-the-holy-crown-on-15th-march'],
+  ['다흐슈타인 크리펜슈타인 운영 (dachstein-salzkammergut.com)', 'https://dachstein-salzkammergut.com/en/news/operation-times'],
+  ['헬브룬 궁전 운영 (hellbrunn.at)', 'https://www.hellbrunn.at/en/info/opening-hours-prices-arrival'],
+  ['빈 미술사박물관 운영 (khm.at)', 'https://khm.at/en/visit/besucherinformation/hours-admission/'],
+];
+
+// 1인 예상 경비 (2인 여행, 숙박은 1인분)
+const COSTS = [
+  ['항공 (인천→프라하 / 부다페스트→인천 다구간)', '150–200만 원', null],
+  ['숙박 9박 (2인 1실 1인분)', '€635', 635],
+  ['도시 간 교통 (버스·셔틀·기차·공항)', '€170', 170],
+  ['샤프베르크 당일치기 (버스·유람선·톱니열차)', '€60', 60],
+  ['입장료 (프라하성·소금광산·요새·쇤브룬·벨베데레·국회의사당·온천·크루즈)', '€240', 240],
+  ['식비 (하루 €45 × 10일)', '€450', 450],
+];
+const EUR_KRW = FX_KRW.EUR; // 경비 합계 원화 환산
+
+/* ───────────────── 유틸 ───────────────── */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const LV = { stop: '휴무·제한', warn: '확인 필요', ok: '정상 운영' };
+
+// 경비 문자열의 첫 금액(범위 포함)을 원화로 환산해 작게 병기. 이미 원화로 적힌 값은 건너뜀
+const CUR_RE = /(€|A\$|NZ\$)\s?(\d[\d,]*)(?:\s?[–-]\s?(?:€|A\$|NZ\$)?(\d[\d,]*))?|(\d[\d,]*)(?:\s?[–-]\s?(\d[\d,]*))?\s?(CZK|HUF)/;
+const CUR_CODE = { '€': 'EUR', 'A$': 'AUD', 'NZ$': 'NZD' };
+function toKrw(text) {
+  const s = String(text);
+  if (s.includes('원')) return null;
+  const m = s.match(CUR_RE);
+  if (!m) return null;
+  const cur = m[1] ? CUR_CODE[m[1]] : m[6];
+  const num = x => Number(String(x).replace(/,/g, ''));
+  const hi = m[3] || m[5];
+  return [num(m[2] || m[4]), ...(hi ? [num(hi)] : [])].map(v => v * FX_KRW[cur]);
+}
+const fmtWon = v => v >= 1e4
+  ? { n: (v / 1e4).toFixed(v >= 1e5 ? 0 : 1).replace(/\.0$/, ''), u: '만 원' }
+  : { n: (Math.round(v / 100) * 100).toLocaleString('ko-KR'), u: '원' };
+function wonText(text) {
+  const r = toKrw(text);
+  if (!r) return '';
+  const [a, b] = r.map(fmtWon);
+  if (!b) return `≈ ${a.n}${a.u}`;
+  return a.u === b.u ? `≈ ${a.n}–${b.n}${a.u}` : `≈ ${a.n}${a.u}–${b.n}${b.u}`;
+}
+// HTML용(작은 회색 글씨) · 텍스트용(괄호) 두 가지
+const krwTag = (text, newLine) => { const w = wonText(text); return w ? `${newLine ? '<br>' : ''}<span class="krw">${w}</span>` : ''; };
+const krwText = text => { const w = wonText(text); return w ? ` (${w})` : ''; };
+
+/* ───────────────── 지도 ───────────────── */
+const map = L.map('map', { zoomControl: false, minZoom: 6, maxZoom: 16, zoomSnap: .25, attributionControl: true, maxBounds: [[44, 8], [53.5, 24]] });
+const zoomCtl = L.control.zoom({ position: 'topright', zoomInTitle: '확대', zoomOutTitle: '축소' }).addTo(map);
+// +/- 버튼 바로 아래에 "전체 지도" 버튼 (같은 버튼 묶음 안)
+const homeBtn = L.DomUtil.create('a', 'leaflet-control-zoom-home', zoomCtl.getContainer());
+homeBtn.href = '#';
+homeBtn.title = '전체 지도로 돌아가기';
+homeBtn.setAttribute('role', 'button');
+homeBtn.setAttribute('aria-label', '전체 지도로 돌아가기');
+homeBtn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>';
+L.DomEvent.on(homeBtn, 'click', e => { L.DomEvent.preventDefault(e); showView('all'); });
+map.attributionControl.setPrefix(false).addAttribution('경계 © Natural Earth · 사진 © Wikimedia Commons');
+const OVERVIEW = [[46.9, 12.4], [50.4, 19.8]];
+map.fitBounds(OVERVIEW, { padding: [20, 20] });
+
+const css = getComputedStyle(document.documentElement);
+const tok = n => css.getPropertyValue(n).trim();
+let countryLayer;
+if (REGION) {
+  countryLayer = L.geoJSON(REGION, {
+    interactive: false,
+    style: f => {
+      const on = COUNTRIES[f.properties.iso];
+      return { className: 'country', color: tok('--land-line'), weight: 1, fillColor: on ? tok('--' + f.properties.iso.toLowerCase()) : tok('--land'), fillOpacity: on ? .38 : 1 };
+    },
+  }).addTo(map);
+}
+// 테마(시스템 설정 또는 data-theme)가 바뀌면 지도 색 재적용
+function restyleCountries() {
+  const c = getComputedStyle(document.documentElement);
+  countryLayer && countryLayer.setStyle(f => {
+    const on = COUNTRIES[f.properties.iso];
+    return { color: c.getPropertyValue('--land-line').trim(), fillColor: on ? c.getPropertyValue('--' + f.properties.iso.toLowerCase()).trim() : c.getPropertyValue('--land').trim() };
+  });
+}
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', restyleCountries);
+new MutationObserver(restyleCountries).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+// 국가 간 큰 동선
+const bigRoute = L.polyline(['prague', 'krumlov', 'hallstatt', 'salzburg', 'vienna', 'budapest'].map(id => P[id].ll), { className: 'rt rt-big', weight: 3, dashArray: '8 8', interactive: false }).addTo(map);
+const bigLabels = BIG.map(b => L.tooltip({ permanent: true, direction: 'center', className: 'tip big', interactive: false }).setLatLng(b.at).setContent(b.label).addTo(map));
+const flightLabels = [
+  L.tooltip({ permanent: true, direction: 'top', offset: [0, -26], className: 'tip flight' }).setLatLng(P.prague.ll).setContent('✈ IN · 인천 → 프라하 <b>3/15</b>').addTo(map),
+  L.tooltip({ permanent: true, direction: 'bottom', offset: [0, 30], className: 'tip flight' }).setLatLng(P.budapest.ll).setContent('✈ OUT · 부다페스트 → 인천 <b>3/24</b>').addTo(map),
+];
+
+// 국가 내 세부 동선 (국가 선택 시 표시)
+const legLayers = LEGS.map(leg => {
+  const pts = [P[leg.from].ll, ...(leg.via || []), P[leg.to].ll];
+  const line = L.polyline(pts, { className: 'rt rt-det ' + leg.c[0], weight: 4, dashArray: leg.dash || null, interactive: false }).addTo(map);
+  const mid = pts.length > 2 ? pts[Math.floor(pts.length / 2)] : [(pts[0][0] + pts[1][0]) / 2, (pts[0][1] + pts[1][1]) / 2];
+  const tip = L.tooltip({ permanent: true, direction: 'center', className: 'tip hide' }).setLatLng(mid)
+    .setContent(`${esc(leg.mode)}<br><b>${esc(leg.time)} · ${esc(leg.cost)}</b>${krwTag(leg.cost, true)}`).addTo(map);
+  return { leg, line, tip };
+});
+
+// 국가 핀
+const countryMarkers = {};
+Object.entries(COUNTRIES).forEach(([code, c]) => {
+  const icon = L.divIcon({ className: 'cpin', iconSize: [0, 0], html: `<div class="c ${code}" role="button" aria-label="${c.name} 관광지 보기"><div class="ring">${code}</div><div class="name">${c.name}</div></div>` });
+  countryMarkers[code] = L.marker(c.pin, { icon, keyboard: true, title: c.name, zIndexOffset: 1000 }).addTo(map).on('click', () => selectCountry(code));
+});
+
+// 관광지 핀 (국가 선택 시 fade-in)
+const placeMarkers = {};
+PLACES.forEach(p => {
+  const flag = p.warn.lv === 'stop' ? '<em>●</em>' : '';
+  const icon = L.divIcon({ className: 'pin-wrap', iconSize: [0, 0], iconAnchor: [0, 36], html: `<div class="pin ${p.c}" data-id="${p.id}"><div class="dot"><span>${p.n}</span></div><div class="lbl">${p.name}${flag}</div></div>` });
+  placeMarkers[p.id] = L.marker(p.ll, { icon, title: p.name, keyboard: true, zIndexOffset: 500 }).addTo(map).on('click', () => selectPlace(p.id));
+});
+
+// 관광지 내 세부 스팟·도보 동선 (관광지 선택 시)
+const spotLayers = {};
+PLACES.forEach(p => {
+  const markers = p.spots.map((s, i) => L.marker(s.ll, { title: s.name, keyboard: true, zIndexOffset: 800, icon: L.divIcon({ className: 'spot-wrap', iconSize: [0, 0], iconAnchor: [0, 11], html: `<div class="spot${s.goto ? ' goto' : ''}"><i>${i + 1}</i><span>${esc(s.name)}${s.closed ? ' <em>휴무</em>' : ''}</span></div>` }) })
+    .addTo(map).on('click', () => s.goto ? selectPlace(s.goto) : selectSpot(p.id, i)));
+  const line = L.polyline(p.spots.map(s => s.ll), { className: 'rt rt-walk', weight: 3, dashArray: '2 7', lineCap: 'round', interactive: false }).addTo(map);
+  const tips = p.spots.slice(1).map((s, i) => {
+    const a = p.spots[i].ll, b = s.ll;
+    return L.tooltip({ permanent: true, direction: 'center', className: 'tip hide' }).setLatLng([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]).setContent(`<b>${esc(s.how)}</b>`).addTo(map);
+  });
+  spotLayers[p.id] = { markers, line, tips };
+});
+
+const setCls = (layer, cls, on) => { const el = layer.getElement ? layer.getElement() : layer._path; el && el.classList.toggle(cls, on); };
+
+/* ───────────────── 상태 전환 ───────────────── */
+let state = { country: null, place: null, spot: null, view: 'all' };
+
+function applyMap() {
+  const { country, place, spot } = state;
+  Object.entries(countryMarkers).forEach(([code, m]) => setCls(m, 'dim', !!country && country !== code));
+  PLACES.forEach(p => {
+    // 관광지를 고르면 관광지 핀은 숨기고 세부 스팟 핀이 대신함
+    const show = country === p.c && !place;
+    setCls(placeMarkers[p.id], 'on', show);
+    const pin = placeMarkers[p.id].getElement()?.querySelector('.pin');
+    pin && pin.classList.toggle('sel', place === p.id);
+  });
+  const activeC = country || (place && P[place].c);
+  legLayers.forEach(({ leg, line, tip }) => {
+    const on = !!activeC && leg.c.includes(activeC);
+    setCls(line, 'on', on);
+    setCls(tip, 'hide', !on || !!place);
+  });
+  bigLabels.forEach(t => setCls(t, 'hide', !!activeC));
+  flightLabels.forEach(t => setCls(t, 'hide', !!place));
+  Object.entries(spotLayers).forEach(([id, s]) => {
+    const on = place === id;
+    s.markers.forEach((m, i) => {
+      setCls(m, 'on', on);
+      const el = m.getElement()?.querySelector('.spot');
+      el && el.classList.toggle('sel', on && spot === i);
+    });
+    setCls(s.line, 'on', on);
+    s.tips.forEach(t => setCls(t, 'hide', !on));
+  });
+  if (countryLayer) countryLayer.eachLayer(l => {
+    const iso = l.feature.properties.iso;
+    if (COUNTRIES[iso]) l.setStyle({ fillOpacity: activeC ? (iso === activeC ? .55 : .15) : .38 });
+  });
+  $('#hint').style.opacity = activeC ? 0 : 1;
+  document.querySelectorAll('.rail button').forEach(b => {
+    const pressed = (b.dataset.c && b.dataset.c === activeC && !place) || (b.dataset.view && !activeC && b.dataset.view === state.view);
+    b.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+  });
+}
+
+/* 모바일 바텀시트: 지도에서 고른 내용이 바로 보이도록 패널을 지도 위로 띄움 */
+const mobileMQ = matchMedia('(max-width: 820px)');
+const isMobile = () => mobileMQ.matches;
+function openSheet() {
+  if (!isMobile()) return;
+  const wasOpen = $('#panel').classList.contains('sheet');
+  $('#panel').classList.add('sheet');
+  document.body.classList.add('sheet-open');
+  if (!wasOpen) {
+    // 지도가 화면 맨 위(버튼 줄 아래)에 오도록 스크롤
+    const railH = $('.rail').offsetHeight;
+    scrollTo({ top: $('.map-wrap').getBoundingClientRect().top + scrollY - railH, behavior: 'smooth' });
+  }
+}
+function closeSheet() {
+  const el = $('#panel');
+  el.classList.remove('sheet', 'full', 'dragging');
+  el.style.height = '';
+  document.body.classList.remove('sheet-open');
+  updateSheetHint();
+}
+
+/* ── 바텀시트 스와이프 ──
+   반 높이에서 위로 → 상단 버튼 줄 바로 아래까지 확장
+   확장 상태에서 아래로 → 반 높이로 복귀 / 반 높이에서 아래로 → 닫힘(누르기 전 상태) */
+const sheetEl = $('#panel');
+// 버튼 줄이 화면 맨 위에 붙은(sticky) 상태 기준: 화면 높이 - (상단 안전영역 + 버튼 줄 높이)
+const railStuckBottom = () => (parseFloat(getComputedStyle($('.rail')).top) || 0) + $('.rail').offsetHeight;
+const sheetFullPx = () => innerHeight - railStuckBottom();
+const sheetHalfPx = () => innerHeight * .52;
+function updateSheetHint() {
+  const h = $('#sheet-hint');
+  if (h) h.textContent = sheetEl.classList.contains('full') ? '아래로 밀면 작게' : '위로 밀면 크게 · 아래로 밀면 닫기';
+}
+function setSheetFull(full) {
+  if (full) {
+    // 헤더가 보이는 위치라면 버튼 줄이 맨 위에 붙도록 스크롤 (시트 윗변 = 버튼 줄 바로 아래)
+    const target = $('.map-wrap').getBoundingClientRect().top + scrollY - $('.rail').offsetHeight;
+    if (scrollY < target - 1) scrollTo({ top: target, behavior: 'smooth' });
+  }
+  sheetEl.style.setProperty('--sheet-full', sheetFullPx() + 'px');
+  sheetEl.classList.toggle('full', full);
+  sheetEl.style.height = '';
+  updateSheetHint();
+}
+let drag = null;
+sheetEl.addEventListener('touchstart', e => {
+  if (!sheetEl.classList.contains('sheet') || e.touches.length !== 1) return;
+  const onBar = !!e.target.closest('.sheet-bar') && !e.target.closest('button');
+  drag = { y0: e.touches[0].clientY, x0: e.touches[0].clientX, h0: sheetEl.getBoundingClientRect().height, onBar, axis: null, dy: 0, t0: Date.now(), scrollTop: sheetEl.scrollTop };
+}, { passive: true });
+sheetEl.addEventListener('touchmove', e => {
+  if (!drag) return;
+  const dx = e.touches[0].clientX - drag.x0, dy = e.touches[0].clientY - drag.y0;
+  if (!drag.axis) {
+    if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+    drag.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+    const full = sheetEl.classList.contains('full');
+    // 시트를 움직일지, 내용을 스크롤할지 결정
+    drag.active = drag.axis === 'y' && (drag.onBar || (!full && dy < 0) || (drag.scrollTop <= 0 && dy > 0));
+    if (drag.active) sheetEl.classList.add('dragging');
+  }
+  if (!drag.active) return;
+  e.preventDefault();
+  drag.dy = dy;
+  const h = Math.max(0, Math.min(sheetFullPx(), drag.h0 - dy));
+  sheetEl.style.height = h + 'px';
+}, { passive: false });
+function endDrag() {
+  if (!drag) return;
+  const d = drag; drag = null;
+  if (!d.active) return;
+  sheetEl.classList.remove('dragging');
+  const fast = Math.abs(d.dy) / Math.max(1, Date.now() - d.t0) > .5; // 빠르게 튕긴 경우
+  const far = Math.abs(d.dy) > 60;
+  const wasFull = sheetEl.classList.contains('full');
+  if ((far || fast) && d.dy < 0) setSheetFull(true);
+  else if ((far || fast) && d.dy > 0) {
+    if (wasFull && d.h0 - d.dy > sheetHalfPx() * .6) setSheetFull(false);
+    else { sheetEl.style.height = '0px'; setTimeout(closeSheet, 280); } // 아래로 내려가며 닫힘
+  } else { sheetEl.style.height = ''; }
+}
+sheetEl.addEventListener('touchend', endDrag);
+sheetEl.addEventListener('touchcancel', endDrag);
+addEventListener('resize', () => { if (sheetEl.classList.contains('full')) sheetEl.style.setProperty('--sheet-full', sheetFullPx() + 'px'); });
+mobileMQ.addEventListener('change', e => { if (!e.matches) closeSheet(); });
+// 시트에 가려지는 지도 아랫부분만큼 여백을 줘서 핀이 보이는 영역에 오게 함
+function fitOpts(base) {
+  if (!isMobile()) return { padding: [base, base] };
+  const railH = $('.rail').offsetHeight, mapH = $('.map-wrap').offsetHeight;
+  const hidden = railH + mapH - innerHeight * .48;
+  return { paddingTopLeft: [24, 24], paddingBottomRight: [24, Math.max(24, hidden + 16)] };
+}
+
+function selectCountry(code) {
+  state = { country: code, place: null, spot: null, view: 'country' };
+  openSheet();
+  map.flyToBounds(COUNTRIES[code].bounds, { ...fitOpts(40), duration: .8 });
+  renderCountry(code);
+  applyMap();
+}
+function selectPlace(id) {
+  const p = P[id];
+  const samePlace = state.place === id;
+  state = { country: p.c, place: id, spot: null, view: 'place' };
+  openSheet();
+  const b = L.latLngBounds(p.spots.map(s => s.ll));
+  if (!samePlace) map.flyToBounds(b, { ...fitOpts(60), maxZoom: p.zoom, duration: .8 });
+  renderPlace(id);
+  applyMap();
+}
+function selectSpot(id, i) {
+  const p = P[id];
+  const sameView = state.place === id;
+  state = { country: p.c, place: id, spot: i, view: 'spot' };
+  openSheet();
+  if (!sameView) map.flyToBounds(L.latLngBounds(p.spots.map(s => s.ll)), { ...fitOpts(60), maxZoom: p.zoom, duration: .8 });
+  else {
+    // 같은 관광지 안에서는 줌을 다시 하지 않음(떨림 방지). 가려진 경우에만 필요한 만큼 이동
+    const o = fitOpts(60);
+    map.panInside(p.spots[i].ll, { paddingTopLeft: o.paddingTopLeft || o.padding, paddingBottomRight: o.paddingBottomRight || o.padding });
+  }
+  renderSpot(id, i);
+  applyMap();
+}
+function showView(view) {
+  state = { country: null, place: null, spot: null, view };
+  closeSheet();
+  map.flyToBounds(OVERVIEW, { padding: [20, 20], duration: .8 });
+  ({ all: renderAll, cost: renderCost, check: renderCheck })[view]();
+  applyMap();
+}
+
+/* ───────────────── 패널 렌더링 ───────────────── */
+const panel = $('#panel-in');
+const setPanel = html => { panel.innerHTML = html; $('#panel').scrollTop = 0; };
+$('#sheet-close').addEventListener('click', closeSheet);
+
+function dayList(filter) {
+  return `<ol class="days">${DAYS.filter(filter || (() => true)).map(d => {
+    const p = d.place && P[d.place];
+    return `<li${p ? ` class="${p.c}"` : ''}><div class="d">Day<b>${d.d}</b>${d.date} ${d.w}</div><div>
+      <div class="t">${p ? `<button class="linkish" data-place="${p.id}">${esc(d.title)}</button>` : esc(d.title)}${p ? `<span class="chip ${p.c}">${COUNTRIES[p.c].name}</span>` : ''}</div>
+      ${d.move ? `<div class="mv">${esc(d.move)}</div>` : ''}
+      <div class="s">${esc(d.body)}</div></div></li>`;
+  }).join('')}</ol>`;
+}
+
+// 국가별 루트 보드: 국가 카드(컬러 상단 띠 · 일차 배지) 안에 관광지를 묶어 한눈에 보여줌
+function routeBoard() {
+  return `<div class="board">${Object.entries(COUNTRIES).map(([code, c]) => {
+    const places = PLACES.filter(p => p.c === code);
+    const days = DAYS.filter(d => d.place && P[d.place].c === code).map(d => d.d);
+    return `<section class="col ${code}" aria-label="${c.name} 관광지">
+      <div class="col-head"><div><button class="linkish col-title" data-country="${code}">${c.name}</button><div class="col-sub">${esc(c.nights.split(' (')[0])} · 관광지 ${places.length}곳</div></div>
+      <span class="chip ${code}">Day ${Math.min(...days)}–${Math.max(...days)}</span></div>
+      <ul class="col-items">${places.map(p => `<li><button type="button" data-place="${p.id}"><span class="num ${p.c}">${p.n}</span>${p.name}${p.warn.lv === 'stop' ? '<em>제한</em>' : ''}<span class="dd">${esc(p.days.split(' · ')[0])}</span></button></li>`).join('')}</ul>
+    </section>`;
+  }).join('')}</div>`;
+}
+
+// 항공편 카드 (FLIGHT_PLAN이 비면 표시 안 함)
+function flightCard() {
+  if (!FLIGHT_PLAN.length) return '';
+  return `<div><h3>항공편${FLIGHT_NOTE ? ` · ${esc(FLIGHT_NOTE)}` : ''}</h3><ol class="flights">${FLIGHT_PLAN.map(f => `
+    <li><div class="fl-date">${esc(f.date)}${f.kind ? `<span class="chip">${esc(f.kind)}</span>` : ''}</div>
+      <div class="fl-route">
+        <div class="fl-pt"><b class="mono">${esc(f.dep)}</b><span>${esc(f.from)}</span></div>
+        <div class="fl-mid"><span class="mono">${esc(f.dur)}</span><i aria-hidden="true"></i><span>${esc(f.carrier)} · 직항</span></div>
+        <div class="fl-pt end"><b class="mono">${esc(f.arr)}${f.plus ? `<sup>+${f.plus}일</sup>` : ''}</b><span>${esc(f.to)}</span></div>
+      </div>${f.note ? `<div class="fl-note">${esc(f.note)}</div>` : ''}</li>`).join('')}</ol></div>`;
+}
+
+// 관광지 화면 아래 이전·다음 관광지 버튼 (번호 순)
+function placeNav(id) {
+  const i = PLACES.findIndex(p => p.id === id), prev = PLACES[i - 1], next = PLACES[i + 1];
+  if (!prev && !next) return '';
+  return `<div class="place-nav">${prev ? `<button class="back" data-place="${prev.id}">‹ ${prev.n}. ${esc(prev.name)}</button>` : ''}${next ? `<button class="back" data-place="${next.id}">${next.n}. ${esc(next.name)} ›</button>` : ''}</div>`;
+}
+
+function renderAll() {
+  setPanel(`
+    <div class="eyebrow">2027년 3월 · 9박 11일 · 3개국 6개 도시</div>
+    <h2>프라하로 들어가 부다페스트에서 나오는 한 방향 동선</h2>
+    <p class="lead">되돌아가는 구간 없이 북서쪽에서 남동쪽으로 내려옵니다. 샤프베르크 열차가 주말에만 다니는 3월 사정에 맞춰, 잘츠카머구트 일정이 토요일(3/20)에 오도록 짰습니다.</p>
+    ${routeBoard()}
+    ${flightCard()}
+    <div class="alert stop"><strong>3월에 꼭 알아둘 것</strong><span>샤프베르크반은 중간역(1,364m)까지만, 체스키크룸로프 성 내부는 4월부터 엽니다. 왼쪽 <b>3월 운영</b> 버튼에서 전체 목록을 볼 수 있어요.</span></div>
+    <div><h3>DAY BY DAY</h3>${dayList()}</div>`);
+}
+
+function renderCountry(code) {
+  const c = COUNTRIES[code];
+  const places = PLACES.filter(p => p.c === code);
+  const legs = LEGS.filter(l => l.c.includes(code));
+  setPanel(`
+    <button class="back" data-back>← 전체 일정</button>
+    <div class="eyebrow"><span class="chip ${code}">${code}</span>${esc(c.nights)}</div>
+    <h2>${c.name}</h2>
+    <dl class="kv"><dt>통화</dt><dd>${esc(c.money)}</dd><dt>관광지</dt><dd>${places.map(p => `<button class="linkish" data-place="${p.id}">${p.n}. ${p.name}</button>`).join(' · ')}</dd></dl>
+    <div><h3>국가 내 이동</h3><ol class="steps">${legs.map(l => `<li><div>${P[l.from].name} → ${P[l.to].name} <span class="chip">${esc(l.day)}</span><span class="how">${esc(l.mode)} · ${esc(l.time)} · ${esc(l.cost)}${krwTag(l.cost)}</span></div></li>`).join('')}</ol></div>
+    <div><h3>일정</h3>${dayList(d => d.place && P[d.place].c === code)}</div>`);
+}
+
+const fmtViews = n => n >= 1e4 ? `${(n / 1e4).toFixed(n >= 1e5 ? 0 : 1)}만` : n.toLocaleString();
+// 좋아요 = Commons 커뮤니티 투표 평가 (추천 3 · 우수/가치/오늘의 사진 각 1), 점수 = 조회수 × (1 + 0.5 × 좋아요)
+const score = s => (s.views || 0) * (1 + .5 * (s.likes || 0));
+const TAG_KO = { featured: '추천 사진', quality: '우수 사진', valued: '가치 사진', potd: '오늘의 사진', poty: '올해의 사진' };
+const likeLabel = s => (s.tags || []).map(t => TAG_KO[t]).filter(Boolean).join('·');
+const spotShots = (id, i) => ((SPOT_PHOTOS[id] || [])[i] || []).map(s => ({ ...s, spot: P[id].spots[i].name }));
+
+// 관광지 대표 갤러리: 각 스팟의 1위 사진을 점수 순으로, 이어서 나머지 사진 (최대 10장, 중복 제외)
+function placeShots(id) {
+  const lists = P[id].spots.map((s, i) => s.goto ? [] : spotShots(id, i));
+  const firsts = lists.map(l => l[0]).filter(Boolean).sort((a, b) => score(b) - score(a));
+  const rest = lists.flatMap(l => l.slice(1)).sort((a, b) => score(b) - score(a));
+  const seen = new Set();
+  return [...firsts, ...rest].filter(s => !seen.has(s.title) && seen.add(s.title)).slice(0, 10);
+}
+
+function gallery(shots, label) {
+  if (!shots.length) return '<p class="lead" style="color:var(--muted);font-size:.85rem">이 장소는 공개 사진이 충분하지 않아 사진을 싣지 않았습니다.</p>';
+  return `<div class="gallery"><div class="shots" id="shots" tabindex="0" aria-label="사진 갤러리">${shots.map((s, i) => `
+    <figure><img src="${esc(s.file)}" alt="${esc(s.spot || label)} 사진 ${i + 1}" loading="${i ? 'lazy' : 'eager'}" width="800" height="533">
+    <figcaption><b>${esc(s.spot || label)}</b> · 조회 <span class="views">${fmtViews(s.views || 0)}</span>회/년${s.likes ? ` · <span style="color:var(--accent)">★ ${esc(likeLabel(s))}</span>` : ''} ·${esc(s.artist || '작자 미상')} · ${esc(s.license)} · <a href="${esc(s.page)}" target="_blank" rel="noopener">원본</a></figcaption></figure>`).join('')}</div>
+    ${shots.length > 1 ? `<button class="gal-btn prev" data-gal="-1" aria-label="이전 사진">‹</button><button class="gal-btn next" data-gal="1" aria-label="다음 사진">›</button>` : ''}
+    <span class="gal-count" id="gal-count">1 / ${shots.length}</span></div>`;
+}
+
+function renderPlace(id) {
+  const p = P[id];
+  setPanel(`
+    <button class="back" data-country="${p.c}">← ${COUNTRIES[p.c].name}</button>
+    <div class="eyebrow"><span class="chip ${p.c}">${p.n}</span>${esc(p.days)}</div>
+    <h2>${p.name} <span style="font-size:.8rem;color:var(--muted);font-family:var(--f-body)">${esc(p.en)}</span></h2>
+    ${gallery(placeShots(id), p.name)}
+    <p class="lead">${esc(p.desc)}</p>
+    <div class="alert ${p.warn.lv}"><strong>${LV[p.warn.lv]} · ${esc(p.warn.t)}</strong>${esc(p.warn.d)}</div>
+    <div><h3>유명한 것</h3><ul class="bul">${p.famous.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div><h3>즐길거리</h3><ul class="bul">${p.enjoy.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div><h3>경비 (1인 · 예상)</h3><dl class="kv">${p.cost.map(([k, v]) => `<dt>${esc(k)}</dt><dd class="mono">${esc(v)}${krwTag(v)}</dd>`).join('')}</dl></div>
+    <div><h3>세부 동선 · 눌러서 장소별 사진 보기</h3><ol class="steps">${p.spots.map((s, i) => `<li><div><button class="linkish" ${s.goto ? `data-place="${s.goto}"` : `data-spot="${i}" data-of="${p.id}"`}>${i + 1}. ${esc(s.name)}${s.goto ? ' ›' : ''}</button>${s.closed ? ' <span class="chip" style="color:var(--stop)">휴무</span>' : ''}${s.how ? `<span class="how">${esc(s.how)}</span>` : ''}</div></li>`).join('')}</ol></div>`);
+  panel.insertAdjacentHTML('beforeend', placeNav(id));
+  bindGallery();
+}
+
+function renderSpot(id, i) {
+  const p = P[id], s = p.spots[i];
+  const prev = i > 0 && !p.spots[i - 1].goto ? i - 1 : null;
+  const next = i < p.spots.length - 1 && !p.spots[i + 1].goto ? i + 1 : null;
+  setPanel(`
+    <button class="back" data-place="${id}">← ${p.name}</button>
+    <div class="eyebrow"><span class="chip ${p.c}">${p.n}-${i + 1}</span>${p.name} 세부 스팟 ${i + 1} / ${p.spots.length}${s.how ? ` · 이전 스팟에서 ${esc(s.how)}` : ''}</div>
+    <h2>${esc(s.name)}</h2>
+    ${gallery(spotShots(id, i), s.name)}
+    <p class="lead">${esc(s.desc || '')}</p>
+    ${s.closed ? `<div class="alert stop"><strong>휴무 · 3월 미운영</strong>${esc(p.warn.d)}</div>` : ''}
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      ${prev !== null ? `<button class="back" data-spot="${prev}" data-of="${id}">‹ ${esc(p.spots[prev].name)}</button>` : ''}
+      ${next !== null ? `<button class="back" data-spot="${next}" data-of="${id}">${esc(p.spots[next].name)} ›</button>` : ''}
+    </div>`);
+  bindGallery();
+}
+
+function bindGallery() {
+  const shots = $('#shots');
+  if (shots) shots.addEventListener('scroll', () => {
+    const i = Math.round(shots.scrollLeft / shots.clientWidth);
+    $('#gal-count').textContent = `${i + 1} / ${shots.children.length}`;
+  }, { passive: true });
+}
+
+function renderCost() {
+  const eur = COSTS.reduce((a, r) => a + (r[2] || 0), 0);
+  setPanel(`
+    <div class="eyebrow">IN–OUT 최적화 · 1인 예상 경비</div>
+    <h2>왜 프라하 IN, 부다페스트 OUT인가</h2>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>방식</th><th>되돌아가는 이동</th><th>판단</th></tr></thead>
+      <tbody>
+        <tr><td><b>프라하 IN · 부다페스트 OUT</b><br>(다구간 항공권)</td><td>없음</td><td>추천. 다구간 요금이 왕복과 비슷한 경우가 많고, 하루를 아낌</td></tr>
+        <tr><td>프라하 왕복</td><td>부다페스트→프라하 기차 7시간 또는 저가항공 €50–100${krwTag('€50–100')}</td><td>반나절~하루 손실 + 추가 비용</td></tr>
+        <tr><td>비엔나 왕복</td><td>프라하·부다페스트 왕복 이동 중복 (+5–6시간)</td><td>동선이 꼬여 비추천</td></tr>
+        <tr><td>부다페스트 IN · 프라하 OUT</td><td>없음</td><td>가능. 다만 이 경우 잘츠카머구트가 평일이 돼 샤프베르크반을 못 탐</td></tr>
+      </tbody></table></div>
+    <div><h3>국가 간 · 도시 간 이동</h3><div class="tbl-wrap"><table>
+      <thead><tr><th>구간</th><th>수단 · 시간</th><th class="num">1인</th></tr></thead>
+      <tbody>${LEGS.map(l => `<tr><td>${P[l.from].name} → ${P[l.to].name}</td><td>${esc(l.mode)}<span class="sub">${esc(l.time)}</span></td><td class="num cost">${esc(l.cost)}${krwTag(l.cost)}</td></tr>`).join('')}</tbody></table></div></div>
+    <div><h3>1인 총경비 (2인 여행 기준)</h3><div class="tbl-wrap"><table>
+      <tbody>${COSTS.map(([k, v]) => `<tr><td>${esc(k)}</td><td class="num cost">${esc(v)}${krwTag(v)}</td></tr>`).join('')}
+      <tr class="sum"><td>현지 경비 합계</td><td class="num">€${eur.toLocaleString()} ≈ ${Math.round(eur * EUR_KRW / 10000)}만 원</td></tr>
+      <tr class="sum"><td>항공 포함 총액</td><td class="num">약 ${Math.round(eur * EUR_KRW / 10000) + 150}–${Math.round(eur * EUR_KRW / 10000) + 200}만 원</td></tr></tbody></table></div>
+    <p class="s" style="font-size:.8rem;color:var(--muted);margin:6px 0 0">원화는 ${FX_NOTE} 환산: 1€ = ${EUR_KRW.toLocaleString()}원, 1 CZK = ${FX_KRW.CZK}원, 1 HUF = ${FX_KRW.HUF}원 (CZK·HUF는 12/2 유로 고시를 ECB 기준환율로 교차 계산). 2025–2026년 공개 요금 기준 예상치이며 2027년 요금은 달라질 수 있습니다. 항공권은 출발 3–5개월 전 다구간 검색을 권장합니다.</p></div>`);
+}
+
+function renderCheck() {
+  const order = { stop: 0, warn: 1, ok: 2 };
+  setPanel(`
+    <div class="eyebrow">2027.03.15 – 03.25 · 조사일 2026.12.01</div>
+    <h2>3월에 문을 닫거나 제한되는 곳</h2>
+    <p class="lead">2026년 공지를 기준으로 정리했습니다. 2027년 일정이 아직 안 나온 곳이 많으니 출발 2주 전에 공식 사이트에서 한 번 더 확인하세요.</p>
+    <div style="display:grid;gap:10px">${CHECKS.slice().sort((a, b) => order[a.lv] - order[b.lv]).map(c => `
+      <div class="alert ${c.lv}"><strong>${LV[c.lv]}${c.place ? ` · <button class="linkish" data-place="${c.place}" style="font-size:inherit">${P[c.place].name}</button>` : ''}</strong><b>${esc(c.t)}</b>${esc(c.d)}</div>`).join('')}</div>
+    <div><h3>출처</h3><ul class="bul" style="font-size:.82rem">${SOURCES.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul></div>`);
+}
+
+/* ───────────────── 총정리 텍스트 ───────────────── */
+function summaryText() {
+  const eur = COSTS.reduce((a, r) => a + (r[2] || 0), 0);
+  const lines = [], L = { push: s => lines.push(s), join: j => lines.join(j) };
+  L.push('■ 동유럽 허니문 9박 11일 (2027.03.15 월 – 03.25 목)');
+  L.push('동선: 인천 ✈ 프라하 → 체스키크룸로프 → 할슈타트 → 잘츠부르크(샤프베르크 당일치기) → 비엔나 → 부다페스트 ✈ 인천');
+  L.push('IN/OUT: 프라하 IN · 부다페스트 OUT 다구간 항공권 (되돌아가는 이동 없음, 하루 절약)');
+  L.push('숙박: 프라하 2 · 체스키크룸로프 1 · 할슈타트 1 · 잘츠부르크 2 · 비엔나 2 · 부다페스트 1 = 9박');
+  if (FLIGHT_PLAN.length) {
+    L.push('');
+    L.push(`■ 항공편${FLIGHT_NOTE ? ` (${FLIGHT_NOTE})` : ''}`);
+    FLIGHT_PLAN.forEach(f => L.push(`- ${f.date} ${f.from} ${f.dep} → ${f.to} ${f.arr}${f.plus ? `(+${f.plus}일)` : ''} · ${f.carrier} 직항 ${f.dur}${f.note ? ` · ${f.note}` : ''}`));
+  }
+  L.push('');
+  L.push('■ 일정');
+  DAYS.forEach(d => L.push(`Day ${d.d} (${d.date} ${d.w}) ${d.title}${d.move ? ` [${d.move}]` : ''}\n  - ${d.body}`));
+  L.push('');
+  L.push('■ 이동 수단·소요 시간 (1인)');
+  LEGS.forEach(l => L.push(`- ${P[l.from].name} → ${P[l.to].name}: ${l.mode}, ${l.time}, ${l.cost}${krwText(l.cost)}`));
+  L.push('');
+  L.push('■ 관광지 요약');
+  PLACES.forEach(p => {
+    L.push(`[${p.n}] ${p.name} (${p.days})`);
+    L.push(`  ${p.desc}`);
+    L.push(`  유명: ${p.famous.join(' / ')}`);
+    L.push(`  즐길거리: ${p.enjoy.join(' / ')}`);
+    L.push(`  경비: ${p.cost.map(([k, v]) => `${k} ${v}${krwText(v)}`).join(' / ')}`);
+    L.push(`  3월 주의: ${p.warn.t} - ${p.warn.d}`);
+  });
+  L.push('');
+  L.push('■ 1인 예상 경비 (2인 여행)');
+  COSTS.forEach(([k, v]) => L.push(`- ${k}: ${v}${krwText(v)}`));
+  L.push(`- 현지 경비 합계 €${eur} ≈ ${Math.round(eur * EUR_KRW / 10000)}만 원 (1€=${EUR_KRW}원, ${FX_NOTE}), 항공 포함 약 ${Math.round(eur * EUR_KRW / 10000) + 150}–${Math.round(eur * EUR_KRW / 10000) + 200}만 원`);
+  L.push('');
+  L.push('■ 3월 15–25일 운영 체크');
+  CHECKS.forEach(c => L.push(`- [${LV[c.lv]}] ${c.t}: ${c.d}`));
+  L.push('');
+  L.push('■ 예약 체크리스트');
+  ['다구간 항공권 (ICN→PRG / BUD→ICN)', '할슈타트 숙소 (객실 적음, 가장 먼저)', '체스키크룸로프 → 할슈타트 셔틀', '헝가리 국회의사당 투어 (jegymester.hu)', '샤프베르크반 3/20 운행 여부 전날 확인', '잘츠부르크→비엔나, 비엔나→부다페스트 기차 조기 할인권'].forEach(x => L.push(`□ ${x}`));
+  return L.join('\n');
+}
+
+/* ───────────────── 이벤트 ───────────────── */
+document.querySelector('.rail').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'btn-sum') return openSummary();
+  if (b.dataset.c) return selectCountry(b.dataset.c);
+  if (b.dataset.view) return showView(b.dataset.view);
+});
+panel.addEventListener('click', e => {
+  const t = e.target.closest('[data-place],[data-country],[data-back],[data-gal],[data-spot]'); if (!t) return;
+  if (t.dataset.spot) selectSpot(t.dataset.of, +t.dataset.spot);
+  else if (t.dataset.place) selectPlace(t.dataset.place);
+  else if (t.dataset.country) selectCountry(t.dataset.country);
+  else if ('back' in t.dataset) showView('all');
+  else if (t.dataset.gal) {
+    const s = $('#shots'); s.scrollBy({ left: s.clientWidth * +t.dataset.gal, behavior: 'smooth' });
+  }
+});
+panel.addEventListener('keydown', e => {
+  if (e.target.id !== 'shots' || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+  e.preventDefault();
+  e.target.scrollBy({ left: e.target.clientWidth * (e.key === 'ArrowRight' ? 1 : -1), behavior: 'smooth' });
+});
+
+const modal = $('#modal');
+function openSummary() {
+  try { $('#summary-text').textContent = summaryText(); }
+  catch (err) { $('#summary-text').textContent = '총정리를 만드는 중 문제가 생겼습니다. 페이지를 새로고침한 뒤 다시 눌러 주세요.\n(' + err.message + ')'; }
+  modal.hidden = false;
+  document.documentElement.style.overflow = 'hidden'; // 뒤 페이지 스크롤 잠금
+  $('#btn-sum').setAttribute('aria-pressed', 'true');
+  $('.modal-body').scrollTop = 0;
+  $('#close-btn').focus({ preventScroll: true });
+}
+function closeSummary() {
+  modal.hidden = true;
+  document.documentElement.style.overflow = '';
+  $('#btn-sum').setAttribute('aria-pressed', 'false');
+  $('#btn-sum').focus({ preventScroll: true });
+}
+$('#close-btn').addEventListener('click', closeSummary);
+modal.addEventListener('click', e => { if (e.target === modal) closeSummary(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeSummary(); });
+// 복사: 클립보드 API → execCommand → 텍스트 선택 순으로 시도 (게시 화면에선 클립보드가 막히거나 응답이 없을 수 있음)
+$('#copy-btn').addEventListener('click', async () => {
+  const btn = $('#copy-btn'), text = $('#summary-text').textContent;
+  const done = msg => { btn.textContent = msg; setTimeout(() => { btn.textContent = '텍스트 복사'; }, 2500); };
+  try {
+    if (!navigator.clipboard) throw new Error('no clipboard');
+    await Promise.race([navigator.clipboard.writeText(text), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 1500))]);
+    return done('복사됨');
+  } catch {}
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
+    document.body.appendChild(ta); ta.select();
+    const ok = document.execCommand('copy'); ta.remove();
+    if (ok) return done('복사됨');
+  } catch {}
+  const r = document.createRange(); r.selectNodeContents($('#summary-text'));
+  const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+  done('텍스트를 선택했어요 · 길게 눌러 복사');
+});
+
+// 첫 화면: 전체 일정
+renderAll();
+map.whenReady(() => setTimeout(applyMap, 0));
+</script>

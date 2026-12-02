@@ -1,0 +1,1341 @@
+<title>시드니 & 뉴질랜드 허니문 지도</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="2027년 3월 15일~26일, 시드니 IN · 오클랜드 OUT 10박 12일 시드니·뉴질랜드 신혼여행 지도">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* 레이아웃: 왼쪽 버튼 레일 · 가운데 지도 · 오른쪽 상세 패널 (모바일은 지도 위, 패널 아래로 쌓임) */
+/* 디자인: "루트 보드" — 밝은 바탕 위 흰 카드, 국가별 컬러 상단 띠·배지, 초록 포인트 */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --ink: #18202b;
+  --muted: #52606f;
+  --line: #d3d9e0;
+  --line-soft: #e3e7ec;
+  --sea: #dde6ec;
+  --land: #ffffff;
+  --land-line: #c3ccd5;
+  --au: #f8bd9f; --au-line: #c2410c; --au-bg: #ffedd5; --au-ink: #9a3412;
+  --si: #adc4f6; --si-line: #1d4ed8; --si-bg: #dbeafe; --si-ink: #1e3a8a;
+  --ni: #d3b8f2; --ni-line: #7e22ce; --ni-bg: #f3e8ff; --ni-ink: #581c87;
+  --accent: #1f6f5c;
+  --accent-bg: #e3f1ec;
+  --radius: 16px;
+  --warn: #b25a12;
+  --warn-bg: #fbeedd;
+  --stop: #a3312a;
+  --stop-bg: #f8e1de;
+  --ok: #2f6f45;
+  --ok-bg: #e1f0e5;
+  --shadow: 0 6px 24px rgba(27, 37, 48, .12);
+  --f-display: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --f-body: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f141a; --surface: #182029; --ink: #e6ebf0; --muted: #9aa7b4; --line: #2c3742; --line-soft: #24303a;
+    --sea: #0c1116; --land: #1a222b; --land-line: #3a4753;
+    --au: #f8bd9f; --au-line: #f0915a; --au-bg: #3a2216; --au-ink: #f5b48a;
+    --si: #adc4f6; --si-line: #7aa2f7; --si-bg: #1c2a4a; --si-ink: #a9c2fa;
+    --ni: #d3b8f2; --ni-line: #c39af2; --ni-bg: #2f2042; --ni-ink: #d8bdf7;
+    --accent: #5cc2a6; --accent-bg: #17302a;
+    --warn: #f0a45a; --warn-bg: #3a2a17; --stop: #f08a80; --stop-bg: #3d1f1c; --ok: #7ccb94; --ok-bg: #18301f;
+    --shadow: 0 6px 24px rgba(0, 0, 0, .45);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f141a; --surface: #182029; --ink: #e6ebf0; --muted: #9aa7b4; --line: #2c3742; --line-soft: #24303a;
+  --sea: #0c1116; --land: #1a222b; --land-line: #3a4753;
+  --au: #f8bd9f; --au-line: #f0915a; --au-bg: #3a2216; --au-ink: #f5b48a;
+  --si: #adc4f6; --si-line: #7aa2f7; --si-bg: #1c2a4a; --si-ink: #a9c2fa;
+  --ni: #d3b8f2; --ni-line: #c39af2; --ni-bg: #2f2042; --ni-ink: #d8bdf7;
+  --accent: #5cc2a6; --accent-bg: #17302a;
+  --warn: #f0a45a; --warn-bg: #3a2a17; --stop: #f08a80; --stop-bg: #3d1f1c; --ok: #7ccb94; --ok-bg: #18301f;
+  --shadow: 0 6px 24px rgba(0, 0, 0, .45);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.6; display: flex; flex-direction: column; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+button { font: inherit; color: inherit; }
+a { color: var(--si-ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+/* 원화 병기: 본문보다 작고 흐리게, 줄바꿈 시 한 덩어리로. 표의 숫자 칸(줄바꿈 금지)에서는 아래 줄로 */
+.krw { font: 400 .72rem/1.3 var(--f-body); color: var(--muted); white-space: nowrap; margin-left: 5px; letter-spacing: 0; }
+td.num .krw { display: block; margin-left: 0; }
+/* 패널 카드가 표 내용 때문에 패널 밖으로 늘어나지 않게 (넘치는 표는 .tbl-wrap 안에서 가로 스크롤) */
+.panel-in > * { min-width: 0; }
+/* 금액 칸: 원화 병기로 길어지므로 줄바꿈 허용, 구간·항목 칸은 최소 너비 확보 */
+td.num.cost { white-space: normal; min-width: 6.5em; }
+td .sub { display: block; font: 500 .78rem var(--f-mono); color: var(--muted); }
+.tbl-wrap td:first-child { min-width: 6.5em; }
+.leaflet-tooltip .krw { margin-left: 0; font-size: .66rem; }
+
+/* ── 헤더 ── */
+.top {
+  background: var(--surface); border-bottom: 1px solid var(--line);
+  padding-block: 12px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px;
+}
+.top-title { display: grid; gap: 2px; min-width: 0; }
+.home-link { justify-self: start; font-size: .8rem; font-weight: 500; color: var(--accent); text-decoration: none; }
+.home-link:hover { text-decoration: underline; }
+.top h1 { font-family: var(--f-display); font-weight: 700; font-size: 1.45rem; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+.top .meta { color: var(--muted); font-size: .88rem; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+/* 헤더 오른쪽: 국가별 숙박 비율 진행 바 */
+.trip-bar { margin-left: auto; width: min(320px, 100%); display: grid; gap: 6px; }
+.trip-bar-head { display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted); }
+.trip-bar-head b { color: var(--ink); }
+.trip-bar-track { display: flex; gap: 3px; height: 10px; }
+.trip-bar-track i { border-radius: 5px; }
+.trip-bar-track i.AU { flex: 3; background: var(--au); }
+.trip-bar-track i.SI { flex: 4; background: var(--si); }
+.trip-bar-track i.NI { flex: 3; background: var(--ni); }
+.trip-bar-legend { display: flex; gap: 12px; font-size: .74rem; color: var(--muted); }
+.trip-bar-legend span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; vertical-align: 1px; }
+.trip-bar-legend .AU::before { background: var(--au); }
+.trip-bar-legend .SI::before { background: var(--si); }
+.trip-bar-legend .NI::before { background: var(--ni); }
+.route-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: .85rem; }
+.route-line b { font-weight: 500; }
+.route-line .arr { color: var(--muted); }
+
+/* ── 본문 3단 ── */
+.app {
+  display: grid; grid-template-columns: 76px minmax(0, 1fr) 400px;
+  flex: 1; min-height: 560px;
+}
+.rail {
+  background: var(--surface); border-right: 1px solid var(--line);
+  display: flex; flex-direction: column; gap: 6px; padding: 12px 8px;
+  padding-left: max(8px, env(safe-area-inset-left, 0px));
+}
+.rail button {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  border: 1px solid transparent; background: none; border-radius: 10px;
+  padding: 8px 2px; cursor: pointer; font-size: .74rem; color: var(--muted); line-height: 1.25;
+}
+.rail button .dot { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: .72rem; font-weight: 700; color: #fff; background: var(--ink); }
+.rail button[data-c="AU"] .dot { background: var(--au); }
+.rail button[data-c="SI"] .dot { background: var(--si); }
+.rail button[data-c="NI"] .dot { background: var(--ni); }
+.rail button .ico { width: 22px; height: 22px; }
+.rail button:hover { background: var(--bg); color: var(--ink); }
+.rail button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-bg); color: var(--ink); font-weight: 700; }
+.rail hr { width: 70%; border: 0; border-top: 1px solid var(--line); margin: 4px auto; }
+
+.map-wrap { position: relative; min-width: 0; }
+#map { position: absolute; inset: 0; background: var(--sea); }
+.legend {
+  position: absolute; left: 12px; bottom: 12px; z-index: 900;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow);
+  padding: 8px 12px; font-size: .78rem; color: var(--muted); display: grid; gap: 3px; max-width: calc(100% - 24px);
+}
+.legend i { display: inline-block; width: 26px; vertical-align: middle; margin-right: 6px; border-top: 3px dashed var(--ink); }
+.legend i.d { border-top: 3px solid var(--si-line); }
+.legend i.w { border-top: 2px dotted var(--accent); }
+.hint {
+  position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 900;
+  background: var(--ink); color: var(--bg); font-size: .8rem; padding: 5px 12px; border-radius: 99px;
+  white-space: nowrap; pointer-events: none; transition: opacity .4s;
+}
+
+.panel { background: var(--bg); border-left: 1px solid var(--line); overflow-y: auto; min-width: 0; padding-right: env(safe-area-inset-right, 0px); }
+.panel-in { padding: 18px 20px 40px; display: grid; gap: 14px; }
+.panel h2 { font-family: var(--f-display); font-weight: 700; font-size: 1.3rem; margin: 0; line-height: 1.35; text-wrap: balance; }
+/* 소제목(h3)이 있는 패널 구획은 흰 보드 카드로 */
+.panel-in > div:has(> h3) { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+.panel h3 { font-size: .78rem; letter-spacing: .08em; color: var(--muted); margin: 0 0 6px; font-weight: 700; }
+.eyebrow { font-size: .78rem; letter-spacing: .06em; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.chip { display: inline-flex; align-items: center; gap: 4px; font-size: .74rem; padding: 1px 8px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.chip.AU, .chip.SI, .chip.NI { border-color: transparent; font-weight: 700; }
+.chip.AU { color: var(--au-ink); background: var(--au-bg); }
+.chip.SI { color: var(--si-ink); background: var(--si-bg); }
+.chip.NI { color: var(--ni-ink); background: var(--ni-bg); }
+
+/* 국가별 루트 보드 (전체 일정 화면) */
+.board { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.col { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.col.AU { border-top: 5px solid var(--au); } .col.SI { border-top: 5px solid var(--si); } .col.NI { border-top: 5px solid var(--ni); }
+.col-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding: 12px 14px 10px; }
+.col-title { font-size: 1.05rem; }
+.col-sub { font-size: .76rem; color: var(--muted); }
+.col-items { list-style: none; margin: 0; padding: 0 12px 12px; display: grid; gap: 6px; }
+.col-items button {
+  width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--line-soft); border-radius: 10px; padding: 8px 10px; min-height: 44px; font-size: .9rem; font-weight: 500;
+}
+.col-items button:hover { border-color: var(--accent); }
+.col-items .num { flex: none; width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; color: #fff; font: 700 .72rem var(--f-mono); }
+.col-items .num.AU { background: var(--au); } .col-items .num.SI { background: var(--si); } .col-items .num.NI { background: var(--ni); }
+.col-items .dd { margin-left: auto; font-size: .72rem; color: var(--muted); white-space: nowrap; }
+.col-items em { font-style: normal; font-size: .7rem; font-weight: 700; color: var(--stop); background: var(--stop-bg); padding: 0 6px; border-radius: 99px; }
+.back { justify-self: start; background: none; border: 1px solid var(--line); border-radius: 8px; padding: 3px 10px; cursor: pointer; font-size: .82rem; color: var(--muted); }
+.back:hover { color: var(--ink); }
+
+/* 항공편 카드 */
+.flights { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.flights li { border: 1px solid var(--line-soft); border-radius: 10px; padding: 10px 12px; display: grid; gap: 6px; }
+.fl-date { font-size: .78rem; color: var(--muted); display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.fl-route { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: center; }
+.fl-pt { display: grid; min-width: 0; }
+.fl-pt b { font-size: 1.15rem; line-height: 1.2; }
+.fl-pt sup { font: 700 .62rem var(--f-body); color: var(--accent); margin-left: 2px; }
+.fl-pt span { font-size: .76rem; color: var(--muted); overflow-wrap: anywhere; }
+.fl-pt.end { text-align: right; }
+.fl-mid { display: grid; justify-items: center; gap: 3px; font-size: .7rem; color: var(--muted); white-space: nowrap; }
+.fl-mid i { display: block; width: 56px; border-top: 2px dashed var(--line); }
+.fl-note { font-size: .74rem; color: var(--accent); }
+/* 이전·다음 관광지 */
+.place-nav { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.place-nav .back { min-height: 36px; }
+.place-nav .back:last-child { margin-left: auto; }
+/* PC: 긴 패널을 스크롤해도 뒤로가기 버튼이 위에 남도록 */
+@media (min-width: 821px) {
+  .panel-in > .back:first-child { position: sticky; top: 10px; z-index: 3; background: var(--surface); box-shadow: 0 2px 8px rgba(0, 0, 0, .08); }
+}
+
+/* 일정 타임라인 */
+.days { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.days li { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 12px; padding: 10px 12px; border: 1px solid var(--line-soft); border-radius: 10px; background: var(--surface); }
+.days .d { font-family: var(--f-mono); font-size: .8rem; color: var(--muted); line-height: 1.35; }
+.days .d b { display: block; font-size: 1rem; color: var(--ink); }
+.days li.AU .d b { color: var(--au-ink); } .days li.SI .d b { color: var(--si-ink); } .days li.NI .d b { color: var(--ni-ink); }
+.days .t { font-weight: 700; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+.days .s { font-size: .86rem; color: var(--muted); }
+.days .mv { font-size: .8rem; color: var(--accent); font-family: var(--f-mono); }
+.linkish { background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); font-weight: 700; }
+.linkish:hover { text-decoration-color: currentColor; }
+
+/* 사진 캐러셀 */
+.gallery { position: relative; }
+.shots { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 8px; border-radius: 12px; scrollbar-width: none; }
+.shots::-webkit-scrollbar { display: none; }
+.shots figure { flex: 0 0 100%; margin: 0; scroll-snap-align: start; min-width: 0; }
+.shots img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 12px; display: block; max-width: 100%; background: var(--line); }
+.shots figcaption { font-size: .7rem; color: var(--muted); margin-top: 4px; overflow-wrap: anywhere; }
+.gal-btn {
+  position: absolute; top: calc(50% - 30px); width: 34px; height: 34px; border-radius: 50%;
+  border: 0; background: rgba(0, 0, 0, .55); color: #fff; cursor: pointer; display: grid; place-items: center; font-size: 1.1rem;
+}
+.gal-btn.prev { left: 8px; } .gal-btn.next { right: 8px; }
+.gal-count { position: absolute; top: 8px; right: 8px; background: rgba(0, 0, 0, .55); color: #fff; font-size: .72rem; padding: 1px 8px; border-radius: 99px; font-family: var(--f-mono); }
+
+.lead { margin: 0; }
+.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; margin: 0; font-size: .9rem; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; }
+.bul { margin: 0; padding-left: 1.1em; display: grid; gap: 3px; font-size: .92rem; }
+.alert { border-radius: 10px; padding: 10px 12px; font-size: .88rem; display: grid; gap: 4px; }
+.alert.warn { background: var(--warn-bg); color: var(--ink); }
+.alert.stop { background: var(--stop-bg); color: var(--ink); }
+.alert.ok { background: var(--ok-bg); color: var(--ink); }
+.alert strong { font-size: .8rem; letter-spacing: .04em; }
+.alert.warn strong { color: var(--warn); } .alert.stop strong { color: var(--stop); } .alert.ok strong { color: var(--ok); }
+.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; font-size: .9rem; }
+.steps li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 10px; position: relative; padding-bottom: 10px; }
+.steps li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--accent); background: var(--surface); margin-top: 6px; z-index: 1; }
+.steps li:not(:last-child)::after { content: ""; position: absolute; left: 6px; top: 18px; bottom: -2px; border-left: 2px dotted var(--accent); }
+.steps .how { display: block; color: var(--accent); font-family: var(--f-mono); font-size: .78rem; }
+
+/* 표 */
+.tbl-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .86rem; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 500; font-size: .78rem; }
+td.num, th.num { text-align: right; font-family: var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.sum td { font-weight: 700; border-bottom: 0; }
+
+/* 모달(총정리) */
+/* 총정리 창: % 크기 순환 계산을 피하려고 화면(vw/vh) 기준으로 직접 위치·크기 지정 */
+.modal { position: fixed; inset: 0; z-index: 2000; background: rgba(10, 14, 18, .55); animation: fade .25s ease; }
+.modal-box {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: min(760px, calc(100vw - 32px)); max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px);
+  background: var(--surface); color: var(--ink); border-radius: 16px; box-shadow: var(--shadow);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.modal-body { flex: 1 1 auto; min-height: 0; }
+.modal-head { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.modal-head h2 { font-family: var(--f-display); margin: 0; font-size: 1.25rem; flex: 1; }
+.modal-head button { border: 1px solid var(--line); background: var(--bg); border-radius: 8px; padding: 5px 12px; cursor: pointer; font-size: .85rem; }
+.modal-body { overflow-y: auto; padding: 16px 18px 24px; }
+.modal-body pre { white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; font-family: var(--f-body); font-size: .92rem; line-height: 1.75; margin: 0; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sheet-up { from { transform: translateY(40%); opacity: .4; } to { transform: none; opacity: 1; } }
+.sheet-bar {
+  display: none; position: sticky; top: 0; z-index: 2; background: var(--bg); align-items: center; justify-content: space-between;
+  padding: 8px max(16px, env(safe-area-inset-right, 0px)) 6px max(16px, env(safe-area-inset-left, 0px));
+}
+.sheet-bar::before { content: ""; position: absolute; top: 6px; left: 50%; width: 40px; height: 4px; margin-left: -20px; border-radius: 4px; background: var(--line); }
+.sheet-bar button { border: 1px solid var(--line); background: var(--bg); border-radius: 8px; padding: 4px 12px; font-size: .82rem; cursor: pointer; margin-top: 8px; }
+.sheet-bar span { font-size: .76rem; color: var(--muted); margin-top: 8px; }
+
+/* ── 지도 마커 (Leaflet divIcon) ── */
+.pin-wrap { pointer-events: none; }
+.pin-wrap.on { pointer-events: auto; }
+.pin {
+  opacity: 0; transform: translateY(6px) scale(.7); transition: opacity .5s ease, transform .5s ease;
+  display: flex; flex-direction: column; align-items: center; cursor: pointer; width: 140px; margin-left: -70px;
+}
+.pin-wrap.on .pin { opacity: 1; transform: none; }
+.pin .dot {
+  width: 30px; height: 30px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+  border: 2px solid var(--surface); box-shadow: 0 2px 6px rgba(0, 0, 0, .3); display: grid; place-items: center;
+}
+.pin .dot span { transform: rotate(45deg); color: #fff; font: 700 .75rem var(--f-mono); }
+.pin .lbl {
+  margin-top: 6px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 6px;
+  padding: 0 7px; font-size: .78rem; font-weight: 700; white-space: nowrap; box-shadow: 0 1px 3px rgba(0, 0, 0, .15);
+}
+.pin .lbl em { font-style: normal; color: var(--warn); margin-left: 3px; }
+.pin.AU .dot { background: var(--au); } .pin.SI .dot { background: var(--si); } .pin.NI .dot { background: var(--ni); }
+.pin.sel .lbl { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+
+.cpin { pointer-events: auto; }
+.cpin .c {
+  width: 120px; margin-left: -60px; display: flex; flex-direction: column; align-items: center; cursor: pointer;
+  transition: opacity .4s ease, transform .4s ease;
+}
+.cpin .ring {
+  width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; color: #fff;
+  font: 700 .95rem var(--f-display); border: 3px solid var(--surface); box-shadow: 0 3px 12px rgba(0, 0, 0, .3);
+}
+.cpin .c.AU .ring { background: var(--au); } .cpin .c.SI .ring { background: var(--si); } .cpin .c.NI .ring { background: var(--ni); }
+.cpin .name { margin-top: 4px; font: 700 .85rem var(--f-display); background: var(--surface); border-radius: 6px; padding: 0 8px; border: 1px solid var(--line); white-space: nowrap; }
+.cpin .c:hover .ring { transform: scale(1.06); }
+.cpin.dim .c { opacity: .25; transform: scale(.8); }
+
+.spot-wrap { pointer-events: none; }
+.spot-wrap.on { pointer-events: auto; }
+/* 숨겨진 핀은 클릭되지 않게 (Leaflet의 .leaflet-interactive보다 우선) */
+.leaflet-marker-icon.pin-wrap:not(.on), .leaflet-marker-icon.spot-wrap:not(.on) { pointer-events: none !important; }
+.spot { opacity: 0; transform: scale(.7); transform-origin: 8px 50%; transition: opacity .5s ease, transform .5s ease; display: flex; align-items: center; gap: 5px; width: max-content; margin-left: -8px; cursor: pointer; padding: 3px 0; }
+.spot-wrap.on .spot { opacity: 1; transform: none; }
+.spot i { width: 16px; height: 16px; border-radius: 50%; background: var(--accent); border: 2px solid var(--surface); flex: none; box-shadow: 0 1px 3px rgba(0, 0, 0, .35); display: grid; place-items: center; color: #fff; font: 700 .6rem var(--f-mono); font-style: normal; }
+.spot span { font-size: .76rem; font-weight: 500; background: var(--surface); border: 1px solid var(--line); border-radius: 5px; padding: 0 6px; white-space: nowrap; box-shadow: 0 1px 3px rgba(0, 0, 0, .15); }
+.spot:hover span { border-color: var(--accent); }
+.spot.sel i { background: var(--ink); transform: scale(1.25); }
+.spot.sel span { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.spot.goto span::after { content: " ›"; }
+.steps button.linkish { font-weight: 500; text-align: left; }
+.views { font-family: var(--f-mono); }
+.spot span em { font-style: normal; color: var(--stop); }
+
+.rt { transition: opacity .5s ease; }
+.rt-big { stroke: var(--ink); }
+.rt-det { opacity: 0; }
+.rt-det.on { opacity: .9; }
+.rt-walk { opacity: 0; stroke: var(--accent); }
+.rt-walk.on { opacity: 1; }
+.rt-det.AU { stroke: var(--au-line); } .rt-det.SI { stroke: var(--si-line); } .rt-det.NI { stroke: var(--ni-line); }
+.country { transition: fill-opacity .4s; }
+
+.leaflet-tooltip.tip {
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 1px 4px rgba(0, 0, 0, .2);
+  font-size: .72rem; line-height: 1.35; padding: 2px 7px; border-radius: 6px; transition: opacity .5s ease; text-align: center;
+}
+.leaflet-tooltip.tip b { font-family: var(--f-mono); font-weight: 500; color: var(--accent); }
+.leaflet-tooltip.tip.big { font-size: .78rem; border-color: var(--ink); }
+.leaflet-tooltip.tip.flight { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.leaflet-tooltip.tip.flight b { color: var(--surface); }
+.tip.hide { opacity: 0 !important; }
+.leaflet-tooltip.country-name { background: none; border: 0; box-shadow: none; color: var(--muted); font: 700 .8rem var(--f-display); letter-spacing: .3em; padding: 0; }
+
+/* ── Leaflet 필수 스타일 (CSP로 외부 스타일시트를 못 쓰므로 인라인) ── */
+.leaflet-pane, .leaflet-marker-icon, .leaflet-marker-shadow, .leaflet-tile-container, .leaflet-pane > svg, .leaflet-pane > canvas, .leaflet-zoom-box, .leaflet-image-layer, .leaflet-layer { position: absolute; left: 0; top: 0; }
+.leaflet-container { overflow: hidden; font-family: var(--f-body); -webkit-tap-highlight-color: transparent; outline-offset: 1px; }
+.leaflet-container .leaflet-overlay-pane svg { max-width: none !important; max-height: none !important; }
+.leaflet-marker-icon, .leaflet-marker-shadow { display: block; user-select: none; }
+.leaflet-pane { z-index: 400; }
+.leaflet-tile-pane { z-index: 200; }
+.leaflet-overlay-pane { z-index: 400; }
+.leaflet-shadow-pane { z-index: 500; }
+.leaflet-marker-pane { z-index: 600; }
+.leaflet-tooltip-pane { z-index: 650; }
+.leaflet-popup-pane { z-index: 700; }
+.leaflet-zoom-box { width: 0; height: 0; z-index: 800; }
+.leaflet-control { position: relative; z-index: 800; pointer-events: auto; float: left; clear: both; }
+.leaflet-top, .leaflet-bottom { position: absolute; z-index: 1000; pointer-events: none; }
+.leaflet-top { top: 0; } .leaflet-right { right: 0; } .leaflet-bottom { bottom: 0; } .leaflet-left { left: 0; }
+.leaflet-right .leaflet-control { float: right; }
+.leaflet-top .leaflet-control { margin-top: 12px; }
+.leaflet-right .leaflet-control { margin-right: 12px; }
+.leaflet-zoom-animated { transform-origin: 0 0; }
+.leaflet-zoom-anim .leaflet-zoom-animated { transition: transform .25s cubic-bezier(0, 0, .25, 1); }
+.leaflet-zoom-anim .leaflet-zoom-hide { visibility: hidden; }
+.leaflet-pan-anim .leaflet-tile, .leaflet-zoom-anim .leaflet-tile { transition: none; }
+.leaflet-interactive { cursor: pointer; }
+.leaflet-grab { cursor: grab; }
+.leaflet-dragging .leaflet-grab { cursor: grabbing; }
+.leaflet-marker-icon.leaflet-interactive, svg path.leaflet-interactive { pointer-events: auto; }
+.leaflet-pane > svg path { pointer-events: none; }
+.leaflet-pane > svg path.leaflet-interactive { pointer-events: auto; }
+.leaflet-touch-zoom { touch-action: pan-x pan-y; }
+.leaflet-touch-drag { touch-action: pinch-zoom; }
+.leaflet-touch-drag.leaflet-touch-zoom { touch-action: none; }
+.leaflet-tooltip { position: absolute; white-space: nowrap; user-select: none; pointer-events: none; }
+.leaflet-bar { box-shadow: var(--shadow); border-radius: 8px; border: 1px solid var(--line); overflow: hidden; }
+.leaflet-bar a { display: block; width: 34px; height: 34px; line-height: 32px; text-align: center; text-decoration: none; background: var(--surface); color: var(--ink); font: 700 18px var(--f-mono); }
+.leaflet-bar a + a { border-top: 1px solid var(--line); }
+.leaflet-bar a.leaflet-disabled { color: var(--line); cursor: default; }
+.leaflet-bar a.leaflet-control-zoom-home { display: grid; place-items: center; }
+.leaflet-bar a:hover { background: var(--bg); }
+.leaflet-control-attribution { font-size: .66rem; color: var(--muted); background: var(--surface); padding: 0 6px; margin: 0 !important; opacity: .85; }
+.leaflet-control-attribution a { color: var(--muted); }
+
+/* 지명 아이콘 파스텔 톤: 연한 배경 + 진한 글자 (라이트·다크 공통, 글자 대비 4.5:1 이상) */
+:root { --pin-fg: #1f2a37; --pin-1: var(--au); --pin-2: var(--si); --pin-3: var(--ni); --pin-spot: #a6dcc9; }
+.cpin .ring, .pin .dot span, .rail button .dot, .col-items .num, .spot i { color: var(--pin-fg); }
+.cpin .ring { box-shadow: 0 3px 10px rgba(0, 0, 0, .18); }
+.pin .dot { box-shadow: 0 2px 6px rgba(0, 0, 0, .2); }
+.cpin .c.AU .ring, .pin.AU .dot, .rail button[data-c="AU"] .dot, .col-items .num.AU { background: var(--pin-1); }
+.cpin .c.SI .ring, .pin.SI .dot, .rail button[data-c="SI"] .dot, .col-items .num.SI { background: var(--pin-2); }
+.cpin .c.NI .ring, .pin.NI .dot, .rail button[data-c="NI"] .dot, .col-items .num.NI { background: var(--pin-3); }
+.spot i { background: var(--pin-spot); }
+.spot.sel i { background: var(--ink); color: var(--surface); }
+
+/* ── 반응형 ── */
+@media (max-width: 1080px) { .app { grid-template-columns: 70px minmax(0, 1fr) 340px; } }
+@media (max-width: 820px) {
+  html, body { height: auto; }
+  body { display: block; }
+  .top { padding-block: 10px; }
+  .top h1 { font-size: 1.2rem; }
+  .app { display: block; height: auto; min-height: 0; }
+  .rail {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 1500; flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--line);
+    padding: 6px max(10px, env(safe-area-inset-right, 0px)) 6px max(10px, env(safe-area-inset-left, 0px)); gap: 2px;
+  }
+  .rail button { flex: 0 0 auto; min-width: 58px; padding: 5px 4px; }
+  .rail hr { width: 1px; height: 32px; border: 0; border-left: 1px solid var(--line); margin: auto 4px; }
+  .map-wrap { height: 58vh; min-height: 340px; }
+  .panel { border-left: 0; padding-right: 0; overflow: visible; }
+  /* 모바일: 국가·관광지·스팟을 고르면 패널이 지도 위로 올라오는 바텀시트가 됨 */
+  /* 반 높이(기본) ↔ 상단 버튼 줄 바로 아래까지(.full). 높이는 드래그 중 JS가 직접 조정 */
+  .panel.sheet {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 1600; height: 52vh; height: 52dvh; overflow-y: auto; overscroll-behavior: contain;
+    border-radius: 18px 18px 0 0; border-top: 1px solid var(--line); box-shadow: 0 -8px 30px rgba(0, 0, 0, .25);
+    padding-bottom: env(safe-area-inset-bottom, 0px); animation: sheet-up .3s ease;
+    transition: height .28s cubic-bezier(.2, .8, .2, 1), border-radius .28s;
+  }
+  .panel.sheet.full { height: var(--sheet-full, 85vh); border-radius: 0; }
+  .panel.sheet.dragging { transition: none; }
+  .panel.sheet .sheet-bar { touch-action: none; cursor: grab; }
+  .panel.sheet .sheet-bar { display: flex; }
+  .panel.sheet .panel-in { padding-top: 4px; }
+  body.sheet-open { padding-bottom: 52vh; }
+  .panel-in { padding: 16px max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px)); }
+  .legend { font-size: .7rem; padding: 6px 8px; }
+  .hint { font-size: .72rem; }
+  .modal-box {
+    left: 0; right: 0; top: auto; bottom: 0; transform: none; width: auto;
+    max-height: 88vh; max-height: 88dvh; border-radius: 16px 16px 0 0; padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .modal-head { padding: 12px 16px; }
+  .modal-body { padding: 14px 16px 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+
+<header class="top">
+  <div class="top-title">
+    <a class="home-link" href="../../index.html">← 신혼여행지 목록</a>
+    <h1>시드니 & 뉴질랜드 허니문 10박 12일</h1>
+    <div class="meta">
+      <span class="mono">2027.03.15 (월) – 03.26 (금)</span>
+      <div class="route-line" aria-label="전체 동선">
+        <b>인천 ✈ 시드니</b><span class="arr">→</span>블루마운틴<span class="arr">→</span>퀸스타운·밀포드 사운드<span class="arr">→</span>테카포·마운트쿡<span class="arr">→</span>호비튼<span class="arr">→</span><b>오클랜드 ✈ 인천</b>
+      </div>
+    </div>
+  </div>
+  <div class="trip-bar" role="img" aria-label="호텔 10박 중 호주 3박, 뉴질랜드 남섬 4박, 북섬 3박">
+    <div class="trip-bar-head"><span>지역별 숙박</span><b class="mono">10박</b></div>
+    <div class="trip-bar-track" aria-hidden="true"><i class="AU"></i><i class="SI"></i><i class="NI"></i></div>
+    <div class="trip-bar-legend" aria-hidden="true"><span class="AU">호주 3</span><span class="SI">남섬 4</span><span class="NI">북섬 3</span></div>
+  </div>
+</header>
+
+<div class="app">
+  <nav class="rail" aria-label="보기 선택">
+    <button type="button" id="btn-all" data-view="all" aria-pressed="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>전체 일정</button>
+    <button type="button" id="btn-au" data-c="AU" aria-pressed="false"><span class="dot">AU</span>호주</button>
+    <button type="button" id="btn-si" data-c="SI" aria-pressed="false"><span class="dot">SI</span>남섬</button>
+    <button type="button" id="btn-ni" data-c="NI" aria-pressed="false"><span class="dot">NI</span>북섬</button>
+    <hr>
+    <button type="button" id="btn-cost" data-view="cost" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.6 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5V8M12 16v1.5"/></svg>경비·동선</button>
+    <button type="button" id="btn-check" data-view="check" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg>3월 운영</button>
+    <button type="button" id="btn-sum" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>총정리</button>
+  </nav>
+
+  <div class="map-wrap">
+    <div id="map" role="region" aria-label="여행 지도"></div>
+    <div class="hint" id="hint">국가 핀을 누르면 관광지 핀이 나타나요</div>
+    <div class="legend" aria-hidden="true">
+      <span><i></i>지역 간 큰 동선 (항공)</span>
+      <span><i class="d"></i>지역 내 이동 (수단·시간)</span>
+      <span><i class="w"></i>관광지 내 도보·대중교통</span>
+    </div>
+  </div>
+
+  <aside class="panel" id="panel" aria-live="polite">
+    <div class="sheet-bar"><span id="sheet-hint">위로 밀면 크게 · 아래로 밀면 닫기</span><button type="button" id="sheet-close">지도 크게 보기</button></div>
+    <div class="panel-in" id="panel-in"></div>
+  </aside>
+</div>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2 id="modal-title">여행 총정리</h2>
+      <button type="button" id="copy-btn">텍스트 복사</button>
+      <button type="button" id="close-btn" aria-label="닫기">닫기</button>
+    </div>
+    <div class="modal-body"><pre id="summary-text"></pre></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script>
+// 지도 경계 데이터 (Natural Earth 1:50m, world-atlas에서 추출)
+const REGION = /*REGION*/null;
+// 스팟별 사진: Wikimedia Commons 커뮤니티 평가(추천·우수 사진) → 검색 순위 순 (조회수 API는 요청 제한으로 받지 못해 0)
+const SPOT_PHOTOS = /*CREDITS*/{};
+</script>
+<script>
+/* ───────────────── 데이터 ───────────────── */
+// 원화 환산 환율 (원 / 1단위): 2026-12-02 매매기준율 = 환율우대 100%(최고우대)로 바꿀 때의 환율
+// EUR·AUD 하나은행, NZD 우리은행 12/2 고시. CZK·HUF는 원화 고시값이 없어 12/2 유로 고시(1,441원) ÷ ECB 기준환율(12/1: 24.357 CZK, 368.55 HUF)
+const FX_KRW = { EUR: 1441.00, AUD: 878.54, NZD: 719.74, CZK: 59.16, HUF: 3.91 };
+const FX_NOTE = '2026.12.02 매매기준율(환율우대 100% 기준)';
+// 항공편 (비어 있으면 항공편 카드를 숨김). plus: 도착이 다음 날이면 1
+const FLIGHT_PLAN = [
+  { date: '3/15 (월)', kind: 'IN', from: '인천 ICN', to: '시드니 SYD', dep: '20:00', arr: '08:20', plus: 1, dur: '10시간 20분', carrier: '대한항공', note: '기내 1박 · 시드니는 한국보다 2시간 빠름' },
+  { date: '3/19 (금)', from: '시드니 SYD', to: '퀸스타운 ZQN', dep: '09:00', arr: '14:05', dur: '3시간 05분', carrier: '에어뉴질랜드', note: '시계 2시간 앞으로 · 06:30 무렵 호텔 출발' },
+  { date: '3/23 (화)', from: '크라이스트처치 CHC', to: '오클랜드 AKL', dep: '18:10', arr: '19:35', dur: '1시간 25분', carrier: '에어뉴질랜드', note: '16:30 무렵 렌터카 반납' },
+  { date: '3/26 (금)', kind: 'OUT', from: '오클랜드 AKL', to: '인천 ICN', dep: '11:45', arr: '19:40', dur: '11시간 55분', carrier: '대한항공', note: '성금요일 공휴일 · 09:30까지 공항 도착' },
+];
+const FLIGHT_NOTE = '다구간 검색 결과 (예약 전)';
+// 여행 기본 정보 (헤더 밖에서 쓰는 문구·지도 범위)
+const TRIP = {
+  title: '시드니 & 뉴질랜드 허니문 10박 12일',
+  dates: '2027.03.15 (월) – 03.26 (금)',
+  route: '인천 ✈ 시드니 → 블루마운틴·본다이 → 퀸스타운(밀포드 사운드 당일치기) → 테카포(마운트쿡 당일치기) → 오클랜드(호비튼 당일치기) ✈ 인천',
+  inout: '시드니 IN · 오클랜드 OUT 다구간 항공권 (되돌아가는 이동 없음)',
+  stay: '시드니 3 · 퀸스타운 2 · 테카포 2 · 오클랜드 3 = 호텔 10박 (+ 출국편 기내 1박)',
+  overview: [[-46.0, 150.0], [-33.4, 176.2]],
+  maxBounds: [[-52, 136], [-27, 183]],
+  minZoom: 3,
+};
+
+// 국가·지역 (뉴질랜드는 동선상 남섬·북섬을 나눠 별도 지역으로 다룸)
+const COUNTRIES = {
+  AU: { name: '호주', en: 'AUSTRALIA', pin: [-33.62, 150.82], bounds: [[-33.95, 150.25], [-33.68, 151.3]], money: '호주 달러(AUD) · A$1 ≈ 878.54원', nights: '3박 (시드니)' },
+  SI: { name: '남섬', en: 'SOUTH ISLAND', pin: [-44.35, 169.55], bounds: [[-45.5, 167.6], [-43.65, 170.6]], money: '뉴질랜드 달러(NZD) · NZ$1 ≈ 719.74원', nights: '4박 (퀸스타운 2 · 테카포 2)' },
+  NI: { name: '북섬', en: 'NORTH ISLAND', pin: [-37.35, 175.25], bounds: [[-37.95, 174.7], [-36.75, 175.75]], money: '뉴질랜드 달러(NZD) · NZ$1 ≈ 719.74원', nights: '3박 (오클랜드)' },
+};
+
+// 관광지 = 상세 핀
+const PLACES = [
+  {
+    id: 'sydney', c: 'AU', n: 1, name: '시드니 하버', en: 'Sydney Harbour', ll: [-33.8611, 151.2108], days: 'Day 2–5 · 3박', zoom: 15,
+    desc: '오페라하우스와 하버브리지가 항구를 사이에 두고 마주 보는 호주 최대 도시의 중심. 1788년 첫 영국 정착지였던 더 록스부터 왕립 식물원까지 걸어서 이어집니다.',
+    famous: ['시드니 오페라하우스 (2007 유네스코 세계유산)', '하버브리지 ("옷걸이" 다리)', '1788년 첫 정착지 골목 더 록스', '항구를 끼고 펼쳐진 왕립 식물원'],
+    enjoy: ['미세스 맥쿼리스 체어에서 오페라하우스와 하버브리지를 한 화면에 담는 일몰', '오페라하우스 공연 또는 가이드 투어', '서큘러키에서 맨리행 페리 (약 30분, 하버 전경)', '하버 디너 크루즈'],
+    cost: [['오페라하우스 가이드 투어', 'A$50 (사전 예약 · 현장 A$55)'], ['하버브리지 클라임 (선택)', '약 A$300–400'], ['오팔 대중교통 하루 상한', '평일 A$19.30 · 금–일 A$9.65'], ['숙박 (2인 1실)', 'A$250–350 / 박'], ['식사 1인', 'A$30–60']],
+    spots: [
+      { name: '더 록스', ll: [-33.8592, 151.2085], desc: '1788년 첫 정착민이 자리 잡은 사암 골목. 오래된 펍과 갤러리가 모여 있고 하버브리지 남쪽 끝과 이어집니다.' },
+      { name: '서큘러키', ll: [-33.8611, 151.2108], how: '도보 5분', desc: '페리·기차·버스가 모이는 항구 광장. 맨리·타롱가 동물원행 페리가 여기서 출발합니다.' },
+      { name: '시드니 오페라하우스', ll: [-33.8568, 151.2153], how: '도보 7분', desc: '조개껍데기 지붕의 공연장(1973). 가이드 투어로 내부 공연장을 둘러볼 수 있습니다.' },
+      { name: '왕립 식물원', ll: [-33.8642, 151.2166], how: '도보 10분', desc: '항구를 따라 펼쳐진 1816년 개원 식물원. 오페라하우스 옆에서 바로 이어지는 무료 정원입니다.' },
+      { name: '미세스 맥쿼리스 체어', ll: [-33.8597, 151.2225], how: '도보 15분', desc: '사암을 깎아 만든 의자 모양 바위. 오페라하우스와 하버브리지가 겹쳐 보이는 대표 사진 포인트입니다.' },
+    ],
+    warn: { lv: 'ok', t: '연중 운영', d: '주요 명소는 연중 운영합니다. 공연·투어는 시간대별로 일찍 매진되니 미리 예약하세요. 3월 시드니는 늦여름(최고 약 25°C)이라 자외선이 강합니다.' },
+  },
+  {
+    id: 'bluemtn', c: 'AU', n: 2, name: '블루마운틴', en: 'Blue Mountains · Katoomba', ll: [-33.732, 150.312], days: 'Day 3 · 시드니 당일치기', zoom: 13,
+    desc: '시드니 서쪽 약 100km의 사암 고원. 유칼립투스 기름 입자가 햇빛에 퍼져 산 전체가 푸르게 보입니다. 2000년 세계유산(그레이터 블루마운틴 지역)으로 지정됐습니다.',
+    famous: ['세 자매봉(Three Sisters) 바위', '시닉 월드의 급경사 궤도열차 시닉 레일웨이', '웬트워스 폭포', '끝없이 이어진 유칼립투스 숲 계곡'],
+    enjoy: ['에코 포인트 전망대에서 세 자매봉 보기', '시닉 레일웨이·스카이웨이·케이블웨이 세 가지 타기', '프린스 헨리 클리프 워크 (에코 포인트 ↔ 시닉 월드 약 1시간)', '루라 마을 카페 거리'],
+    cost: [['시드니 ↔ 카툼바 기차 (오팔)', '왕복 약 A$10–20'], ['시닉 월드 무제한 패스', 'A$64부터 (날짜·회차별 변동)'], ['에코 포인트 전망대', '무료'], ['식사 1인', 'A$25–40']],
+    spots: [
+      { name: '카툼바역', ll: [-33.712, 150.311], desc: '시드니 중앙역에서 기차로 약 2시간. 블루마운틴 여행의 출발점입니다.' },
+      { name: '에코 포인트·세 자매봉', ll: [-33.732, 150.312], how: '도보 25분 · 버스 686', desc: '세 자매봉과 제이미슨 계곡이 한눈에 들어오는 대표 전망대. 무료입니다.' },
+      { name: '시닉 월드', ll: [-33.729, 150.298], how: '클리프 워크 약 1시간 · 버스', desc: '계곡 아래로 내려가는 급경사 궤도열차와 계곡을 가로지르는 유리 바닥 케이블카가 있는 곳.' },
+      { name: '루라 몰', ll: [-33.7136, 150.33], how: '버스 15분', desc: '카페와 소품 가게가 늘어선 산골 마을 거리. 루라역에서 시드니로 돌아갑니다.' },
+    ],
+    warn: { lv: 'warn', t: '폭우·산불 위험 시 산책로 통제', d: '폭우 뒤나 산불 위험이 높은 날에는 일부 산책로가 닫힙니다. 전날 NSW 국립공원 사이트에서 통제 구간을 확인하세요.' },
+  },
+  {
+    id: 'bondi', c: 'AU', n: 3, name: '본다이 비치', en: 'Bondi to Coogee', ll: [-33.8915, 151.2767], days: 'Day 4 오전', zoom: 14,
+    desc: '시드니 도심에서 동쪽으로 약 7km 떨어진 대표 해변. 본다이에서 쿠지까지 이어지는 약 6km 해안 절벽 산책로가 유명합니다.',
+    famous: ['서핑 명소 본다이 비치', '바닷물 수영장 본다이 아이스버그스', '본다이–쿠지 해안 산책로', '해변마다 있는 바닷물 수영장(오션 풀)'],
+    enjoy: ['아이스버그스 수영장 위 전망 사진', '해안 산책로 약 2시간 걷기', '브론테 해변 바닷물 수영장', '쿠지 해변 브런치'],
+    cost: [['아이스버그스 수영장', '약 A$10'], ['해안 산책로', '무료'], ['버스 (오팔)', 'A$3–5'], ['브런치 1인', 'A$25–40']],
+    spots: [
+      { name: '본다이 비치', ll: [-33.8915, 151.2767], desc: '약 1km 길이의 반달 모양 해변. 라이프가드 깃발 사이에서만 수영할 수 있습니다.' },
+      { name: '본다이 아이스버그스', ll: [-33.8946, 151.2744], how: '도보 5분', desc: '파도가 넘쳐 들어오는 절벽 위 바닷물 수영장. 산책로가 여기서 시작됩니다.' },
+      { name: '타마라마', ll: [-33.901, 151.27], how: '도보 20분', desc: '절벽 사이에 숨은 작은 해변. 파도가 세서 서퍼들이 즐겨 찾습니다.' },
+      { name: '브론테', ll: [-33.904, 151.268], how: '도보 10분', desc: '잔디 공원과 바닷물 수영장이 있는 가족 해변.' },
+      { name: '쿠지 비치', ll: [-33.9205, 151.2575], how: '도보 50분 (클로벨리 경유)', desc: '산책로의 끝. 해변 앞 카페에서 쉬었다가 버스로 시내에 돌아갑니다.' },
+    ],
+    warn: { lv: 'ok', t: '연중 개방', d: '산책로는 연중 열려 있습니다. 바다 수영은 빨강·노랑 깃발 사이(라이프가드 구역)에서만 하세요. 3월은 바닷물이 연중 따뜻한 편입니다.' },
+  },
+  {
+    id: 'queenstown', c: 'SI', n: 4, name: '퀸스타운', en: 'Queenstown', ll: [-45.0312, 168.6626], days: 'Day 5–7 · 2박', zoom: 15,
+    desc: '와카티푸 호수와 리마커블스 산맥에 둘러싸인 남섬의 휴양 도시. 상업 번지점프가 처음 시작된 "모험의 수도"입니다.',
+    famous: ['스카이라인 곤돌라와 루지', '카와라우 다리 번지점프 (1988년 세계 최초 상업 번지)', '퍼그버거', '호수를 오가는 증기선 TSS 언슬로'],
+    enjoy: ['곤돌라 정상 전망대에서 일몰과 저녁', '호숫가 퀸스타운 가든 산책', '금광 마을 애로우타운 (차로 20분)', '깁스턴 밸리 와이너리 피노누아'],
+    cost: [['스카이라인 곤돌라 왕복', '약 NZ$60–65'], ['곤돌라 + 루지 2회', '약 NZ$85–95'], ['카와라우 번지 (선택)', '약 NZ$250'], ['숙박 (2인 1실)', 'NZ$250–350 / 박'], ['식사 1인', 'NZ$30–60']],
+    spots: [
+      { name: '퀸스타운 가든', ll: [-45.037, 168.663], desc: '호수 쪽으로 튀어나온 반도의 공원. 호수와 리마커블스 산맥이 한눈에 보입니다.' },
+      { name: '워터프런트', ll: [-45.0335, 168.66], how: '도보 5분', desc: '호숫가 산책로와 카페, 증기선 선착장이 모인 시내 중심.' },
+      { name: '퍼그버거', ll: [-45.0316, 168.6588], how: '도보 3분', desc: '줄 서서 먹는 퀸스타운 명물 햄버거 가게. 늦은 밤까지 엽니다.' },
+      { name: '스카이라인 곤돌라 승강장', ll: [-45.031, 168.656], how: '도보 5분', desc: '밥스 피크로 올라가는 곤돌라 탑승장.' },
+      { name: '밥스 피크 전망대', ll: [-45.0275, 168.6475], how: '곤돌라 약 10분', desc: '호수와 시내, 리마커블스가 내려다보이는 해발 약 790m 전망대. 루지와 레스토랑이 있습니다.' },
+    ],
+    warn: { lv: 'ok', t: '정상 운영', d: '곤돌라와 호수 크루즈는 연중 운영합니다. 3월 퀸스타운은 아침저녁이 쌀쌀하니(아침 약 8°C) 겉옷을 챙기세요.' },
+  },
+  {
+    id: 'milford', c: 'SI', n: 5, name: '밀포드 사운드', en: 'Milford Sound · Piopiotahi', ll: [-44.6713, 167.9257], days: 'Day 6 · 퀸스타운 당일치기', zoom: 9,
+    desc: '피오르드랜드 국립공원 안, 빙하가 깎아 만든 피오르. 해발 1,692m 마이터 피크가 바다에서 곧장 솟아 있고, 비 오는 날엔 절벽마다 폭포가 생깁니다. 테 와히포우나무 세계유산 지역입니다.',
+    famous: ['바다에서 솟은 마이터 피크', '스털링 폭포·보웬 폭포', '바위산을 뚫은 호머 터널', '물개·돌고래 (운이 좋으면 펭귄)'],
+    enjoy: ['크루즈(약 2시간)로 태즈먼해 입구까지', '미러 레이크 물에 비친 산 사진', '날씨가 좋으면 경비행기로 퀸스타운 귀환', '비 오는 날 생기는 수백 개 폭포'],
+    cost: [['퀸스타운 출발 버스 + 크루즈', 'NZ$240–340 (투어사·크루즈 종류별)'], ['경비행기 왕복 + 크루즈 (선택)', 'NZ$700–900'], ['점심 도시락', '투어 포함 여부 확인']],
+    spots: [
+      { name: '테아나우', ll: [-45.414, 167.718], desc: '피오르드랜드 입구의 호숫가 마을. 퀸스타운 버스 투어가 쉬어 가는 곳입니다.' },
+      { name: '미러 레이크', ll: [-44.995, 168.01], how: '차 약 1시간', desc: '바람이 없을 때 얼스 산맥이 거울처럼 비치는 작은 호수. 짧은 산책로가 있습니다.' },
+      { name: '호머 터널', ll: [-44.766, 168.017], how: '차 약 40분', desc: '화강암 산을 뚫은 1.2km 외길 터널(1953). 신호에 따라 한 방향씩 지나갑니다.' },
+      { name: '밀포드 사운드 선착장', ll: [-44.6713, 167.9257], how: '차 약 20분', desc: '크루즈가 출발하는 터미널. 맑은 날에는 마이터 피크가 정면에 보입니다.' },
+      { name: '마이터 피크', ll: [-44.637, 167.858], how: '크루즈', desc: '바다에서 곧장 1,692m 솟은 봉우리. 크루즈에서 가장 가까이 볼 수 있습니다.' },
+    ],
+    warn: { lv: 'warn', t: '도로 통제·크루즈 결항 가능', d: '밀포드 로드(SH94)는 폭우·낙석·눈사태로 수시로 통제되고, 강풍이 불면 크루즈와 경비행기가 결항됩니다. 퀸스타운에서 왕복 약 12시간(버스)이 걸리니 투어사의 환불·변경 조건을 꼭 확인하세요. 비가 매우 잦은 지역입니다.' },
+  },
+  {
+    id: 'tekapo', c: 'SI', n: 6, name: '테카포 호수', en: 'Lake Tekapo · Takapō', ll: [-44.005, 170.483], days: 'Day 7–9 · 2박', zoom: 13,
+    desc: '빙하 가루가 녹아든 우윳빛 하늘색 호수 마을. 아오라키 매켄지 국제 밤하늘 보호구역에 속해 남반구 은하수를 맨눈으로 볼 수 있습니다.',
+    famous: ['호숫가 선한 목자의 교회 (1935)', '마운트 존 천문대', '우윳빛 하늘색 호수', '11~12월의 루핀 꽃밭 (3월엔 없음)'],
+    enjoy: ['교회 창 너머 호수 풍경 (예배 중 촬영 금지)', '별 관측 투어', '마운트 존 정상 카페', '테카포 스프링스 온천'],
+    cost: [['별 관측 투어 (다크 스카이 서밋)', 'NZ$219 (2026 요금)'], ['테카포 스프링스 온천', '약 NZ$40'], ['마운트 존 진입로 통행료', '약 NZ$10 / 차'], ['숙박 (2인 1실)', 'NZ$250–400 / 박']],
+    spots: [
+      { name: '선한 목자의 교회', ll: [-44.005, 170.483], desc: '호숫가 돌 교회. 제단 뒤 창으로 호수와 산이 액자처럼 보입니다.' },
+      { name: '테카포 마을', ll: [-44.004, 170.4775], how: '도보 10분', desc: '식당과 숙소가 모인 작은 마을 중심. 별 관측 투어가 여기서 출발합니다.' },
+      { name: '테카포 스프링스', ll: [-44.001, 170.469], how: '도보 15분', desc: '호수를 바라보는 노천 온천. 밤에는 별을 보며 온천을 즐길 수 있습니다.' },
+      { name: '마운트 존 천문대', ll: [-43.986, 170.465], how: '차 15분', desc: '마을 뒤 언덕 위 천문대. 정상 카페에서 호수 전체가 내려다보입니다.' },
+    ],
+    warn: { lv: 'warn', t: '루핀은 시즌 아님 · 별은 날씨와 달에 좌우', d: '테카포의 루핀 꽃은 11~12월에만 핍니다. 별 관측은 구름과 달 밝기에 크게 좌우되니 투어 예약 전 달 위상과 예보를 확인하세요. 3월은 해가 저녁 8시 무렵 져서 관측은 밤 9시 이후입니다.' },
+  },
+  {
+    id: 'mtcook', c: 'SI', n: 7, name: '아오라키/마운트쿡', en: 'Aoraki / Mount Cook', ll: [-43.736, 170.096], days: 'Day 8 · 테카포 당일치기', zoom: 13,
+    desc: '뉴질랜드 최고봉 아오라키(3,724m)를 품은 국립공원. 왕복 약 3시간의 후커 밸리 트랙으로 빙하 호수까지 평탄하게 걸어갈 수 있습니다.',
+    famous: ['출렁다리 3개를 건너는 후커 밸리 트랙', '빙하 조각이 떠 있는 후커 호수', '뉴질랜드에서 가장 긴 태즈먼 빙하', '푸카키 호수 너머로 보이는 아오라키'],
+    enjoy: ['후커 밸리 트랙 왕복 약 10km (약 3시간)', '태즈먼 빙하 전망대 짧은 산책', '허미티지 호텔 에드먼드 힐러리 경 알파인 센터', '푸카키 호숫가 연어 가게'],
+    cost: [['국립공원 입장', '무료'], ['태즈먼 빙하 호수 보트 (선택)', '약 NZ$200'], ['점심 1인', 'NZ$25–40'], ['렌터카 연료', '테카포 왕복 약 210km']],
+    spots: [
+      { name: '마운트쿡 빌리지', ll: [-43.736, 170.096], desc: '허미티지 호텔과 방문자 센터가 있는 국립공원 마을.' },
+      { name: '화이트 호스 힐 출발점', ll: [-43.719, 170.093], how: '차 5분', desc: '후커 밸리 트랙이 시작되는 주차장과 캠프장.' },
+      { name: '첫 번째 출렁다리', ll: [-43.712, 170.095], how: '도보 20분', desc: '후커강 위 첫 출렁다리. 뮬러 빙하 호수가 내려다보입니다.' },
+      { name: '후커 호수', ll: [-43.695, 170.101], how: '도보 약 1시간 10분', desc: '빙하 조각이 떠 있는 트랙의 끝. 맑은 날엔 호수 뒤로 아오라키 정상이 보입니다.' },
+    ],
+    warn: { lv: 'warn', t: '산악 날씨 급변 · 출렁다리 통제 가능', d: '산악 날씨가 빠르게 바뀌고 강풍·홍수 때는 출렁다리가 일시 통제될 수 있습니다. 방풍 재킷·물·간식을 챙기세요. 테카포에서 차로 약 1시간 15분이고 가는 길에 주유소가 거의 없습니다.' },
+  },
+  {
+    id: 'auckland', c: 'NI', n: 8, name: '오클랜드', en: 'Auckland · Tāmaki Makaurau', ll: [-36.8485, 174.7633], days: 'Day 9–12 · 3박', zoom: 11,
+    desc: '두 바다 사이 화산 지대 위에 세워진 뉴질랜드 최대 도시. 요트가 많아 "돛의 도시"라 불리고, 페리로 40분이면 와이너리 섬 와이헤케에 닿습니다.',
+    famous: ['스카이 타워 (328m)', '요트가 가득한 바이어덕트 하버', '와이헤케 섬 와이너리', '도심 속 화산 분화구 마운트 이든'],
+    enjoy: ['스카이 타워 전망대에서 일몰', '페리로 와이헤케 섬 와이너리 투어', '마운트 이든 분화구 정상 산책', '바이어덕트 하버 해산물 저녁'],
+    cost: [['스카이 타워 전망대', 'NZ$47'], ['와이헤케 페리 왕복 (Fullers360)', 'NZ$46–62 (비혼잡·혼잡 시간)'], ['와이너리 시음', 'NZ$20–40 / 곳'], ['숙박 (2인 1실)', 'NZ$200–300 / 박'], ['식사 1인', 'NZ$30–60']],
+    spots: [
+      { name: '마운트 이든', ll: [-36.877, 174.764], desc: '도심 한가운데 해발 196m 화산 분화구. 정상에서 오클랜드 시내와 두 바다가 보입니다.' },
+      { name: '스카이 타워', ll: [-36.8485, 174.7622], how: '버스 20분', desc: '남반구에서 손꼽히게 높은 전망탑. 유리 바닥 전망대가 있습니다.' },
+      { name: '바이어덕트 하버', ll: [-36.8435, 174.7584], how: '도보 10분', desc: '요트 정박지를 따라 식당과 바가 늘어선 항구 지구.' },
+      { name: '페리 빌딩', ll: [-36.8429, 174.7671], how: '도보 10분', desc: '와이헤케·데본포트행 페리가 출발하는 1912년 건물.' },
+      { name: '와이헤케 섬', ll: [-36.785, 175.009], how: '페리 약 40분', desc: '와이너리 30여 곳과 해변이 있는 섬. 선착장에서 버스나 와이너리 투어로 돌아봅니다.' },
+    ],
+    warn: { lv: 'warn', t: '귀국일 3/26은 성금요일 공휴일', d: '3/26(금)은 성금요일로 뉴질랜드 공휴일입니다. 상점·마트 대부분이 문을 닫으니 기념품은 전날까지 사세요. 와이헤케 페리는 연중 운항합니다.' },
+  },
+  {
+    id: 'hobbiton', c: 'NI', n: 9, name: '호비튼 무비 세트', en: 'Hobbiton Movie Set · Matamata', ll: [-37.8721, 175.6829], days: 'Day 10 · 오클랜드 당일치기', zoom: 15,
+    desc: '영화 〈반지의 제왕〉·〈호빗〉의 샤이어 마을을 양 목장 위에 그대로 남긴 촬영지. 호빗 구멍 44개와 그린 드래곤 주점이 있습니다.',
+    famous: ['언덕마다 있는 호빗 구멍 44개', '빌보의 집 백엔드', '그린 드래곤 주점', '연못가 물레방아와 파티 트리'],
+    enjoy: ['가이드 투어 약 2시간', '그린 드래곤에서 전용 에일·진저비어 한 잔', '백엔드 앞 기념사진', '(선택) 와이토모 반딧불 동굴과 묶은 투어'],
+    cost: [['호비튼 가이드 투어 (현지 출발)', '공식 사이트에서 날짜별 확인'], ['오클랜드 왕복 포함 투어', 'NZ$330–425'], ['와이토모 반딧불 동굴 결합 (선택)', '투어사·시즌별 상이']],
+    spots: [
+      { name: '더 샤이어스 레스트', ll: [-37.858, 175.68], desc: '투어가 출발하는 방문자 센터. 여기서 셔틀버스로 세트장에 들어갑니다.' },
+      { name: '호빗 마을 입구', ll: [-37.8721, 175.6829], how: '셔틀 약 10분', desc: '언덕을 따라 호빗 구멍이 이어지는 마을 입구.' },
+      { name: '백엔드', ll: [-37.8727, 175.6838], how: '도보 15분', desc: '마을 꼭대기 빌보와 프로도의 집. 가장 인기 있는 사진 장소입니다.' },
+      { name: '그린 드래곤 주점', ll: [-37.8711, 175.681], how: '도보 15분', desc: '투어 마지막에 음료 한 잔이 포함된 영화 속 주점.' },
+    ],
+    warn: { lv: 'ok', t: '연중 운영 · 예약 필수', d: '연중 운영하지만 시간대별 인원 제한이 있어 몇 주 전에 매진되기도 합니다. 자유 관람은 안 되고 가이드 투어로만 들어갈 수 있습니다.' },
+  },
+];
+const P = Object.fromEntries(PLACES.map(p => [p.id, p]));
+
+// 지역 내·지역 간 이동 구간
+const LEGS = [
+  { from: 'sydney', to: 'bluemtn', c: ['AU'], mode: '시드니 트레인 블루마운틴선', time: '약 2시간', cost: '왕복 A$10–20 (오팔)', day: 'Day 3 당일치기', dash: '2 6' },
+  { from: 'sydney', to: 'bondi', c: ['AU'], mode: '333번 버스 · 기차+버스', time: '약 40분', cost: 'A$3–5', day: 'Day 4' },
+  { from: 'sydney', to: 'queenstown', c: ['AU', 'SI'], mode: '에어뉴질랜드 직항 3/19 (금) 09:00 → 14:05', time: '3시간 05분', cost: '다구간 항공권에 포함', day: 'Day 5', big: true },
+  { from: 'queenstown', to: 'milford', c: ['SI'], mode: '버스 투어 + 크루즈 (테아나우 경유)', time: '편도 약 5시간', cost: 'NZ$240–340 (왕복 투어)', day: 'Day 6 당일치기', via: [[-45.414, 167.718]], dash: '2 6' },
+  { from: 'queenstown', to: 'tekapo', c: ['SI'], mode: '렌터카 (크롬웰·린디스 패스 경유)', time: '약 3시간 30분', cost: '렌터카 NZ$100–150 / 일', day: 'Day 7', via: [[-45.04, 169.2]] },
+  { from: 'tekapo', to: 'mtcook', c: ['SI'], mode: '렌터카 (푸카키 호숫가 길)', time: '약 1시간 15분', cost: '연료비', day: 'Day 8 당일치기', via: [[-44.18, 170.13]], dash: '2 6' },
+  { from: 'tekapo', to: 'auckland', c: ['SI', 'NI'], mode: '렌터카 → 크라이스트처치 → 에어뉴질랜드 3/23 (화) 18:10 → 19:35', time: '약 3시간 + 1시간 25분', cost: '항공은 다구간 항공권에 포함', day: 'Day 9', big: true, via: [[-43.4894, 172.5322]] },
+  { from: 'auckland', to: 'hobbiton', c: ['NI'], mode: '투어 버스', time: '약 2시간', cost: 'NZ$330–425 (투어 포함)', day: 'Day 10 당일치기', dash: '2 6' },
+];
+// 지역 간 큰 동선 (전체 보기). 문자열은 관광지 id, 배열은 경유 좌표(크라이스트처치)
+const BIG_ROUTE = ['sydney', 'queenstown', 'tekapo', [-43.4894, 172.5322], 'auckland'];
+const BIG = [
+  { label: '<b>호주 → 남섬</b><br>3/19 (금) 09:00 → 14:05 (3시간 05분)', at: [-40.2, 160.5] },
+  { label: '<b>남섬 → 북섬</b><br>3/23 (화) 18:10 → 19:35 (1시간 25분)', at: [-40.0, 174.2] },
+];
+// 국제선 IN/OUT 표시
+const FLIGHTS = [
+  { at: 'sydney', dir: 'top', offset: [0, -26], text: '✈ IN · 인천 → 시드니 <b>3/16 08:20</b>' },
+  { at: 'auckland', dir: 'top', offset: [0, -26], text: '✈ OUT · 오클랜드 → 인천 <b>3/26 11:45</b>' },
+];
+
+const DAYS = [
+  { d: 1, date: '3/15', w: '월', title: '인천 출발', place: null, body: '20:00 인천 출발 대한항공 직항 (10시간 20분, 기내 1박). 출발 3시간 전 공항 도착.', move: '✈ ICN 20:00 → SYD 08:20 (+1일)' },
+  { d: 2, date: '3/16', w: '화', title: '시드니 도착 · 하버 산책', place: 'sydney', body: '08:20 도착, 입국 심사 후 공항철도로 시내(약 15분). 짐은 호텔에 맡기고 더 록스 → 서큘러키 → 오페라하우스 → 왕립 식물원 → 미세스 맥쿼리스 체어에서 일몰.' },
+  { d: 3, date: '3/17', w: '수', title: '블루마운틴 당일치기', place: 'bluemtn', body: '중앙역에서 기차로 카툼바(약 2시간) → 에코 포인트 세 자매봉 → 클리프 워크 → 시닉 월드 → 루라 마을 → 저녁 시드니 복귀.', move: '🚆 기차 2시간' },
+  { d: 4, date: '3/18', w: '목', title: '본다이–쿠지 해안 산책', place: 'bondi', body: '오전 본다이 비치 → 아이스버그스 → 해안 산책로로 쿠지까지(약 2시간) → 오후 시내 → 저녁 오페라하우스 공연 또는 하버 디너 크루즈.', move: '🚌 버스 40분' },
+  { d: 5, date: '3/19', w: '금', title: '시드니 → 퀸스타운', place: 'queenstown', body: '06:30 무렵 호텔 출발 → 3/19 (금) 09:00 시드니 출발(에어뉴질랜드) → 14:05 퀸스타운 도착(시계 2시간 앞으로), 공항에서 시내 약 20분. 오후 호숫가 산책 → 퍼그버거 → 스카이라인 곤돌라·루지 → 정상에서 일몰.', move: '✈ 3/19 (금) 에어뉴질랜드 SYD 09:00 → ZQN 14:05' },
+  { d: 6, date: '3/20', w: '토', title: '밀포드 사운드 당일치기', place: 'milford', body: '아침 일찍 출발하는 버스 투어로 테아나우 → 미러 레이크 → 호머 터널 → 밀포드 사운드 크루즈(약 2시간) → 저녁 퀸스타운 복귀. 날씨가 좋으면 경비행기 귀환 선택 가능.', move: '🚌⛴ 왕복 약 12시간' },
+  { d: 7, date: '3/21', w: '일', title: '퀸스타운 → 테카포', place: 'tekapo', body: '오전 렌터카 인수 → 애로우타운 → 크롬웰 과일 가게 → 린디스 패스 → 테카포(약 3시간 30분). 선한 목자의 교회 일몰 → 밤 별 관측 투어.', move: '🚗 렌터카 3시간 30분' },
+  { d: 8, date: '3/22', w: '월', title: '아오라키/마운트쿡 당일치기', place: 'mtcook', body: '푸카키 호숫가 길로 마운트쿡 빌리지(약 1시간 15분) → 후커 밸리 트랙 왕복 약 3시간 → 태즈먼 빙하 전망대 → 저녁 테카포 스프링스 온천.', move: '🚗 1시간 15분' },
+  { d: 9, date: '3/23', w: '화', title: '테카포 → 오클랜드', place: 'auckland', body: '오전 테카포 출발 → 크라이스트처치(약 3시간), 점심과 식물원 산책 → 16:30 무렵 공항에서 렌터카 반납 → 3/23 (화) 18:10 크라이스트처치 출발(에어뉴질랜드) → 19:35 오클랜드 도착 → 늦은 저녁 바이어덕트 하버.', move: '🚗 3시간 + ✈ 3/23 (화) 에어뉴질랜드 CHC 18:10 → AKL 19:35' },
+  { d: 10, date: '3/24', w: '수', title: '호비튼 당일치기', place: 'hobbiton', body: '오클랜드 출발 투어로 마타마타(약 2시간) → 호비튼 가이드 투어 → 그린 드래곤 주점 → 저녁 오클랜드 복귀.', move: '🚌 투어 버스 2시간' },
+  { d: 11, date: '3/25', w: '목', title: '와이헤케 섬 · 오클랜드 시내', place: 'auckland', body: '오전 페리로 와이헤케 섬(약 40분), 와이너리 2–3곳 → 오후 복귀 → 마운트 이든 → 스카이 타워 일몰. 다음 날이 공휴일이라 기념품은 오늘 사기.', move: '⛴ 페리 40분' },
+  { d: 12, date: '3/26', w: '금', title: '오클랜드 → 인천', place: null, body: '09:30까지 공항 도착 → 11:45 오클랜드 출발 대한항공 직항 (11시간 55분) → 19:40 인천 도착. 성금요일 공휴일이라 시내 상점은 대부분 휴무.', move: '✈ AKL 11:45 → ICN 19:40' },
+];
+
+// 3월 15–26일 확인 사항 (작성일 2026-12-02, 일반 공개 정보 기준 — 출발 전 공식 사이트 재확인 필요)
+const CHECKS = [
+  { lv: 'stop', place: 'tekapo', t: '테카포 루핀 꽃', d: '11~12월에만 핍니다. 3월에는 볼 수 없습니다.' },
+  { lv: 'warn', place: 'milford', t: '밀포드 로드·크루즈', d: '폭우·낙석 때 SH94 도로 통제, 강풍 때 크루즈·경비행기 결항. 투어사 환불·변경 조건 확인.' },
+  { lv: 'warn', place: 'mtcook', t: '후커 밸리 트랙', d: '강풍·홍수 때 출렁다리 일시 통제. 출발 전 DOC(뉴질랜드 자연보존부) 공지 확인.' },
+  { lv: 'warn', place: 'bluemtn', t: '블루마운틴 산책로', d: '폭우·산불 위험이 높은 날 일부 트랙 통제. NSW 국립공원 사이트 확인.' },
+  { lv: 'warn', place: 'tekapo', t: '별 관측 투어', d: '구름과 달 밝기에 좌우. 날씨 취소 시 환불·다음 날 변경 가능 여부 확인.' },
+  { lv: 'warn', place: 'hobbiton', t: '호비튼 투어 매진', d: '시간대별 정원제라 일정이 정해지면 바로 예약.' },
+  { lv: 'warn', place: 'auckland', t: '3/26 성금요일 공휴일', d: '뉴질랜드 상점·마트 대부분 휴무. 공항과 일부 식당만 운영.' },
+  { lv: 'warn', place: null, t: '입국 서류: 호주 ETA · 뉴질랜드 NZeTA', d: '호주는 ETA(앱으로만 신청, 수수료 A$20). 뉴질랜드는 NZeTA(앱 NZ$17 · 웹 NZ$23)와 관광세 IVL NZ$100을 함께 냅니다. 늦어도 출발 2주 전에 신청하세요.' },
+  { lv: 'warn', place: null, t: '에어뉴질랜드 수하물 포함 운임', d: '가장 싼 Seat 운임은 기내 수하물만 포함됩니다. 3/19·3/23 구간은 위탁 수하물이 포함된 운임인지 예약할 때 확인하세요.' },
+  { lv: 'warn', place: null, t: '음식물 반입 검역', d: '호주·뉴질랜드 모두 검역이 매우 엄격합니다. 김치·육포·과일 등은 반드시 신고하고, 신고하지 않으면 현장 벌금이 부과됩니다.' },
+  { lv: 'ok', place: 'sydney', t: '시드니 주요 명소', d: '오페라하우스·하버브리지·왕립 식물원 연중 운영.' },
+  { lv: 'ok', place: 'queenstown', t: '퀸스타운 곤돌라·호수 크루즈', d: '연중 운영.' },
+  { lv: 'ok', place: null, t: '서머타임·시차', d: '여행 기간은 두 나라 모두 서머타임 중: 한국보다 시드니 2시간, 뉴질랜드 4시간 빠름. 서머타임은 4월 첫 일요일(4/4)에 끝나 기간과 겹치지 않음.' },
+];
+const SOURCES = [
+  ['뉴질랜드 도로 통제 정보 (NZTA)', 'https://www.journeys.nzta.govt.nz/'],
+  ['아오라키/마운트쿡 국립공원 (doc.govt.nz)', 'https://www.doc.govt.nz/parks-and-recreation/places-to-go/canterbury/places/aoraki-mount-cook-national-park/'],
+  ['블루마운틴 국립공원 (nationalparks.nsw.gov.au)', 'https://www.nationalparks.nsw.gov.au/visit-a-park/parks/blue-mountains-national-park'],
+  ['호주 ETA 안내 (immi.homeaffairs.gov.au)', 'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/electronic-travel-authority-601'],
+  ['뉴질랜드 NZeTA 안내 (immigration.govt.nz)', 'https://www.immigration.govt.nz/new-zealand-visas/visas/visa/nzeta'],
+  ['호비튼 무비 세트 (hobbitontours.com)', 'https://www.hobbitontours.com/'],
+  ['오페라하우스 투어 요금 (sydneyoperahouse.com)', 'https://www.sydneyoperahouse.com/tours/sydney-opera-house-tour'],
+  ['오팔 카드 하루·주간 상한 (transportnsw.info)', 'https://transportnsw.info/opal-benefits'],
+  ['스카이 타워 입장료 (skycityauckland.co.nz)', 'https://skycityauckland.co.nz/sky-tower/admissions'],
+  ['와이헤케 페리 요금 (fullers.co.nz)', 'https://www.fullers.co.nz/travel-information/understanding-our-waiheke-ferry-fares/'],
+  ['다크 스카이 프로젝트 (darkskyproject.co.nz)', 'https://www.darkskyproject.co.nz/'],
+  ['뉴질랜드 관광세 IVL (mbie.govt.nz)', 'https://www.mbie.govt.nz/immigration-and-tourism/tourism/tourism-funding/international-visitor-conservation-and-tourism-levy'],
+];
+
+// 국제선 IN/OUT 비교표
+const INOUT = [
+  ['<b>시드니 IN · 오클랜드 OUT</b><br>(다구간 항공권)', '없음', '추천. 한 방향으로 돌아 마지막에 시드니로 돌아가는 항공(약 3시간)을 아낌'],
+  ['시드니 왕복', '오클랜드 → 시드니 항공 약 3시간 + 환승 대기', '반나절 손실 + 추가 항공권'],
+  ['오클랜드 IN · 시드니 OUT', '없음', '가능. 일정 순서를 거꾸로 돌리면 됨'],
+  ['퀸스타운 IN 또는 OUT', '인천 직항 없음 (경유 필수)', '환승이 늘어 비추천'],
+];
+
+// 1인 예상 경비 (2인 여행, 숙박·렌터카는 1인분). 세 번째 값은 합계용 만 원 단위
+const COSTS = [
+  ['항공권 4구간 다구간 (ICN→SYD · SYD→ZQN · CHC→AKL · AKL→ICN, 예상)', '195–265만 원', null],
+  ['숙박 10박 (2인 1실 1인분)', 'A$450 + NZ$1,050 ≈ 115만 원', 115],
+  ['렌터카 3일 (편도 반납 수수료 포함, 1인분)', 'NZ$300 ≈ 22만 원', 22],
+  ['투어·입장료 (밀포드·별 관측·호비튼·곤돌라·스카이 타워·시닉 월드·오페라하우스·와이헤케 페리)', 'A$114 + NZ$1,000 ≈ 82만 원', 82],
+  ['현지 교통 (오팔 카드·공항철도·페리·연료)', 'A$80 + NZ$150 ≈ 18만 원', 18],
+  ['식비 (하루 약 10만 원 × 11일)', '110만 원', 110],
+];
+const AIR_KRW = [195, 265]; // 4구간 다구간 항공권 만 원 범위 (운임 미확인: 국제선 150–220 + 구간 약 45 예상)
+
+/* ───────────────── 유틸 ───────────────── */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const LV = { stop: '휴무·제한', warn: '확인 필요', ok: '정상 운영' };
+
+// 경비 문자열의 첫 금액(범위 포함)을 원화로 환산해 작게 병기. 이미 원화로 적힌 값은 건너뜀
+const CUR_RE = /(€|A\$|NZ\$)\s?(\d[\d,]*)(?:\s?[–-]\s?(?:€|A\$|NZ\$)?(\d[\d,]*))?|(\d[\d,]*)(?:\s?[–-]\s?(\d[\d,]*))?\s?(CZK|HUF)/;
+const CUR_CODE = { '€': 'EUR', 'A$': 'AUD', 'NZ$': 'NZD' };
+function toKrw(text) {
+  const s = String(text);
+  if (s.includes('원')) return null;
+  const m = s.match(CUR_RE);
+  if (!m) return null;
+  const cur = m[1] ? CUR_CODE[m[1]] : m[6];
+  const num = x => Number(String(x).replace(/,/g, ''));
+  const hi = m[3] || m[5];
+  return [num(m[2] || m[4]), ...(hi ? [num(hi)] : [])].map(v => v * FX_KRW[cur]);
+}
+const fmtWon = v => v >= 1e4
+  ? { n: (v / 1e4).toFixed(v >= 1e5 ? 0 : 1).replace(/\.0$/, ''), u: '만 원' }
+  : { n: (Math.round(v / 100) * 100).toLocaleString('ko-KR'), u: '원' };
+function wonText(text) {
+  const r = toKrw(text);
+  if (!r) return '';
+  const [a, b] = r.map(fmtWon);
+  if (!b) return `≈ ${a.n}${a.u}`;
+  return a.u === b.u ? `≈ ${a.n}–${b.n}${a.u}` : `≈ ${a.n}${a.u}–${b.n}${b.u}`;
+}
+// HTML용(작은 회색 글씨) · 텍스트용(괄호) 두 가지
+const krwTag = (text, newLine) => { const w = wonText(text); return w ? `${newLine ? '<br>' : ''}<span class="krw">${w}</span>` : ''; };
+const krwText = text => { const w = wonText(text); return w ? ` (${w})` : ''; };
+
+/* ───────────────── 지도 ───────────────── */
+const map = L.map('map', { zoomControl: false, minZoom: TRIP.minZoom, maxZoom: 16, zoomSnap: .25, attributionControl: true, maxBounds: TRIP.maxBounds });
+const zoomCtl = L.control.zoom({ position: 'topright', zoomInTitle: '확대', zoomOutTitle: '축소' }).addTo(map);
+// +/- 버튼 바로 아래에 "전체 지도" 버튼 (같은 버튼 묶음 안)
+const homeBtn = L.DomUtil.create('a', 'leaflet-control-zoom-home', zoomCtl.getContainer());
+homeBtn.href = '#';
+homeBtn.title = '전체 지도로 돌아가기';
+homeBtn.setAttribute('role', 'button');
+homeBtn.setAttribute('aria-label', '전체 지도로 돌아가기');
+homeBtn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>';
+L.DomEvent.on(homeBtn, 'click', e => { L.DomEvent.preventDefault(e); showView('all'); });
+map.attributionControl.setPrefix(false).addAttribution('경계 © Natural Earth · 사진 © Wikimedia Commons');
+const OVERVIEW = TRIP.overview;
+map.fitBounds(OVERVIEW, { padding: [20, 20] });
+
+const css = getComputedStyle(document.documentElement);
+const tok = n => css.getPropertyValue(n).trim();
+let countryLayer;
+if (REGION) {
+  countryLayer = L.geoJSON(REGION, {
+    interactive: false,
+    style: f => {
+      const on = COUNTRIES[f.properties.iso];
+      return { className: 'country', color: tok('--land-line'), weight: 1, fillColor: on ? tok('--' + f.properties.iso.toLowerCase()) : tok('--land'), fillOpacity: on ? .38 : 1 };
+    },
+  }).addTo(map);
+}
+// 테마(시스템 설정 또는 data-theme)가 바뀌면 지도 색 재적용
+function restyleCountries() {
+  const c = getComputedStyle(document.documentElement);
+  countryLayer && countryLayer.setStyle(f => {
+    const on = COUNTRIES[f.properties.iso];
+    return { color: c.getPropertyValue('--land-line').trim(), fillColor: on ? c.getPropertyValue('--' + f.properties.iso.toLowerCase()).trim() : c.getPropertyValue('--land').trim() };
+  });
+}
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', restyleCountries);
+new MutationObserver(restyleCountries).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+// 국가 간 큰 동선
+const bigRoute = L.polyline(BIG_ROUTE.map(x => typeof x === 'string' ? P[x].ll : x), { className: 'rt rt-big', weight: 3, dashArray: '8 8', interactive: false }).addTo(map);
+const bigLabels = BIG.map(b => L.tooltip({ permanent: true, direction: 'center', className: 'tip big', interactive: false }).setLatLng(b.at).setContent(b.label).addTo(map));
+const flightLabels = FLIGHTS.map(f => L.tooltip({ permanent: true, direction: f.dir, offset: f.offset, className: 'tip flight' }).setLatLng(P[f.at].ll).setContent(f.text).addTo(map));
+
+// 국가 내 세부 동선 (국가 선택 시 표시)
+const legLayers = LEGS.map(leg => {
+  const pts = [P[leg.from].ll, ...(leg.via || []), P[leg.to].ll];
+  const line = L.polyline(pts, { className: 'rt rt-det ' + leg.c[0], weight: 4, dashArray: leg.dash || null, interactive: false }).addTo(map);
+  const mid = pts.length > 2 ? pts[Math.floor(pts.length / 2)] : [(pts[0][0] + pts[1][0]) / 2, (pts[0][1] + pts[1][1]) / 2];
+  const tip = L.tooltip({ permanent: true, direction: 'center', className: 'tip hide' }).setLatLng(mid)
+    .setContent(`${esc(leg.mode)}<br><b>${esc(leg.time)} · ${esc(leg.cost)}</b>${krwTag(leg.cost, true)}`).addTo(map);
+  return { leg, line, tip };
+});
+
+// 국가 핀
+const countryMarkers = {};
+Object.entries(COUNTRIES).forEach(([code, c]) => {
+  const icon = L.divIcon({ className: 'cpin', iconSize: [0, 0], html: `<div class="c ${code}" role="button" aria-label="${c.name} 관광지 보기"><div class="ring">${code}</div><div class="name">${c.name}</div></div>` });
+  countryMarkers[code] = L.marker(c.pin, { icon, keyboard: true, title: c.name, zIndexOffset: 1000 }).addTo(map).on('click', () => selectCountry(code));
+});
+
+// 관광지 핀 (국가 선택 시 fade-in)
+const placeMarkers = {};
+PLACES.forEach(p => {
+  const flag = p.warn.lv === 'stop' ? '<em>●</em>' : '';
+  const icon = L.divIcon({ className: 'pin-wrap', iconSize: [0, 0], iconAnchor: [0, 36], html: `<div class="pin ${p.c}" data-id="${p.id}"><div class="dot"><span>${p.n}</span></div><div class="lbl">${p.name}${flag}</div></div>` });
+  placeMarkers[p.id] = L.marker(p.ll, { icon, title: p.name, keyboard: true, zIndexOffset: 500 }).addTo(map).on('click', () => selectPlace(p.id));
+});
+
+// 관광지 내 세부 스팟·도보 동선 (관광지 선택 시)
+const spotLayers = {};
+PLACES.forEach(p => {
+  const markers = p.spots.map((s, i) => L.marker(s.ll, { title: s.name, keyboard: true, zIndexOffset: 800, icon: L.divIcon({ className: 'spot-wrap', iconSize: [0, 0], iconAnchor: [0, 11], html: `<div class="spot${s.goto ? ' goto' : ''}"><i>${i + 1}</i><span>${esc(s.name)}${s.closed ? ' <em>휴무</em>' : ''}</span></div>` }) })
+    .addTo(map).on('click', () => s.goto ? selectPlace(s.goto) : selectSpot(p.id, i)));
+  const line = L.polyline(p.spots.map(s => s.ll), { className: 'rt rt-walk', weight: 3, dashArray: '2 7', lineCap: 'round', interactive: false }).addTo(map);
+  const tips = p.spots.slice(1).map((s, i) => {
+    const a = p.spots[i].ll, b = s.ll;
+    return L.tooltip({ permanent: true, direction: 'center', className: 'tip hide' }).setLatLng([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]).setContent(`<b>${esc(s.how)}</b>`).addTo(map);
+  });
+  spotLayers[p.id] = { markers, line, tips };
+});
+
+const setCls = (layer, cls, on) => { const el = layer.getElement ? layer.getElement() : layer._path; el && el.classList.toggle(cls, on); };
+
+/* ───────────────── 상태 전환 ───────────────── */
+let state = { country: null, place: null, spot: null, view: 'all' };
+
+function applyMap() {
+  const { country, place, spot } = state;
+  Object.entries(countryMarkers).forEach(([code, m]) => setCls(m, 'dim', !!country && country !== code));
+  PLACES.forEach(p => {
+    // 관광지를 고르면 관광지 핀은 숨기고 세부 스팟 핀이 대신함
+    const show = country === p.c && !place;
+    setCls(placeMarkers[p.id], 'on', show);
+    const pin = placeMarkers[p.id].getElement()?.querySelector('.pin');
+    pin && pin.classList.toggle('sel', place === p.id);
+  });
+  const activeC = country || (place && P[place].c);
+  legLayers.forEach(({ leg, line, tip }) => {
+    const on = !!activeC && leg.c.includes(activeC);
+    setCls(line, 'on', on);
+    setCls(tip, 'hide', !on || !!place);
+  });
+  bigLabels.forEach(t => setCls(t, 'hide', !!activeC));
+  flightLabels.forEach(t => setCls(t, 'hide', !!place));
+  Object.entries(spotLayers).forEach(([id, s]) => {
+    const on = place === id;
+    s.markers.forEach((m, i) => {
+      setCls(m, 'on', on);
+      const el = m.getElement()?.querySelector('.spot');
+      el && el.classList.toggle('sel', on && spot === i);
+    });
+    setCls(s.line, 'on', on);
+    s.tips.forEach(t => setCls(t, 'hide', !on));
+  });
+  if (countryLayer) countryLayer.eachLayer(l => {
+    const iso = l.feature.properties.iso;
+    if (COUNTRIES[iso]) l.setStyle({ fillOpacity: activeC ? (iso === activeC ? .55 : .15) : .38 });
+  });
+  $('#hint').style.opacity = activeC ? 0 : 1;
+  document.querySelectorAll('.rail button').forEach(b => {
+    const pressed = (b.dataset.c && b.dataset.c === activeC && !place) || (b.dataset.view && !activeC && b.dataset.view === state.view);
+    b.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+  });
+}
+
+/* 모바일 바텀시트: 지도에서 고른 내용이 바로 보이도록 패널을 지도 위로 띄움 */
+const mobileMQ = matchMedia('(max-width: 820px)');
+const isMobile = () => mobileMQ.matches;
+function openSheet() {
+  if (!isMobile()) return;
+  const wasOpen = $('#panel').classList.contains('sheet');
+  $('#panel').classList.add('sheet');
+  document.body.classList.add('sheet-open');
+  if (!wasOpen) {
+    // 지도가 화면 맨 위(버튼 줄 아래)에 오도록 스크롤
+    const railH = $('.rail').offsetHeight;
+    scrollTo({ top: $('.map-wrap').getBoundingClientRect().top + scrollY - railH, behavior: 'smooth' });
+  }
+}
+function closeSheet() {
+  const el = $('#panel');
+  el.classList.remove('sheet', 'full', 'dragging');
+  el.style.height = '';
+  document.body.classList.remove('sheet-open');
+  updateSheetHint();
+}
+
+/* ── 바텀시트 스와이프 ──
+   반 높이에서 위로 → 상단 버튼 줄 바로 아래까지 확장
+   확장 상태에서 아래로 → 반 높이로 복귀 / 반 높이에서 아래로 → 닫힘(누르기 전 상태) */
+const sheetEl = $('#panel');
+// 버튼 줄이 화면 맨 위에 붙은(sticky) 상태 기준: 화면 높이 - (상단 안전영역 + 버튼 줄 높이)
+const railStuckBottom = () => (parseFloat(getComputedStyle($('.rail')).top) || 0) + $('.rail').offsetHeight;
+const sheetFullPx = () => innerHeight - railStuckBottom();
+const sheetHalfPx = () => innerHeight * .52;
+function updateSheetHint() {
+  const h = $('#sheet-hint');
+  if (h) h.textContent = sheetEl.classList.contains('full') ? '아래로 밀면 작게' : '위로 밀면 크게 · 아래로 밀면 닫기';
+}
+function setSheetFull(full) {
+  if (full) {
+    // 헤더가 보이는 위치라면 버튼 줄이 맨 위에 붙도록 스크롤 (시트 윗변 = 버튼 줄 바로 아래)
+    const target = $('.map-wrap').getBoundingClientRect().top + scrollY - $('.rail').offsetHeight;
+    if (scrollY < target - 1) scrollTo({ top: target, behavior: 'smooth' });
+  }
+  sheetEl.style.setProperty('--sheet-full', sheetFullPx() + 'px');
+  sheetEl.classList.toggle('full', full);
+  sheetEl.style.height = '';
+  updateSheetHint();
+}
+let drag = null;
+sheetEl.addEventListener('touchstart', e => {
+  if (!sheetEl.classList.contains('sheet') || e.touches.length !== 1) return;
+  const onBar = !!e.target.closest('.sheet-bar') && !e.target.closest('button');
+  drag = { y0: e.touches[0].clientY, x0: e.touches[0].clientX, h0: sheetEl.getBoundingClientRect().height, onBar, axis: null, dy: 0, t0: Date.now(), scrollTop: sheetEl.scrollTop };
+}, { passive: true });
+sheetEl.addEventListener('touchmove', e => {
+  if (!drag) return;
+  const dx = e.touches[0].clientX - drag.x0, dy = e.touches[0].clientY - drag.y0;
+  if (!drag.axis) {
+    if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+    drag.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+    const full = sheetEl.classList.contains('full');
+    // 시트를 움직일지, 내용을 스크롤할지 결정
+    drag.active = drag.axis === 'y' && (drag.onBar || (!full && dy < 0) || (drag.scrollTop <= 0 && dy > 0));
+    if (drag.active) sheetEl.classList.add('dragging');
+  }
+  if (!drag.active) return;
+  e.preventDefault();
+  drag.dy = dy;
+  const h = Math.max(0, Math.min(sheetFullPx(), drag.h0 - dy));
+  sheetEl.style.height = h + 'px';
+}, { passive: false });
+function endDrag() {
+  if (!drag) return;
+  const d = drag; drag = null;
+  if (!d.active) return;
+  sheetEl.classList.remove('dragging');
+  const fast = Math.abs(d.dy) / Math.max(1, Date.now() - d.t0) > .5; // 빠르게 튕긴 경우
+  const far = Math.abs(d.dy) > 60;
+  const wasFull = sheetEl.classList.contains('full');
+  if ((far || fast) && d.dy < 0) setSheetFull(true);
+  else if ((far || fast) && d.dy > 0) {
+    if (wasFull && d.h0 - d.dy > sheetHalfPx() * .6) setSheetFull(false);
+    else { sheetEl.style.height = '0px'; setTimeout(closeSheet, 280); } // 아래로 내려가며 닫힘
+  } else { sheetEl.style.height = ''; }
+}
+sheetEl.addEventListener('touchend', endDrag);
+sheetEl.addEventListener('touchcancel', endDrag);
+addEventListener('resize', () => { if (sheetEl.classList.contains('full')) sheetEl.style.setProperty('--sheet-full', sheetFullPx() + 'px'); });
+mobileMQ.addEventListener('change', e => { if (!e.matches) closeSheet(); });
+// 시트에 가려지는 지도 아랫부분만큼 여백을 줘서 핀이 보이는 영역에 오게 함
+function fitOpts(base) {
+  if (!isMobile()) return { padding: [base, base] };
+  const railH = $('.rail').offsetHeight, mapH = $('.map-wrap').offsetHeight;
+  const hidden = railH + mapH - innerHeight * .48;
+  return { paddingTopLeft: [24, 24], paddingBottomRight: [24, Math.max(24, hidden + 16)] };
+}
+
+function selectCountry(code) {
+  state = { country: code, place: null, spot: null, view: 'country' };
+  openSheet();
+  map.flyToBounds(COUNTRIES[code].bounds, { ...fitOpts(40), duration: .8 });
+  renderCountry(code);
+  applyMap();
+}
+function selectPlace(id) {
+  const p = P[id];
+  const samePlace = state.place === id;
+  state = { country: p.c, place: id, spot: null, view: 'place' };
+  openSheet();
+  const b = L.latLngBounds(p.spots.map(s => s.ll));
+  if (!samePlace) map.flyToBounds(b, { ...fitOpts(60), maxZoom: p.zoom, duration: .8 });
+  renderPlace(id);
+  applyMap();
+}
+function selectSpot(id, i) {
+  const p = P[id];
+  const sameView = state.place === id;
+  state = { country: p.c, place: id, spot: i, view: 'spot' };
+  openSheet();
+  if (!sameView) map.flyToBounds(L.latLngBounds(p.spots.map(s => s.ll)), { ...fitOpts(60), maxZoom: p.zoom, duration: .8 });
+  else {
+    // 같은 관광지 안에서는 줌을 다시 하지 않음(떨림 방지). 가려진 경우에만 필요한 만큼 이동
+    const o = fitOpts(60);
+    map.panInside(p.spots[i].ll, { paddingTopLeft: o.paddingTopLeft || o.padding, paddingBottomRight: o.paddingBottomRight || o.padding });
+  }
+  renderSpot(id, i);
+  applyMap();
+}
+function showView(view) {
+  state = { country: null, place: null, spot: null, view };
+  closeSheet();
+  map.flyToBounds(OVERVIEW, { padding: [20, 20], duration: .8 });
+  ({ all: renderAll, cost: renderCost, check: renderCheck })[view]();
+  applyMap();
+}
+
+/* ───────────────── 패널 렌더링 ───────────────── */
+const panel = $('#panel-in');
+const setPanel = html => { panel.innerHTML = html; $('#panel').scrollTop = 0; };
+$('#sheet-close').addEventListener('click', closeSheet);
+
+function dayList(filter) {
+  return `<ol class="days">${DAYS.filter(filter || (() => true)).map(d => {
+    const p = d.place && P[d.place];
+    return `<li${p ? ` class="${p.c}"` : ''}><div class="d">Day<b>${d.d}</b>${d.date} ${d.w}</div><div>
+      <div class="t">${p ? `<button class="linkish" data-place="${p.id}">${esc(d.title)}</button>` : esc(d.title)}${p ? `<span class="chip ${p.c}">${COUNTRIES[p.c].name}</span>` : ''}</div>
+      ${d.move ? `<div class="mv">${esc(d.move)}</div>` : ''}
+      <div class="s">${esc(d.body)}</div></div></li>`;
+  }).join('')}</ol>`;
+}
+
+// 국가별 루트 보드: 국가 카드(컬러 상단 띠 · 일차 배지) 안에 관광지를 묶어 한눈에 보여줌
+function routeBoard() {
+  return `<div class="board">${Object.entries(COUNTRIES).map(([code, c]) => {
+    const places = PLACES.filter(p => p.c === code);
+    const days = DAYS.filter(d => d.place && P[d.place].c === code).map(d => d.d);
+    return `<section class="col ${code}" aria-label="${c.name} 관광지">
+      <div class="col-head"><div><button class="linkish col-title" data-country="${code}">${c.name}</button><div class="col-sub">${esc(c.nights.split(' (')[0])} · 관광지 ${places.length}곳</div></div>
+      <span class="chip ${code}">Day ${Math.min(...days)}–${Math.max(...days)}</span></div>
+      <ul class="col-items">${places.map(p => `<li><button type="button" data-place="${p.id}"><span class="num ${p.c}">${p.n}</span>${p.name}${p.warn.lv === 'stop' ? '<em>제한</em>' : ''}<span class="dd">${esc(p.days.split(' · ')[0])}</span></button></li>`).join('')}</ul>
+    </section>`;
+  }).join('')}</div>`;
+}
+
+// 항공편 카드 (FLIGHT_PLAN이 비면 표시 안 함)
+function flightCard() {
+  if (!FLIGHT_PLAN.length) return '';
+  return `<div><h3>항공편${FLIGHT_NOTE ? ` · ${esc(FLIGHT_NOTE)}` : ''}</h3><ol class="flights">${FLIGHT_PLAN.map(f => `
+    <li><div class="fl-date">${esc(f.date)}${f.kind ? `<span class="chip">${esc(f.kind)}</span>` : ''}</div>
+      <div class="fl-route">
+        <div class="fl-pt"><b class="mono">${esc(f.dep)}</b><span>${esc(f.from)}</span></div>
+        <div class="fl-mid"><span class="mono">${esc(f.dur)}</span><i aria-hidden="true"></i><span>${esc(f.carrier)} · 직항</span></div>
+        <div class="fl-pt end"><b class="mono">${esc(f.arr)}${f.plus ? `<sup>+${f.plus}일</sup>` : ''}</b><span>${esc(f.to)}</span></div>
+      </div>${f.note ? `<div class="fl-note">${esc(f.note)}</div>` : ''}</li>`).join('')}</ol></div>`;
+}
+
+// 관광지 화면 아래 이전·다음 관광지 버튼 (번호 순)
+function placeNav(id) {
+  const i = PLACES.findIndex(p => p.id === id), prev = PLACES[i - 1], next = PLACES[i + 1];
+  if (!prev && !next) return '';
+  return `<div class="place-nav">${prev ? `<button class="back" data-place="${prev.id}">‹ ${prev.n}. ${esc(prev.name)}</button>` : ''}${next ? `<button class="back" data-place="${next.id}">${next.n}. ${esc(next.name)} ›</button>` : ''}</div>`;
+}
+
+function renderAll() {
+  setPanel(`
+    <div class="eyebrow">2027년 3월 · 10박 12일 · 2개국 3개 지역 9곳</div>
+    <h2>시드니로 들어가 남섬을 거쳐 오클랜드에서 나오는 한 방향 동선</h2>
+    <p class="lead">되돌아가는 구간 없이 시드니 → 뉴질랜드 남섬 → 북섬으로 이동합니다. 3월은 남반구 늦여름~초가을이라 해가 길어 밀포드 사운드·후커 밸리 같은 야외 일정을 넣기 좋습니다. 남섬은 렌터카로 퀸스타운에서 빌려 크라이스트처치에서 반납합니다.</p>
+    ${routeBoard()}
+    ${flightCard()}
+    <div class="alert stop"><strong>3월에 꼭 알아둘 것</strong><span>테카포 루핀 꽃은 11~12월에만 피고, 밀포드 사운드는 날씨에 따라 도로·크루즈가 멈출 수 있습니다. 귀국일 3/26은 뉴질랜드 공휴일(성금요일)입니다. 왼쪽 <b>3월 운영</b> 버튼에서 전체 목록을 볼 수 있어요.</span></div>
+    <div><h3>DAY BY DAY</h3>${dayList()}</div>`);
+}
+
+function renderCountry(code) {
+  const c = COUNTRIES[code];
+  const places = PLACES.filter(p => p.c === code);
+  const legs = LEGS.filter(l => l.c.includes(code));
+  setPanel(`
+    <button class="back" data-back>← 전체 일정</button>
+    <div class="eyebrow"><span class="chip ${code}">${code}</span>${esc(c.nights)}</div>
+    <h2>${c.name}</h2>
+    <dl class="kv"><dt>통화</dt><dd>${esc(c.money)}</dd><dt>관광지</dt><dd>${places.map(p => `<button class="linkish" data-place="${p.id}">${p.n}. ${p.name}</button>`).join(' · ')}</dd></dl>
+    <div><h3>국가 내 이동</h3><ol class="steps">${legs.map(l => `<li><div>${P[l.from].name} → ${P[l.to].name} <span class="chip">${esc(l.day)}</span><span class="how">${esc(l.mode)} · ${esc(l.time)} · ${esc(l.cost)}${krwTag(l.cost)}</span></div></li>`).join('')}</ol></div>
+    <div><h3>일정</h3>${dayList(d => d.place && P[d.place].c === code)}</div>`);
+}
+
+const fmtViews = n => n >= 1e4 ? `${(n / 1e4).toFixed(n >= 1e5 ? 0 : 1)}만` : n.toLocaleString();
+// 좋아요 = Commons 커뮤니티 투표 평가 (추천 3 · 우수/가치/오늘의 사진 각 1), 점수 = 조회수 × (1 + 0.5 × 좋아요)
+const score = s => (s.views || 1) * (1 + .5 * (s.likes || 0)); // 조회수가 없으면 평가만으로 순위
+const TAG_KO = { featured: '추천 사진', quality: '우수 사진', valued: '가치 사진', potd: '오늘의 사진', poty: '올해의 사진' };
+const likeLabel = s => (s.tags || []).map(t => TAG_KO[t]).filter(Boolean).join('·');
+const spotShots = (id, i) => ((SPOT_PHOTOS[id] || [])[i] || []).map(s => ({ ...s, spot: P[id].spots[i].name }));
+
+// 관광지 대표 갤러리: 각 스팟의 1위 사진을 점수 순으로, 이어서 나머지 사진 (최대 10장, 중복 제외)
+function placeShots(id) {
+  const lists = P[id].spots.map((s, i) => s.goto ? [] : spotShots(id, i));
+  const firsts = lists.map(l => l[0]).filter(Boolean).sort((a, b) => score(b) - score(a));
+  const rest = lists.flatMap(l => l.slice(1)).sort((a, b) => score(b) - score(a));
+  const seen = new Set();
+  return [...firsts, ...rest].filter(s => !seen.has(s.title) && seen.add(s.title)).slice(0, 10);
+}
+
+function gallery(shots, label) {
+  if (!shots.length) return Object.keys(SPOT_PHOTOS).length
+    ? '<p class="lead" style="color:var(--muted);font-size:.85rem">이 장소는 공개 사진이 충분하지 않아 사진을 싣지 않았습니다.</p>'
+    : '<p class="lead" style="color:var(--muted);font-size:.85rem">장소 사진은 준비 중입니다.</p>';
+  return `<div class="gallery"><div class="shots" id="shots" tabindex="0" aria-label="사진 갤러리">${shots.map((s, i) => `
+    <figure><img src="${esc(s.file)}" alt="${esc(s.spot || label)} 사진 ${i + 1}" loading="${i ? 'lazy' : 'eager'}" width="800" height="533">
+    <figcaption><b>${esc(s.spot || label)}</b>${s.views ? ` · 조회 <span class="views">${fmtViews(s.views)}</span>회/년` : ''}${s.likes ? ` · <span style="color:var(--accent)">★ ${esc(likeLabel(s))}</span>` : ''} ·${esc(s.artist || '작자 미상')} · ${esc(s.license)} · <a href="${esc(s.page)}" target="_blank" rel="noopener">원본</a></figcaption></figure>`).join('')}</div>
+    ${shots.length > 1 ? `<button class="gal-btn prev" data-gal="-1" aria-label="이전 사진">‹</button><button class="gal-btn next" data-gal="1" aria-label="다음 사진">›</button>` : ''}
+    <span class="gal-count" id="gal-count">1 / ${shots.length}</span></div>`;
+}
+
+function renderPlace(id) {
+  const p = P[id];
+  setPanel(`
+    <button class="back" data-country="${p.c}">← ${COUNTRIES[p.c].name}</button>
+    <div class="eyebrow"><span class="chip ${p.c}">${p.n}</span>${esc(p.days)}</div>
+    <h2>${p.name} <span style="font-size:.8rem;color:var(--muted);font-family:var(--f-body)">${esc(p.en)}</span></h2>
+    ${gallery(placeShots(id), p.name)}
+    <p class="lead">${esc(p.desc)}</p>
+    <div class="alert ${p.warn.lv}"><strong>${LV[p.warn.lv]} · ${esc(p.warn.t)}</strong>${esc(p.warn.d)}</div>
+    <div><h3>유명한 것</h3><ul class="bul">${p.famous.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div><h3>즐길거리</h3><ul class="bul">${p.enjoy.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div><h3>경비 (1인 · 예상)</h3><dl class="kv">${p.cost.map(([k, v]) => `<dt>${esc(k)}</dt><dd class="mono">${esc(v)}${krwTag(v)}</dd>`).join('')}</dl></div>
+    <div><h3>세부 동선 · 눌러서 장소별 사진 보기</h3><ol class="steps">${p.spots.map((s, i) => `<li><div><button class="linkish" ${s.goto ? `data-place="${s.goto}"` : `data-spot="${i}" data-of="${p.id}"`}>${i + 1}. ${esc(s.name)}${s.goto ? ' ›' : ''}</button>${s.closed ? ' <span class="chip" style="color:var(--stop)">휴무</span>' : ''}${s.how ? `<span class="how">${esc(s.how)}</span>` : ''}</div></li>`).join('')}</ol></div>`);
+  panel.insertAdjacentHTML('beforeend', placeNav(id));
+  bindGallery();
+}
+
+function renderSpot(id, i) {
+  const p = P[id], s = p.spots[i];
+  const prev = i > 0 && !p.spots[i - 1].goto ? i - 1 : null;
+  const next = i < p.spots.length - 1 && !p.spots[i + 1].goto ? i + 1 : null;
+  setPanel(`
+    <button class="back" data-place="${id}">← ${p.name}</button>
+    <div class="eyebrow"><span class="chip ${p.c}">${p.n}-${i + 1}</span>${p.name} 세부 스팟 ${i + 1} / ${p.spots.length}${s.how ? ` · 이전 스팟에서 ${esc(s.how)}` : ''}</div>
+    <h2>${esc(s.name)}</h2>
+    ${gallery(spotShots(id, i), s.name)}
+    <p class="lead">${esc(s.desc || '')}</p>
+    ${s.closed ? `<div class="alert stop"><strong>휴무 · 3월 미운영</strong>${esc(p.warn.d)}</div>` : ''}
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      ${prev !== null ? `<button class="back" data-spot="${prev}" data-of="${id}">‹ ${esc(p.spots[prev].name)}</button>` : ''}
+      ${next !== null ? `<button class="back" data-spot="${next}" data-of="${id}">${esc(p.spots[next].name)} ›</button>` : ''}
+    </div>`);
+  bindGallery();
+}
+
+function bindGallery() {
+  const shots = $('#shots');
+  if (shots) shots.addEventListener('scroll', () => {
+    const i = Math.round(shots.scrollLeft / shots.clientWidth);
+    $('#gal-count').textContent = `${i + 1} / ${shots.children.length}`;
+  }, { passive: true });
+}
+
+function renderCost() {
+  const local = COSTS.reduce((a, r) => a + (r[2] || 0), 0); // 만 원
+  setPanel(`
+    <div class="eyebrow">IN–OUT 최적화 · 1인 예상 경비</div>
+    <h2>왜 시드니 IN, 오클랜드 OUT인가</h2>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>방식</th><th>되돌아가는 이동</th><th>판단</th></tr></thead>
+      <tbody>${INOUT.map(([a, b, c]) => `<tr><td>${a}</td><td>${esc(b)}</td><td>${esc(c)}</td></tr>`).join('')}</tbody></table></div>
+    <div><h3>지역 간 · 도시 간 이동</h3><div class="tbl-wrap"><table>
+      <thead><tr><th>구간</th><th>수단 · 시간</th><th class="num">1인</th></tr></thead>
+      <tbody>${LEGS.map(l => `<tr><td>${P[l.from].name} → ${P[l.to].name}</td><td>${esc(l.mode)}<span class="sub">${esc(l.time)}</span></td><td class="num cost">${esc(l.cost)}${krwTag(l.cost)}</td></tr>`).join('')}</tbody></table></div></div>
+    <div><h3>1인 총경비 (2인 여행 기준)</h3><div class="tbl-wrap"><table>
+      <tbody>${COSTS.map(([k, v]) => `<tr><td>${esc(k)}</td><td class="num cost">${esc(v)}${krwTag(v)}</td></tr>`).join('')}
+      <tr class="sum"><td>현지 경비 합계 (항공권 제외)</td><td class="num">약 ${local}만 원</td></tr>
+      <tr class="sum"><td>항공권 포함 총액</td><td class="num">약 ${local + AIR_KRW[0]}–${local + AIR_KRW[1]}만 원</td></tr></tbody></table></div>
+    <p class="s" style="font-size:.8rem;color:var(--muted);margin:6px 0 0">원화는 ${FX_NOTE} 환산: A$1 = ${FX_KRW.AUD}원, NZ$1 = ${FX_KRW.NZD}원. 공개 요금을 바탕으로 한 대략적인 예상치이며 2027년 요금은 달라질 수 있습니다. 항공권은 출발 3–5개월 전 다구간으로 검색하세요.</p></div>`);
+}
+
+function renderCheck() {
+  const order = { stop: 0, warn: 1, ok: 2 };
+  setPanel(`
+    <div class="eyebrow">2027.03.15 – 03.26 · 작성일 2026.12.02</div>
+    <h2>3월에 제한되거나 확인할 것</h2>
+    <p class="lead">요금·입국 서류는 2026.12.02에 공식 사이트와 판매처를 확인해 반영했습니다(대부분 2026년 요금). 2027년 요금과 날씨에 좌우되는 일정은 출발 2주 전과 전날에 한 번 더 확인하세요.</p>
+    <div style="display:grid;gap:10px">${CHECKS.slice().sort((a, b) => order[a.lv] - order[b.lv]).map(c => `
+      <div class="alert ${c.lv}"><strong>${LV[c.lv]}${c.place ? ` · <button class="linkish" data-place="${c.place}" style="font-size:inherit">${P[c.place].name}</button>` : ''}</strong><b>${esc(c.t)}</b>${esc(c.d)}</div>`).join('')}</div>
+    <div><h3>출처</h3><ul class="bul" style="font-size:.82rem">${SOURCES.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul></div>`);
+}
+
+/* ───────────────── 총정리 텍스트 ───────────────── */
+function summaryText() {
+  const local = COSTS.reduce((a, r) => a + (r[2] || 0), 0); // 만 원
+  const lines = [], L = { push: s => lines.push(s), join: j => lines.join(j) };
+  L.push(`■ ${TRIP.title} (${TRIP.dates})`);
+  L.push(`동선: ${TRIP.route}`);
+  L.push(`IN/OUT: ${TRIP.inout}`);
+  L.push(`숙박: ${TRIP.stay}`);
+  if (FLIGHT_PLAN.length) {
+    L.push('');
+    L.push(`■ 항공편${FLIGHT_NOTE ? ` (${FLIGHT_NOTE})` : ''}`);
+    FLIGHT_PLAN.forEach(f => L.push(`- ${f.date} ${f.from} ${f.dep} → ${f.to} ${f.arr}${f.plus ? `(+${f.plus}일)` : ''} · ${f.carrier} 직항 ${f.dur}${f.note ? ` · ${f.note}` : ''}`));
+  }
+  L.push('');
+  L.push('■ 일정');
+  DAYS.forEach(d => L.push(`Day ${d.d} (${d.date} ${d.w}) ${d.title}${d.move ? ` [${d.move}]` : ''}\n  - ${d.body}`));
+  L.push('');
+  L.push('■ 이동 수단·소요 시간 (1인)');
+  LEGS.forEach(l => L.push(`- ${P[l.from].name} → ${P[l.to].name}: ${l.mode}, ${l.time}, ${l.cost}${krwText(l.cost)}`));
+  L.push('');
+  L.push('■ 관광지 요약');
+  PLACES.forEach(p => {
+    L.push(`[${p.n}] ${p.name} (${p.days})`);
+    L.push(`  ${p.desc}`);
+    L.push(`  유명: ${p.famous.join(' / ')}`);
+    L.push(`  즐길거리: ${p.enjoy.join(' / ')}`);
+    L.push(`  경비: ${p.cost.map(([k, v]) => `${k} ${v}${krwText(v)}`).join(' / ')}`);
+    L.push(`  3월 주의: ${p.warn.t} - ${p.warn.d}`);
+  });
+  L.push('');
+  L.push('■ 1인 예상 경비 (2인 여행)');
+  COSTS.forEach(([k, v]) => L.push(`- ${k}: ${v}${krwText(v)}`));
+  L.push(`- 현지 경비 합계 약 ${local}만 원 (A$1=${FX_KRW.AUD}원, NZ$1=${FX_KRW.NZD}원, ${FX_NOTE}), 항공권 포함 약 ${local + AIR_KRW[0]}–${local + AIR_KRW[1]}만 원`);
+  L.push('');
+  L.push('■ 3월 15–26일 확인 사항');
+  CHECKS.forEach(c => L.push(`- [${LV[c.lv]}] ${c.t}: ${c.d}`));
+  L.push('');
+  L.push('■ 예약 체크리스트');
+  ['4구간 다구간 항공권 (ICN→SYD 3/15 · SYD→ZQN 3/19 · CHC→AKL 3/23 · AKL→ICN 3/26) · 에어뉴질랜드 구간 위탁 수하물 포함 운임', '호주 ETA · 뉴질랜드 NZeTA + 관광세(IVL)', '밀포드 사운드 투어 (3/20, 환불 조건 확인)', '렌터카 (퀸스타운 인수 → 크라이스트처치 반납)', '테카포 숙소 · 별 관측 투어', '호비튼 투어 (3/24, 조기 매진)'].forEach(x => L.push(`□ ${x}`));
+  return L.join('\n');
+}
+
+/* ───────────────── 이벤트 ───────────────── */
+document.querySelector('.rail').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'btn-sum') return openSummary();
+  if (b.dataset.c) return selectCountry(b.dataset.c);
+  if (b.dataset.view) return showView(b.dataset.view);
+});
+panel.addEventListener('click', e => {
+  const t = e.target.closest('[data-place],[data-country],[data-back],[data-gal],[data-spot]'); if (!t) return;
+  if (t.dataset.spot) selectSpot(t.dataset.of, +t.dataset.spot);
+  else if (t.dataset.place) selectPlace(t.dataset.place);
+  else if (t.dataset.country) selectCountry(t.dataset.country);
+  else if ('back' in t.dataset) showView('all');
+  else if (t.dataset.gal) {
+    const s = $('#shots'); s.scrollBy({ left: s.clientWidth * +t.dataset.gal, behavior: 'smooth' });
+  }
+});
+panel.addEventListener('keydown', e => {
+  if (e.target.id !== 'shots' || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+  e.preventDefault();
+  e.target.scrollBy({ left: e.target.clientWidth * (e.key === 'ArrowRight' ? 1 : -1), behavior: 'smooth' });
+});
+
+const modal = $('#modal');
+function openSummary() {
+  try { $('#summary-text').textContent = summaryText(); }
+  catch (err) { $('#summary-text').textContent = '총정리를 만드는 중 문제가 생겼습니다. 페이지를 새로고침한 뒤 다시 눌러 주세요.\n(' + err.message + ')'; }
+  modal.hidden = false;
+  document.documentElement.style.overflow = 'hidden'; // 뒤 페이지 스크롤 잠금
+  $('#btn-sum').setAttribute('aria-pressed', 'true');
+  $('.modal-body').scrollTop = 0;
+  $('#close-btn').focus({ preventScroll: true });
+}
+function closeSummary() {
+  modal.hidden = true;
+  document.documentElement.style.overflow = '';
+  $('#btn-sum').setAttribute('aria-pressed', 'false');
+  $('#btn-sum').focus({ preventScroll: true });
+}
+$('#close-btn').addEventListener('click', closeSummary);
+modal.addEventListener('click', e => { if (e.target === modal) closeSummary(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeSummary(); });
+// 복사: 클립보드 API → execCommand → 텍스트 선택 순으로 시도 (게시 화면에선 클립보드가 막히거나 응답이 없을 수 있음)
+$('#copy-btn').addEventListener('click', async () => {
+  const btn = $('#copy-btn'), text = $('#summary-text').textContent;
+  const done = msg => { btn.textContent = msg; setTimeout(() => { btn.textContent = '텍스트 복사'; }, 2500); };
+  try {
+    if (!navigator.clipboard) throw new Error('no clipboard');
+    await Promise.race([navigator.clipboard.writeText(text), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 1500))]);
+    return done('복사됨');
+  } catch {}
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
+    document.body.appendChild(ta); ta.select();
+    const ok = document.execCommand('copy'); ta.remove();
+    if (ok) return done('복사됨');
+  } catch {}
+  const r = document.createRange(); r.selectNodeContents($('#summary-text'));
+  const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+  done('텍스트를 선택했어요 · 길게 눌러 복사');
+});
+
+// 첫 화면: 전체 일정
+renderAll();
+map.whenReady(() => setTimeout(applyMap, 0));
+</script>

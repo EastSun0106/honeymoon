@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>신혼여행지 후보</title>
+<meta name="description" content="신혼여행지 후보 목록 · 여행지를 고르면 상세 지도 일정으로 이동합니다">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* 메인: 신혼여행지 후보 목록 — 여행지 상세 페이지(trips/*)와 같은 "루트 보드" 디자인 토큰 사용 */
+:root {
+  --bg: #f6f7f9; --surface: #ffffff; --ink: #18202b; --muted: #52606f; --line: #d3d9e0; --line-soft: #e3e7ec;
+  --cz: #f8bd9f; --cz-line: #c2410c; --cz-bg: #ffedd5; --cz-ink: #9a3412;
+  --at: #adc4f6; --at-line: #1d4ed8; --at-bg: #dbeafe; --at-ink: #1e3a8a;
+  --hu: #d3b8f2; --hu-line: #7e22ce; --hu-bg: #f3e8ff; --hu-ink: #581c87;
+  --accent: #1f6f5c; --accent-bg: #e3f1ec;
+  --radius: 16px;
+  --shadow: 0 6px 24px rgba(27, 37, 48, .10);
+  --f-body: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f141a; --surface: #182029; --ink: #e6ebf0; --muted: #9aa7b4; --line: #2c3742; --line-soft: #24303a;
+    --cz: #f8bd9f; --cz-line: #f0915a; --cz-bg: #3a2216; --cz-ink: #f5b48a;
+    --at: #adc4f6; --at-line: #7aa2f7; --at-bg: #1c2a4a; --at-ink: #a9c2fa;
+    --hu: #d3b8f2; --hu-line: #c39af2; --hu-bg: #2f2042; --hu-ink: #d8bdf7;
+    --accent: #5cc2a6; --accent-bg: #17302a;
+    --shadow: 0 6px 24px rgba(0, 0, 0, .45);
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.6; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+
+.wrap { max-width: 920px; margin: 0 auto; padding: 48px max(20px, env(safe-area-inset-right, 0px)) 64px max(20px, env(safe-area-inset-left, 0px)); display: grid; gap: 28px; }
+.head { display: grid; gap: 6px; }
+.head h1 { margin: 0; font-size: 2rem; line-height: 1.25; letter-spacing: -.01em; }
+.head p { margin: 0; color: var(--muted); }
+.count { font-size: .8rem; color: var(--muted); }
+
+/* 여행지 목록: 한 줄에 한 여행지 */
+.trips { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.trips > li { min-width: 0; }
+.trip {
+  display: grid; grid-template-columns: 56px 200px minmax(0, 1fr) 24px; gap: 20px; align-items: center;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px 16px 16px;
+  text-decoration: none; transition: border-color .2s, box-shadow .2s, transform .2s;
+}
+.trip:hover { border-color: var(--accent); box-shadow: var(--shadow); transform: translateY(-1px); }
+.letter {
+  width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center;
+  background: var(--accent-bg); color: var(--accent); font: 700 .7rem var(--f-body); letter-spacing: .04em; line-height: 1.1; text-align: center;
+}
+.letter b { display: block; font: 700 1.5rem var(--f-mono); }
+.cover { margin: 0; min-width: 0; }
+.cover img { width: 200px; max-width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; display: block; background: var(--line); }
+.info { display: grid; gap: 8px; min-width: 0; }
+.info h2 { margin: 0; font-size: 1.25rem; line-height: 1.3; }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .84rem; color: var(--muted); }
+.route { font-size: .84rem; color: var(--ink); overflow-wrap: anywhere; }
+.route span { color: var(--muted); margin: 0 4px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: .74rem; font-weight: 700; padding: 1px 9px; border-radius: 99px; }
+.chip.CZ { color: var(--cz-ink); background: var(--cz-bg); }
+.chip.AT { color: var(--at-ink); background: var(--at-bg); }
+.chip.HU { color: var(--hu-ink); background: var(--hu-bg); }
+/* 여행지 B (시드니·뉴질랜드): 호주·남섬·북섬에 같은 3색 팔레트 사용 */
+.chip.AU { color: var(--cz-ink); background: var(--cz-bg); }
+.chip.SI { color: var(--at-ink); background: var(--at-bg); }
+.chip.NI { color: var(--hu-ink); background: var(--hu-bg); }
+.bar { display: flex; gap: 3px; height: 8px; max-width: 320px; }
+.bar i { border-radius: 4px; }
+.bar i.CZ { background: var(--cz); } .bar i.AT { background: var(--at); } .bar i.HU { background: var(--hu); }
+.bar i.AU { background: var(--cz); } .bar i.SI { background: var(--at); } .bar i.NI { background: var(--hu); }
+/* 대표 사진이 아직 없는 여행지 */
+.cover-ph {
+  width: 200px; aspect-ratio: 3 / 2; border-radius: 10px; border: 1px dashed var(--line); background: var(--bg);
+  display: grid; place-items: center; font-size: .8rem; color: var(--muted);
+}
+.go { color: var(--muted); }
+.trip:hover .go { color: var(--accent); }
+.credit { font-size: .7rem; color: var(--muted); }
+.credit a { color: var(--muted); }
+.note { font-size: .84rem; color: var(--muted); margin: 0; }
+
+@media (max-width: 720px) {
+  .wrap { padding-top: 28px; gap: 20px; }
+  .head h1 { font-size: 1.5rem; }
+  .trip { grid-template-columns: 44px minmax(0, 1fr) 20px; gap: 12px 14px; padding: 14px; }
+  .letter { width: 44px; height: 44px; border-radius: 12px; font-size: .62rem; }
+  .letter b { font-size: 1.2rem; }
+  .cover { grid-column: 1 / -1; grid-row: 1; }
+  .cover img, .cover-ph { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head">
+    <h1>신혼여행지 후보</h1>
+    <p>여행지를 누르면 지도 위에 정리한 상세 일정이 열립니다.</p>
+    <span class="count" id="count"></span>
+  </header>
+  <ol class="trips" id="trips" aria-label="여행지 목록"></ol>
+  <p class="note">다른 후보지는 정리되는 대로 이 목록에 추가됩니다.</p>
+</main>
+
+<script>
+/* 여행지 목록 데이터: 새 여행지는 trips/<폴더>/ 아래에 페이지를 만들고 여기에 한 항목을 추가하면
+   순서대로 "여행지 A, B, C…"로 표시됩니다. 모든 경로는 정적 호스팅을 위해 상대 경로로 작성합니다. */
+const TRIPS = [
+  {
+    href: 'trips/eastern-europe/index.html',
+    title: '동유럽 9박 11일',
+    dates: '2027.03.15 (월) – 03.25 (목)',
+    route: ['프라하', '체스키크룸로프', '할슈타트', '잘츠부르크', '비엔나', '부다페스트'],
+    inout: '프라하 IN · 부다페스트 OUT',
+    countries: [
+      { code: 'CZ', name: '체코', nights: 3 },
+      { code: 'AT', name: '오스트리아', nights: 5 },
+      { code: 'HU', name: '헝가리', nights: 1 },
+    ],
+    cover: {
+      file: 'trips/eastern-europe/img/prague-1.jpg',
+      alt: '프라하 구시청사 탑에서 내려다본 구시가 광장',
+      artist: 'A.Savin', license: 'FAL',
+      page: 'https://commons.wikimedia.org/wiki/File:Prague_07-2016_View_from_Old_Town_Hall_Tower_img3.jpg',
+    },
+  },
+  {
+    href: 'trips/sydney-newzealand/index.html',
+    title: '시드니 & 뉴질랜드 10박 12일',
+    dates: '2027.03.15 (월) – 03.26 (금)',
+    route: ['시드니', '블루마운틴', '퀸스타운', '밀포드 사운드', '테카포', '마운트쿡', '오클랜드', '호비튼'],
+    inout: '시드니 IN · 오클랜드 OUT',
+    countries: [
+      { code: 'AU', name: '호주', nights: 3 },
+      { code: 'SI', name: '뉴질랜드 남섬', nights: 4 },
+      { code: 'NI', name: '뉴질랜드 북섬', nights: 3 },
+    ],
+    regionCount: 2, // 국가 수 (남섬·북섬은 한 나라)
+    cover: {
+      file: 'trips/sydney-newzealand/img/spots/sydney-2-4.jpg',
+      alt: '해 질 녘 시드니 오페라하우스와 하버브리지',
+      artist: 'Benh LIEU SONG (Flickr)', license: 'CC BY-SA 4.0',
+      page: 'https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_and_Harbour_Bridge_Dusk_(3)_2019-06-21.jpg',
+    },
+  },
+];
+
+// 사용자·데이터 문자열은 모두 이스케이프한 뒤 삽입
+const escapeHtml = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const letterOf = i => String.fromCharCode(65 + i); // 0 → A, 1 → B …
+
+function renderTrips() {
+  document.getElementById('count').textContent = `후보 ${TRIPS.length}곳`;
+  document.getElementById('trips').innerHTML = TRIPS.map((t, i) => {
+    const nights = t.countries.reduce((a, c) => a + c.nights, 0);
+    return `<li>
+      <a class="trip" href="${escapeHtml(t.href)}" aria-label="여행지 ${letterOf(i)}: ${escapeHtml(t.title)} 상세 보기">
+        <div class="letter" aria-hidden="true">여행지<b>${letterOf(i)}</b></div>
+        ${t.cover ? `<figure class="cover"><img src="${escapeHtml(t.cover.file)}" alt="${escapeHtml(t.cover.alt)}" width="400" height="267" loading="${i ? 'lazy' : 'eager'}"></figure>` : '<div class="cover"><div class="cover-ph">사진 준비 중</div></div>'}
+        <div class="info">
+          <h2>${escapeHtml(t.title)}</h2>
+          <div class="meta"><span class="mono">${escapeHtml(t.dates)}</span><span>${escapeHtml(t.inout)}</span><span>${nights}박 · ${t.regionCount || t.countries.length}개국</span></div>
+          <div class="route">${t.route.map(escapeHtml).join('<span aria-hidden="true">→</span>')}</div>
+          <div class="chips">${t.countries.map(c => `<span class="chip ${escapeHtml(c.code)}">${escapeHtml(c.name)} ${c.nights}박</span>`).join('')}</div>
+          <div class="bar" aria-hidden="true">${t.countries.map(c => `<i class="${escapeHtml(c.code)}" style="flex:${Number(c.nights)}"></i>`).join('')}</div>
+        </div>
+        <svg class="go" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+      ${t.cover ? `<div class="credit">사진: ${escapeHtml(t.cover.artist)} · ${escapeHtml(t.cover.license)} · <a href="${escapeHtml(t.cover.page)}" target="_blank" rel="noopener">Wikimedia Commons</a></div>` : ''}
+    </li>`;
+  }).join('');
+}
+renderTrips();
+</script>
+</body>
+</html>

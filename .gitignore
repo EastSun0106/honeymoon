@@ -1,0 +1,4 @@
+# 작업 중 임시 파일
+*.tmp.html
+**/tools/*.log
+**/img/spots.next.json
