@@ -57,6 +57,10 @@ honeymoon/
 
 ## 배포
 
+- **일반 웹 주소 (GitHub Pages)**: https://eastsun0106.github.io/honeymoon/ — 저장소 https://github.com/EastSun0106/honeymoon (공개, `main` 브랜치 루트를 그대로 서비스).
+  - 이 폴더는 홈 디렉터리 저장소와 별개인 독립 git 저장소입니다(`core.autocrlf=false`).
+  - 배포: 이 폴더에서 `powershell -ExecutionPolicy Bypass -File .\deploy.ps1 "변경 내용"` → 모든 여행지 빌드·문법 검사 → 커밋 → 푸시. Pages 반영까지 1–2분.
+  - GitHub CLI는 `%LOCALAPPDATA%\Programs\gh\bin\gh.exe`(사용자 PATH 등록), 계정 `EastSun0106`로 로그인되어 있고 git 자격 증명도 gh가 처리합니다.
 - claude.ai 아티팩트(https://claude.ai/artifact/PvoB2T2owKkBqhakgMQwL2, 링크가 있는 누구나 열람)에 이 폴더 구조 그대로 배포합니다. 페이지 = 루트 `index.html`이고, 함께 올리는 파일은 `trips/<여행지>/index.html`, 그 페이지가 참조하는 `trips/<여행지>/img/spots/*.jpg`, 메인 표지 사진입니다. `index.src.html`, `build.js`, `data/`, `*.json`은 올리지 않습니다.
 - 게시 전에 반드시 `node build.js`로 다시 빌드할 것. 공개 링크라 게시하면 보는 사람에게 바로 반영됩니다.
 
