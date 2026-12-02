@@ -1,4 +1,4 @@
-# 배포: 모든 여행지 빌드 → 문법 검사 → 커밋 → GitHub에 푸시 (GitHub Pages가 자동으로 갱신)
+﻿# 배포: 모든 여행지 빌드 → 문법 검사 → 커밋 → GitHub에 푸시 (GitHub Pages가 자동으로 갱신)
 # 실행: 이 폴더에서  powershell -ExecutionPolicy Bypass -File .\deploy.ps1 "변경 내용 한 줄"
 param([string]$Message = '사이트 갱신')
 $ErrorActionPreference = 'Stop'
