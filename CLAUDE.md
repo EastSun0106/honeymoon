@@ -24,7 +24,7 @@ honeymoon/
       ├─ data/region.json      호주·남섬(SI)·북섬(NI) 경계 (tools/extract-region.js로 생성)
       ├─ img/spots.json · img/spots/*.jpg          (tools/fetch-photos.js로 수집)
       └─ tools/                extract-region.js · fetch-photos.js
-   └─ newyork-cancun/          여행지 C: 뉴욕 2박 + 칸쿤 6박 (2027.03.15–24, 목록에서는 B)
+   └─ newyork-cancun/          여행지 C: 뉴욕 2박 + 칸쿤 6박 (2027.03.15–24, 목록 순서는 총경비순이라 현재 A)
       ├─ 시드니 페이지와 같은 구성. 국가 코드 US·MX, 통화 US$·MX$
       ├─ 칸쿤 숙소는 중간 등급 올인클루시브 시크릿 더 바인 1곳(RESORTS), 숙박비는 STAY_TIERS로 합계에 더함
       ├─ 경유지 두 버전: 헤더 셀렉트박스(뉴욕 경유 / LA 경유)로 index.html ↔ la.html을 바꿔 엽니다(경비·3월 확인 보기는 #해시로 유지). 메인 목록에는 뉴욕(index.html) 하나만 둠
@@ -44,7 +44,7 @@ honeymoon/
 
 ## 메인 목록 (`index.html`)
 
-- 인라인 스크립트의 `TRIPS` 배열이 목록 데이터입니다. 배열 순서대로 "여행지 A, B, C…" 라벨이 자동으로 붙습니다(`letterOf`).
+- 인라인 스크립트의 `TRIPS` 배열이 목록 데이터입니다. 화면에는 2인 총경비 상한(경유지 버전이 여럿이면 가장 비싼 버전) 내림차순으로 정렬해 보여 주고, 그 순서대로 "여행지 A, B, C…" 라벨이 자동으로 붙습니다(`maxTotal`, `letterOf`). 머리 제목은 "Honeymoon List".
 - 새 여행지 추가 순서: `trips/<새 폴더>/`에 페이지 만들기 → `TRIPS`에 `href`, `title`, `dates`, `route`, `inout`, `countries`(code·name·nights), `cover`(사진·작가·라이선스·출처), `total`(2인 합산 총경비, 만 원·항공 포함 — 여행지 페이지 경비 표의 "2인 합산" 값과 같게) 항목 추가. 페이지 경비를 바꾸면 `total`도 함께 고칠 것. 국가 색 칩·막대는 국가 코드별 CSS(`.chip.CZ`, `.bar i.CZ` 등)를 쓰므로, 새 국가 코드는 CSS에도 추가할 것.
 - 데이터 문자열은 모두 `escapeHtml()`로 이스케이프한 뒤 삽입합니다.
 
@@ -57,7 +57,9 @@ honeymoon/
 - 헤더의 `← 신혼여행지 목록` 링크는 `../../index.html`로 메인에 돌아갑니다. 폴더 깊이를 바꾸면 이 경로도 고칠 것.
 - 사진 경로(`img/spots/...`)는 이 폴더 기준 상대 경로입니다.
 
-## 디자인 ("루트 보드")
+## 디자인 ("루트 보드" + 선셋 로즈 테마)
+
+- **현재 테마는 "선셋 로즈"**: 크림 바탕, 로즈 포인트(`--accent`), 명조 제목(Noto Serif KR), 국가 색은 피치·라군·핑크. 원본은 `tools/theme-rose.css`이고, `node tools/apply-theme.js`가 메인 `index.html`과 각 여행지 `index.src.html`의 `<style>` 끝(`/* THEME:START */`~`/* THEME:END */`)에 같은 내용을 넣습니다(여러 번 실행해도 안전, 그 뒤 여행지 빌드). 색·모양을 바꿀 때는 이 파일을 고치고 다시 실행할 것. 아래 기본 토큰은 그 밑바탕입니다.
 
 - 밝은 회색 바탕(`--bg`)에 흰 카드, 초록 포인트(`--accent`), 국가 색 체코 `--cz`(주황) · 오스트리아 `--at`(파랑) · 헝가리 `--hu`(보라)와 각 `-bg`/`-ink` 배지 색을 씁니다. 다크모드 토큰도 함께 정의되어 있습니다.
 - 메인 `index.html`과 여행지 페이지는 같은 토큰 값을 각자 갖고 있으니, 색을 바꿀 때는 양쪽을 함께 수정할 것.

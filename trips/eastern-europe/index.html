@@ -8,7 +8,7 @@
 <meta name="description" content="2027년 3월 15일~25일, 프라하 IN · 부다페스트 OUT 9박 11일 동유럽 신혼여행 지도">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
 /* 레이아웃: 왼쪽 버튼 레일 · 가운데 지도 · 오른쪽 상세 패널 (모바일은 지도 위, 패널 아래로 쌓임) */
 /* 디자인: "루트 보드" — 밝은 바탕 위 흰 카드, 국가별 컬러 상단 띠·배지, 초록 포인트 */
@@ -463,6 +463,65 @@ tr.sum td { font-weight: 700; border-bottom: 0; }
 #upd div { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
 #upd button { min-height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
 #upd button[data-upd="reload"] { background: var(--accent); border-color: var(--accent); color: var(--accent-bg); font-weight: 700; }
+/* THEME:START */
+/* ── 선셋 로즈 테마: 크림 바탕 · 로즈 포인트 · 명조 제목 (tools/theme-rose.css 원본, 메인·모든 여행지 페이지 <style> 끝에 같은 내용) ── */
+/* 기존 :root 토큰 위에 덮어씀. html:root는 :root보다 우선, 다크는 시스템 설정·data-theme="dark" 둘 다 대응 */
+html:root {
+  --bg: #fbf5ef; --surface: #fffdfa; --ink: #2d1e1b; --muted: #7b635b; --line: #ecdcd1; --line-soft: #f3e8e0;
+  --accent: #b9475f; --accent-bg: #fbe5ea;
+  --cz: #f6b493; --cz-bg: #fde6d8; --cz-ink: #9a3a16; --cz-line: #c4562a;
+  --at: #93cdc8; --at-bg: #d9f0ee; --at-ink: #1d5e5a; --at-line: #22827a;
+  --hu: #e3b5d0; --hu-bg: #f8e4ef; --hu-ink: #7a2a5a; --hu-line: #a8437f;
+  --us: #f6b493; --us-bg: #fde6d8; --us-ink: #9a3a16; --us-line: #c4562a;
+  --mx: #93cdc8; --mx-bg: #d9f0ee; --mx-ink: #1d5e5a; --mx-line: #22827a;
+  --au: #f6b493; --au-bg: #fde6d8; --au-ink: #9a3a16; --au-line: #c4562a;
+  --si: #93cdc8; --si-bg: #d9f0ee; --si-ink: #1d5e5a; --si-line: #22827a;
+  --ni: #e3b5d0; --ni-bg: #f8e4ef; --ni-ink: #7a2a5a; --ni-line: #a8437f;
+  --radius: 18px;
+  --shadow: 0 10px 30px rgba(120, 60, 40, .12);
+  --sea: #e3edef; --land: #fffaf4; --land-line: #e2cfc2;
+  --pin-spot: #f3c1cc;
+  --f-display: "Noto Serif KR", "Nanum Myeongjo", serif;
+  --top-bg: linear-gradient(100deg, #fff6ee, #fdeef0);
+}
+@media (prefers-color-scheme: dark) {
+  html:root:not([data-theme="light"]) {
+    --bg: #1a1215; --surface: #241a1d; --ink: #f4e9e4; --muted: #b89f98; --line: #3a2c2f; --line-soft: #2e2326;
+    --accent: #f08ea3; --accent-bg: #3d1f27;
+    --cz-bg: #3c2418; --cz-ink: #f6c3a6; --cz-line: #f0a27c; --us-bg: #3c2418; --us-ink: #f6c3a6; --us-line: #f0a27c; --au-bg: #3c2418; --au-ink: #f6c3a6; --au-line: #f0a27c;
+    --at-bg: #173533; --at-ink: #a5ddd7; --at-line: #6cc4bb; --mx-bg: #173533; --mx-ink: #a5ddd7; --mx-line: #6cc4bb; --si-bg: #173533; --si-ink: #a5ddd7; --si-line: #6cc4bb;
+    --hu-bg: #3a2232; --hu-ink: #ecc2da; --hu-line: #d98fbb; --ni-bg: #3a2232; --ni-ink: #ecc2da; --ni-line: #d98fbb;
+    --sea: #120d0f; --land: #261c1f; --land-line: #45363a; --shadow: 0 10px 30px rgba(0, 0, 0, .45);
+    --top-bg: linear-gradient(100deg, #2a1d1f, #2a1a22);
+  }
+}
+html:root[data-theme="dark"] {
+  --bg: #1a1215; --surface: #241a1d; --ink: #f4e9e4; --muted: #b89f98; --line: #3a2c2f; --line-soft: #2e2326;
+  --accent: #f08ea3; --accent-bg: #3d1f27;
+  --cz-bg: #3c2418; --cz-ink: #f6c3a6; --cz-line: #f0a27c; --us-bg: #3c2418; --us-ink: #f6c3a6; --us-line: #f0a27c; --au-bg: #3c2418; --au-ink: #f6c3a6; --au-line: #f0a27c;
+  --at-bg: #173533; --at-ink: #a5ddd7; --at-line: #6cc4bb; --mx-bg: #173533; --mx-ink: #a5ddd7; --mx-line: #6cc4bb; --si-bg: #173533; --si-ink: #a5ddd7; --si-line: #6cc4bb;
+  --hu-bg: #3a2232; --hu-ink: #ecc2da; --hu-line: #d98fbb; --ni-bg: #3a2232; --ni-ink: #ecc2da; --ni-line: #d98fbb;
+  --sea: #120d0f; --land: #261c1f; --land-line: #45363a; --shadow: 0 10px 30px rgba(0, 0, 0, .45);
+  --top-bg: linear-gradient(100deg, #2a1d1f, #2a1a22);
+}
+/* 제목은 명조 */
+.head h1, .info h2, .top h1, .panel h2, .col-title, .modal-head h2 { font-family: var(--f-display); font-weight: 700; letter-spacing: -.02em; }
+/* 메인 */
+body:has(> .wrap) { background-image: radial-gradient(1200px 500px at 85% -10%, rgba(242, 166, 90, .16), transparent 60%), radial-gradient(900px 500px at -10% 0%, rgba(185, 71, 95, .10), transparent 60%); background-attachment: fixed; }
+.head h1 { font-size: 2.4rem; }
+.head h1::after { content: ""; display: block; width: 56px; height: 3px; margin-top: 12px; border-radius: 3px; background: linear-gradient(90deg, var(--accent), #f2a65a); }
+.letter { background: linear-gradient(150deg, #f2a65a, var(--accent)); color: #fff; border-radius: 50%; }
+.trip { border-color: var(--line-soft); }
+.trip:hover { border-color: var(--accent); box-shadow: var(--shadow); }
+.cover img { border-radius: 14px; box-shadow: 0 6px 16px rgba(120, 60, 40, .18); }
+.total b { color: var(--accent); }
+@media (max-width: 720px) { .head h1 { font-size: 1.9rem; } }
+/* 여행지 페이지 */
+.top { background: var(--top-bg); }
+.rail button[aria-pressed="true"] { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); }
+.panel h3 { color: var(--accent); }
+.col { border-top-width: 4px !important; }
+/* THEME:END */
 </style>
 
 <header class="top">
@@ -1314,7 +1373,7 @@ map.whenReady(() => setTimeout(applyMap, 0));
    페이지가 열릴 때·홈 화면 앱이 다시 앞으로 나올 때 version.json을 캐시 없이 확인해, 번호가 다르면 새로고침할지 묻는 창을 띄웁니다.
    [나중에]로 닫아도 최신 버전으로 바꿀 때까지 열 때마다 다시 띄웁니다. */
 {
-  const APP_VERSION = '20261203-225803';
+  const APP_VERSION = '20261204-001330';
   const VERSION_URL = '../../version.json';
   let lastCheck = 0;
   async function checkVersion() {
