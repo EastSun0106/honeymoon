@@ -108,6 +108,93 @@ a { color: inherit; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
+/* 여행지 카드 안 공유 메모 요약 (memo.js가 채움, 공유 코드를 넣은 기기에서만 보임) */
+.memo-sum { font-size: .78rem; color: var(--accent); }
+.memo-sum:empty { display: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* 오른쪽 위 메뉴 버튼 · 오른쪽 세로 메뉴(서랍) */
+.menu-btn {
+  position: fixed; z-index: 3000; top: max(14px, env(safe-area-inset-top, 0px)); right: max(14px, env(safe-area-inset-right, 0px));
+  width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  color: var(--ink); background: color-mix(in srgb, var(--surface) 88%, transparent); border: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 4px 14px rgba(60, 30, 20, .12);
+}
+.menu-btn:hover { color: var(--accent); border-color: var(--accent); }
+.drawer-bg { position: fixed; inset: 0; z-index: 3100; background: rgba(20, 10, 10, .35); opacity: 0; pointer-events: none; transition: opacity .25s; }
+.drawer {
+  position: fixed; z-index: 3200; top: 0; right: 0; bottom: 0; width: min(300px, 84vw); display: flex; flex-direction: column; gap: 6px;
+  padding: max(14px, env(safe-area-inset-top, 0px)) max(14px, env(safe-area-inset-right, 0px)) 20px 14px;
+  background: var(--surface); border-left: 1px solid var(--line); box-shadow: -10px 0 30px rgba(60, 30, 20, .16);
+  transform: translateX(105%); visibility: hidden; transition: transform .28s cubic-bezier(.2, .8, .2, 1), visibility 0s .28s;
+}
+body.drawer-open .drawer { transform: none; visibility: visible; transition: transform .28s cubic-bezier(.2, .8, .2, 1); }
+body.drawer-open .drawer-bg { opacity: 1; pointer-events: auto; }
+.drawer:focus, .mpop-box:focus { outline: none; }
+.drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 4px 2px 10px; border-bottom: 1px solid var(--line-soft); margin-bottom: 4px; }
+.drawer-head b { font: 700 1.1rem var(--f-display, inherit); }
+.drawer .x { width: 40px; height: 40px; border-radius: 50%; border: 0; background: none; color: var(--muted); font-size: 1.1rem; cursor: pointer; }
+.drawer-item {
+  display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 12px; border-radius: 14px;
+  border: 1px solid transparent; background: none; color: var(--ink); font: inherit; cursor: pointer;
+}
+.drawer-item svg { flex: none; color: var(--accent); }
+.drawer-item span { display: grid; gap: 1px; }
+.drawer-item b { font-size: .95rem; }
+.drawer-item small { font-size: .76rem; color: var(--muted); }
+.drawer-item:hover, .drawer-item:focus-visible { background: var(--accent-bg); border-color: var(--accent); }
+
+/* 팝업: PC는 가운데 창, 모바일은 아래에서 올라오는 시트 */
+.mpop { position: fixed; inset: 0; z-index: 4000; background: rgba(20, 10, 10, .5); animation: pop-fade .2s ease; }
+.mpop[hidden] { display: none; }
+.mpop-box {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px);
+  display: flex; flex-direction: column; overflow: hidden; background: var(--surface); color: var(--ink); border-radius: 18px; box-shadow: var(--shadow);
+}
+.mpop.wide .mpop-box { width: min(980px, calc(100vw - 32px)); }
+.mpop-head { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.mpop-head h2 { margin: 0; flex: 1; font: 700 1.25rem var(--f-display, inherit); }
+.mpop-head button { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 8px; padding: 5px 12px; cursor: pointer; font: inherit; font-size: .85rem; }
+.mpop-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 14px 18px 22px; display: grid; gap: 12px; align-content: start; }
+.mpop .sub { margin: 0; font-size: .8rem; color: var(--muted); }
+@keyframes pop-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 720px) {
+  .mpop-box { left: 0; right: 0; top: auto; bottom: 0; transform: none; width: auto !important; max-height: 88vh; max-height: 88dvh; border-radius: 18px 18px 0 0; padding-bottom: env(safe-area-inset-bottom, 0px); }
+}
+/* 메모 모아보기 목록 */
+.mg { display: grid; gap: 6px; }
+.mg h3 { margin: 4px 0 0; font-size: .95rem; display: flex; align-items: center; gap: 8px; }
+.mg h3 b { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font: 700 .72rem var(--f-mono); color: #fff; background: var(--accent); }
+.mg ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.mi { display: grid; gap: 3px; padding: 10px 12px; border: 1px solid var(--line-soft); border-radius: 12px; background: var(--bg); text-decoration: none; color: var(--ink); }
+.mi:hover { border-color: var(--accent); }
+.mi-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.mi-top b { font-size: .9rem; }
+.mi-top small { font-size: .72rem; color: var(--muted); }
+.mi-text { font-size: .84rem; color: var(--muted); white-space: pre-line; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.memo-code { display: grid; gap: 8px; }
+.memo-code div { display: flex; gap: 6px; }
+.memo-code input { flex: 1; min-width: 0; min-height: 40px; font: inherit; font-size: 16px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 4px 10px; }
+.memo-code button { min-height: 40px; padding: 0 16px; border-radius: 10px; border: 0; background: var(--accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+
+/* 후보지 비교표(팝업 안): 열 = 여행지(목록 순서), 행 = 항목. 좁은 화면은 가로 스크롤, 항목 열 고정 */
+.cmp-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.cmp { border-collapse: collapse; width: 100%; min-width: 640px; font-size: .84rem; }
+.cmp th, .cmp td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line-soft); }
+.cmp tr:last-child th, .cmp tr:last-child td { border-bottom: 0; }
+.cmp thead th { font-size: .9rem; background: var(--surface); }
+.cmp thead a { color: var(--ink); text-decoration: none; }
+.cmp thead a:hover { color: var(--accent); }
+.cmp thead b { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 6px; border-radius: 50%; font: 700 .72rem var(--f-mono); color: #fff; background: var(--accent); }
+.cmp tbody th { position: sticky; left: 0; background: var(--surface); color: var(--muted); font-weight: 500; font-size: .78rem; white-space: nowrap; }
+.cmp td b { font-variant-numeric: tabular-nums; }
+.cmp ul { margin: 0; padding-left: 1.1em; display: grid; gap: 2px; }
+.cmp .lv { display: inline-block; font-size: .7rem; font-weight: 700; padding: 0 7px; border-radius: 99px; margin-right: 4px; }
+.cmp .lv.low { color: var(--at-ink); background: var(--at-bg); }
+.cmp .lv.high { color: var(--cz-ink); background: var(--cz-bg); }
+.cmp .best { color: var(--accent); font-weight: 700; font-size: .72rem; margin-left: 4px; }
+
 /* 새 버전 알림 창 (tools/update-check.snippet.html) */
 #upd {
   position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 5000;
@@ -188,6 +275,29 @@ body:has(> .wrap) { background-image: radial-gradient(1200px 500px at 85% -10%, 
   <ol class="trips" id="trips" aria-label="여행지 목록"></ol>
 </main>
 
+<!-- 오른쪽 위 메뉴: 버튼 → 오른쪽 세로 메뉴(서랍) → 항목별 팝업 -->
+<button class="menu-btn" id="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+</button>
+<div class="drawer-bg" id="drawer-bg"></div>
+<nav class="drawer" id="drawer" aria-label="메뉴" aria-hidden="true" tabindex="-1">
+  <div class="drawer-head"><b>메뉴</b><button type="button" class="x" data-close-drawer aria-label="메뉴 닫기">✕</button></div>
+  <button type="button" class="drawer-item" data-pop="compare">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16M15 4v16"/></svg>
+    <span><b>후보지 한눈에 비교</b><small>총경비 · 비행 · 날씨 · 장단점</small></span>
+  </button>
+  <button type="button" class="drawer-item" data-pop="memos">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/><path d="M14 3v5h5M8 12h8M8 16h6"/></svg>
+    <span><b>메모 모아보기</b><small id="memo-count">여행지·관광지 메모 한곳에서</small></span>
+  </button>
+</nav>
+<div class="mpop" id="mpop" role="dialog" aria-modal="true" aria-labelledby="mpop-h" hidden>
+  <div class="mpop-box" tabindex="-1">
+    <div class="mpop-head"><h2 id="mpop-h"></h2><button type="button" data-close-pop>닫기</button></div>
+    <div class="mpop-body" id="mpop-body"></div>
+  </div>
+</div>
+
 <script>
 /* 여행지 목록 데이터: 새 여행지는 trips/<폴더>/ 아래에 페이지를 만들고 여기에 한 항목을 추가하면
    순서대로 "여행지 A, B, C…"로 표시됩니다. 모든 경로는 정적 호스팅을 위해 상대 경로로 작성합니다. */
@@ -206,6 +316,14 @@ const TRIPS = [
     ],
     regionCount: 2, // 국가 수 (남섬·북섬은 한 나라)
     total: [{ label: '2인 총경비', range: [1084, 1224] }],
+    compare: {
+      flight: '인천→시드니 직항 10시간 20분 · 오클랜드→인천 직항 11시간 55분 (현지 국내선 2회)',
+      weather: '시드니 25° / 19° 늦여름 · 퀸스타운 19° / 8° 초가을 · 오클랜드 23° / 16°',
+      pace: ['high', '높음', '국내선 2회 · 렌터카 3일(좌측통행)'],
+      style: '대자연 풍경 + 도시',
+      pros: ['밀포드 사운드·테카포 별 관측 등 풍경이 압도적', '왕복 모두 직항', '한국과 반대 계절, 늦여름~초가을'],
+      cons: ['이동·운전이 많아 체력 소모', '밀포드·마운트쿡은 비·바람에 일정 변수', '휴양 요소는 적음'],
+    },
     cover: {
       file: 'trips/sydney-newzealand/img/spots/sydney-2-4.jpg',
       alt: '해 질 녘 시드니 오페라하우스와 하버브리지',
@@ -224,6 +342,14 @@ const TRIPS = [
       { code: 'MX', name: '칸쿤', nights: 6 },
     ],
     total: [{ label: '뉴욕 경유 2인 총경비', range: [1368, 1528] }, { label: 'LA 경유 2인 총경비', range: [1222, 1402] }],
+    compare: {
+      flight: '인천→뉴욕 약 14시간 (LA 경유는 약 11시간) · 칸쿤→인천 약 22시간 (미국 경유, 직항 없음)',
+      weather: '뉴욕 10° / 0° 쌀쌀 (LA 20° / 10°) · 칸쿤 29° / 21° 건기 여름',
+      pace: ['low', '낮음', '도시 2박 후 칸쿤 리조트 6박 고정'],
+      style: '대도시 + 올인클루시브 휴양',
+      pros: ['칸쿤 6박은 짐 풀고 쉬는 휴양 (식사·음료 포함)', '도시 구경과 카리브 바다를 한 번에', '3월 칸쿤은 건기라 날씨가 가장 안정적'],
+      cons: ['총비행 시간이 가장 길고 귀국은 경유', '세 후보 중 가장 비쌈', '미국 ESTA 필요, 3월 뉴욕은 추움'],
+    },
     cover: {
       file: 'trips/newyork-cancun/img/spots/central-1-3.jpg',
       alt: '센트럴파크 호수 위 보우 브리지와 맨해튼 건물',
@@ -243,6 +369,14 @@ const TRIPS = [
       { code: 'HU', name: '헝가리', nights: 1 },
     ],
     total: [{ label: '2인 총경비', range: [748, 848] }],
+    compare: {
+      flight: '인천→프라하 직항 약 13시간 30분 · 부다페스트→인천 약 12시간 (직항·경유는 예약 시 확인)',
+      weather: '프라하 9° / 0° · 비엔나 11° / 2° · 부다페스트 12° / 3° (초봄, 쌀쌀)',
+      pace: ['high', '높음', '도시 6곳 · 기차·버스·셔틀로 5번 이동'],
+      style: '중세 도시·건축·야경',
+      pros: ['세 후보 중 가장 저렴', '프라하·할슈타트·부다페스트 야경 등 도시 볼거리', '도시 간 이동이 기차·버스로 단순'],
+      cons: ['3월은 쌀쌀하고 일부 명소가 휴무·단축 운영', '짐 들고 이동하는 날이 많음', '바다·휴양 요소 없음'],
+    },
     cover: {
       file: 'trips/eastern-europe/img/prague-1.jpg',
       alt: '프라하 구시청사 탑에서 내려다본 구시가 광장',
@@ -275,6 +409,7 @@ function renderTrips() {
           <div class="chips">${t.countries.map(c => `<span class="chip ${escapeHtml(c.code)}">${escapeHtml(c.name)} ${c.nights}박</span>`).join('')}</div>
           ${t.total ? `<div class="total${t.total.length > 1 ? ' rows' : ''}">${t.total.map((x, i) => `<span>${escapeHtml(x.label)} <b>${won(x.range)}</b>${t.total.length > 1 && i === t.total.length - 1 ? ' (항공 포함)' : ''}</span>`).join('')}${t.total.length > 1 ? '' : '<span>(항공 포함)</span>'}</div>` : ''}
           <div class="bar" aria-hidden="true">${t.countries.map(c => `<i class="${escapeHtml(c.code)}" style="flex:${Number(c.nights)}"></i>`).join('')}</div>
+          <div class="memo-sum" data-memo-sum="${escapeHtml(tripKey(t))}"></div>
         </div>
         <svg class="go" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
       </a>
@@ -282,14 +417,130 @@ function renderTrips() {
     </li>`;
   }).join('');
 }
+
+// 공유 메모 키의 여행지 부분: trips/newyork-cancun/index.html → newyork_cancun (memo.js가 trip_·place_ 메모를 모아 요약)
+function tripKey(t) { return (t.href.match(/trips\/([^/]+)\//) || [, ''])[1].replace(/[^A-Za-z0-9]/g, '_'); }
+
+// 후보지 비교표: 열은 목록 순서(총경비 내림차순), 가장 저렴한 여행지에 표시
+function renderCompare() {
+  const list = TRIPS.filter(t => t.compare);
+  const minTotal = Math.min(...list.map(t => Math.min(...t.total.map(x => x.range[0]))));
+  const rows = [
+    ['2인 총경비', t => t.total.map(x => `<div>${t.total.length > 1 ? `${escapeHtml(x.label.replace(' 2인 총경비', ''))} ` : ''}<b>${won(x.range)}</b>${x.range[0] === minTotal ? '<span class="best">가장 저렴</span>' : ''}</div>`).join('')],
+    ['일정', t => `${escapeHtml(t.dates)}<br>${t.countries.reduce((a, c) => a + c.nights, 0)}박 · ${escapeHtml(t.inout.replace(/ \(.*\)$/, ''))}`],
+    ['여행 스타일', t => escapeHtml(t.compare.style)],
+    ['비행', t => escapeHtml(t.compare.flight)],
+    ['3월 날씨', t => escapeHtml(t.compare.weather)],
+    ['이동 강도', t => `<span class="lv ${t.compare.pace[0] === 'low' ? 'low' : 'high'}">${escapeHtml(t.compare.pace[1])}</span>${escapeHtml(t.compare.pace[2])}`],
+    ['장점', t => `<ul>${t.compare.pros.map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul>`],
+    ['아쉬운 점', t => `<ul>${t.compare.cons.map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul>`],
+  ];
+  return `<p class="sub">날씨는 3월 평년 기준 대략값(낮 최고 / 밤 최저), 경비는 각 페이지 경비 표의 예상치입니다.</p>
+  <div class="cmp-wrap"><table class="cmp">
+    <thead><tr><th scope="col"><span class="sr-only">항목</span></th>${list.map(t => `<th scope="col"><a href="${escapeHtml(t.href)}"><b>${letterOf(TRIPS.indexOf(t))}</b>${escapeHtml(t.title)}</a></th>`).join('')}</tr></thead>
+    <tbody>${rows.map(([h, f]) => `<tr><th scope="row">${h}</th>${list.map(t => `<td>${f(t)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
 renderTrips();
+
+/* ───── 메뉴(오른쪽 서랍)와 팝업 ───── */
+const fmtAt = t => { const d = new Date(+t); return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+const menuBtn = document.getElementById('menu-btn'), drawer = document.getElementById('drawer'), drawerBg = document.getElementById('drawer-bg');
+const pop = document.getElementById('mpop'), popBody = document.getElementById('mpop-body');
+let popKind = '';
+function openDrawer() {
+  document.body.classList.add('drawer-open');
+  drawer.setAttribute('aria-hidden', 'false'); menuBtn.setAttribute('aria-expanded', 'true');
+  updateMemoCount();
+  drawer.focus({ preventScroll: true }); // 상자에 포커스(첫 항목이 선택된 것처럼 보이지 않게)
+}
+function closeDrawer(focusBtn = true) {
+  document.body.classList.remove('drawer-open');
+  drawer.setAttribute('aria-hidden', 'true'); menuBtn.setAttribute('aria-expanded', 'false');
+  if (focusBtn) menuBtn.focus({ preventScroll: true });
+}
+function openPop(kind) {
+  closeDrawer(false);
+  popKind = kind;
+  document.getElementById('mpop-h').textContent = kind === 'compare' ? '후보지 한눈에 비교' : '메모 모아보기';
+  pop.classList.toggle('wide', kind === 'compare');
+  popBody.innerHTML = kind === 'compare' ? renderCompare() : renderMemos();
+  pop.hidden = false;
+  document.documentElement.style.overflow = 'hidden';
+  popBody.scrollTop = 0;
+  pop.querySelector('.mpop-box').focus({ preventScroll: true });
+  if (kind === 'memos' && window.HoneyMemo) HoneyMemo.refresh();
+}
+function closePop() {
+  pop.hidden = true; popKind = '';
+  document.documentElement.style.overflow = '';
+  menuBtn.focus({ preventScroll: true });
+}
+
+// 메모 모아보기: 여행지(목록 순서)별로 묶고 최근 수정순. 누르면 그 여행지 페이지의 메모 칸으로 이동(#memo=키)
+function memoItems() {
+  const notes = window.HoneyMemo ? HoneyMemo.notes() : {};
+  return TRIPS.map(t => {
+    const k = tripKey(t);
+    const items = Object.entries(notes)
+      .filter(([key, n]) => (key === 'trip_' + k || key.startsWith('place_' + k + '_')) && n.text.trim())
+      .map(([key, n]) => ({ key, ...n, name: key.startsWith('trip_') ? '여행지 메모' : (n.title || '관광지 메모') }))
+      .sort((a, b) => b.at - a.at);
+    return { t, items };
+  });
+}
+function renderMemos() {
+  if (!window.HoneyMemo) return '<p class="sub">메모 기능을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</p>';
+  if (!HoneyMemo.hasCode()) return `<form class="memo-code" id="memo-code"><p class="sub">둘이 함께 보는 메모입니다. 공유 코드를 한 번 입력하면 이 기기에서 모든 메모를 볼 수 있어요.</p>
+    <div><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="공유 코드 (${HoneyMemo.minCode}자 이상)" aria-label="공유 코드"><button>열기</button></div></form>`;
+  const groups = memoItems(), total = groups.reduce((a, g) => a + g.items.length, 0);
+  if (!total) return '<p class="sub">아직 메모가 없습니다. 여행지 페이지의 "여행지 메모"나 관광지 화면의 메모 칸에 적어 보세요.</p>';
+  return `<p class="sub">메모 ${total}개 · 누르면 그 메모가 있는 화면으로 이동합니다.</p>` + groups.filter(g => g.items.length).map(({ t, items }) => `
+    <section class="mg"><h3><b>${letterOf(TRIPS.indexOf(t))}</b>${escapeHtml(t.title)}</h3>
+      <ul>${items.map(n => `<li><a class="mi" href="${escapeHtml(t.href.replace(/[^/]*$/, ''))}index.html#memo=${escapeHtml(n.key)}">
+        <span class="mi-top"><b>${escapeHtml(n.name)}</b><small>${fmtAt(n.at)}${n.by ? ` · ${escapeHtml(n.by)}` : ''}</small></span>
+        <span class="mi-text">${escapeHtml(n.text)}</span></a></li>`).join('')}</ul></section>`).join('');
+}
+function updateMemoCount() {
+  const el = document.getElementById('memo-count');
+  if (!window.HoneyMemo || !HoneyMemo.hasCode()) { el.textContent = '여행지·관광지 메모 한곳에서'; return; }
+  const n = memoItems().reduce((a, g) => a + g.items.length, 0);
+  el.textContent = n ? `메모 ${n}개` : '아직 메모 없음';
+}
+
+menuBtn.addEventListener('click', () => (document.body.classList.contains('drawer-open') ? closeDrawer() : openDrawer()));
+drawerBg.addEventListener('click', () => closeDrawer());
+drawer.addEventListener('click', e => {
+  if (e.target.closest('[data-close-drawer]')) return closeDrawer();
+  const b = e.target.closest('[data-pop]'); if (b) openPop(b.dataset.pop);
+});
+pop.addEventListener('click', e => { if (e.target === pop || e.target.closest('[data-close-pop]')) closePop(); });
+pop.addEventListener('submit', e => {
+  if (e.target.id !== 'memo-code') return;
+  e.preventDefault();
+  const v = e.target.querySelector('input').value.trim();
+  if (v.length < HoneyMemo.minCode) { e.target.querySelector('p').textContent = `공유 코드는 ${HoneyMemo.minCode}자 이상이어야 합니다.`; return; }
+  HoneyMemo.setCode(v);
+  popBody.innerHTML = '<p class="sub">메모를 불러오는 중…</p>';
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (!pop.hidden) closePop(); else if (document.body.classList.contains('drawer-open')) closeDrawer();
+});
+// memo.js가 나중에 로드되므로 로드 후 변경 알림 연결 (열려 있는 메모 팝업·개수 갱신)
+addEventListener('load', () => {
+  if (!window.HoneyMemo) return;
+  HoneyMemo.onUpdate(() => {
+    if (popKind === 'memos' && !popBody.contains(document.activeElement)) popBody.innerHTML = renderMemos();
+    if (document.body.classList.contains('drawer-open')) updateMemoCount();
+  });
+});
 </script>
 <script>
 /* 새 버전 알림: 배포할 때 tools/stamp-version.js가 APP_VERSION과 version.json에 같은 배포 번호를 기록합니다.
    페이지가 열릴 때·홈 화면 앱이 다시 앞으로 나올 때 version.json을 캐시 없이 확인해, 번호가 다르면 새로고침할지 묻는 창을 띄웁니다.
    [나중에]로 닫아도 최신 버전으로 바꿀 때까지 열 때마다 다시 띄웁니다. */
 {
-  const APP_VERSION = '20261204-005131';
+  const APP_VERSION = '20261204-020020';
   const VERSION_URL = 'version.json';
   let lastCheck = 0;
   async function checkVersion() {
@@ -325,5 +576,7 @@ renderTrips();
   addEventListener('pageshow', e => { if (e.persisted) checkVersion(); });
 }
 </script>
+<!-- 공유 메모 요약 (루트 memo.js, v는 배포 번호로 캐시 갱신) -->
+<script src="memo.js?v=20261204-020020"></script>
 </body>
 </html>

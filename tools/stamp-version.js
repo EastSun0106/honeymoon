@@ -26,7 +26,7 @@ for (const p of pages) {
   const f = path.join(root, p);
   const s = fs.readFileSync(f, 'utf8');
   const out = s.replace(/const APP_VERSION = '[^']*';/, `const APP_VERSION = '${v}';`)
-    .replace(/memo\.js\?v=[^"']*/g, `memo.js?v=${v}`); // 공유 메모 스크립트 캐시 갱신
+    .replace(/(memo|budget)\.js\?v=[^"']*/g, `$1.js?v=${v}`); // 공용 스크립트(공유 메모·예산 계산기) 캐시 갱신
   if (out === s && !s.includes(`const APP_VERSION = '${v}';`)) throw new Error('APP_VERSION 줄을 찾지 못했습니다: ' + p);
   writeRetry(f, out);
 }

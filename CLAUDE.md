@@ -66,6 +66,15 @@ honeymoon/
 - 다른 기기 변경은 20초마다·앱이 다시 앞으로 나올 때 가져오고, 쓰는 중인 칸은 덮어쓰지 않습니다. 오프라인이면 기기에 임시 저장 후 재전송.
 - 아티팩트에 게시할 때 `memo.js`도 함께 올릴 것.
 
+## 예산 계산기 (`budget.js`) · 후보지 비교표 · 메모 요약
+
+- **예산 계산기**: 루트 `budget.js`를 각 여행지 페이지 끝에서 불러오고(`?v=` 배포 번호), 경비·동선 화면의 `<div data-budget="키">` 자리를 채웁니다. 기본값은 각 페이지의 `const BUDGET = { air: [최소, 최대], rows: [{label, man}] }`(1인 · 만 원, COSTS에서 만듦 — 동유럽은 유로를 원화로 환산, 뉴욕·칸쿤은 STAY_TIERS 포함). 경비를 고치면 BUDGET도 맞는지 확인. 바꾼 값은 기기별 localStorage(`honeymoon:budget:<키>`).
+- **후보지 비교표**: 메인 `TRIPS[].compare`(flight · weather · pace[low|high, 라벨, 설명] · style · pros · cons)로 표를 그립니다(`renderCompare()`가 HTML 문자열 반환). 총경비·일정은 total·dates에서 자동. 새 여행지에도 compare를 채울 것.
+- **메인 메뉴**: 오른쪽 위 ☰ 버튼(`#menu-btn`) → 오른쪽 세로 메뉴(`#drawer`) → 항목을 누르면 팝업(`#mpop`, 모바일은 아래 시트). 항목: 후보지 한눈에 비교(`renderCompare`), 메모 모아보기(`renderMemos`: memo.js의 `window.HoneyMemo`로 여행지별·최근순 목록, 공유 코드가 없으면 입력 칸). 새 항목은 `data-pop` 버튼 + `openPop` 분기로 추가.
+- **메모 바로가기**: 여행지 페이지 주소에 `#memo=키`를 붙이면 memo.js가 그 화면(전체 일정 또는 관광지)을 열고 메모 칸으로 스크롤·강조합니다. 이 페이지에 없는 관광지면(뉴욕↔LA) 경유지 선택의 다른 페이지로 한 번 넘깁니다. 메모에는 자리 이름(title)도 저장해 목록에 표시합니다.
+- **메모 요약**: 메인도 `memo.js`를 불러와 카드의 `<div data-memo-sum="여행지키">`에 "메모 n개 · 최근 시각 · 수정자"를 표시(공유 코드를 넣은 기기에서만).
+- 아티팩트에 게시할 때 `memo.js`, `budget.js`도 함께 올릴 것.
+
 ## 디자인 ("루트 보드" + 선셋 로즈 테마)
 
 - **현재 테마는 "선셋 로즈"**: 크림 바탕, 로즈 포인트(`--accent`), 명조 제목(Noto Serif KR), 국가 색은 피치·라군·핑크. 원본은 `tools/theme-rose.css`이고, `node tools/apply-theme.js`가 메인 `index.html`과 각 여행지 `index.src.html`의 `<style>` 끝(`/* THEME:START */`~`/* THEME:END */`)에 같은 내용을 넣습니다(여러 번 실행해도 안전, 그 뒤 여행지 빌드). 색·모양을 바꿀 때는 이 파일을 고치고 다시 실행할 것. 아래 기본 토큰은 그 밑바탕입니다.

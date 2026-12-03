@@ -1,5 +1,5 @@
 /* 공유 메모: 같은 공유 코드를 입력한 기기끼리 사이트 전체 메모를 함께 봄
-   - 저장소: Firebase Firestore(프로젝트 honeymoon-9f88a) REST API. rooms/{공유 코드} 문서 하나에 모든 메모를 notes.<키> = {text, at, by(마지막 수정자: 이 기기에서 정한 이름 또는 기기·브라우저)}로 저장
+   - 저장소: Firebase Firestore(프로젝트 honeymoon-9f88a) REST API. rooms/{공유 코드} 문서 하나에 모든 메모를 notes.<키> = {text, at, title(메모 자리 이름), by(마지막 수정자: 이 기기에서 정한 이름 또는 기기·브라우저)}로 저장
      (보안 규칙: 문서 id가 20자 이상일 때만 읽기·쓰기, 목록 조회·삭제 금지 → 코드를 아는 사람만 접근)
    - 공유 코드는 저장소에 넣지 않고 기기마다 처음 한 번 입력 → localStorage에 기억
    - 페이지는 <div data-memo="키" data-memo-title="제목"></div> 자리만 그리면 이 스크립트가 메모 칸으로 채움(#panel-in 변경 감시)
@@ -46,7 +46,7 @@
       const f = doc.fields?.notes?.mapValue?.fields || {};
       for (const [k, v] of Object.entries(f)) {
         const x = v.mapValue?.fields || {};
-        const remote = { text: x.text?.stringValue ?? '', at: +(x.at?.integerValue ?? 0), by: x.by?.stringValue || '' };
+        const remote = { text: x.text?.stringValue ?? '', at: +(x.at?.integerValue ?? 0), by: x.by?.stringValue || '', title: x.title?.stringValue || '' };
         if (pending[k]) continue; // 이 기기에서 고친 게 아직 안 올라감 → 내 것 우선
         if (!notes[k] || remote.at > notes[k].at) notes[k] = remote;
       }
@@ -61,7 +61,7 @@
     if (!code) return;
     for (const [k, n] of Object.entries({ ...pending })) {
       try {
-        const body = { fields: { notes: { mapValue: { fields: { [k]: { mapValue: { fields: { text: { stringValue: n.text }, at: { integerValue: String(n.at) }, by: { stringValue: n.by || '' } } } } } } } } };
+        const body = { fields: { notes: { mapValue: { fields: { [k]: { mapValue: { fields: { text: { stringValue: n.text }, at: { integerValue: String(n.at) }, by: { stringValue: n.by || '' }, title: { stringValue: n.title || '' } } } } } } } } };
         const r = await fetch(`${url()}?updateMask.fieldPaths=notes.${k}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
         if (!r.ok) throw new Error(r.status);
         if (pending[k] && pending[k].at === n.at) delete pending[k]; // 올리는 사이 또 고쳤으면 남겨 둠
@@ -83,17 +83,18 @@
 .memo-st.off { color: var(--warn, #b25a12); }
 .memo textarea {
   width: 100%; min-height: 84px; resize: vertical; field-sizing: content; max-height: 60vh;
-  font: inherit; font-size: .92rem; line-height: 1.6; color: var(--ink); background: var(--bg);
+  font: inherit; font-size: 16px; line-height: 1.6; color: var(--ink); background: var(--bg);
   border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px;
 }
 .memo textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
 .memo form { display: flex; gap: 6px; flex-wrap: wrap; }
-.memo input { flex: 1 1 160px; min-width: 0; min-height: 38px; font: inherit; font-size: .9rem; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 4px 10px; }
+.memo input { flex: 1 1 160px; min-width: 0; min-height: 38px; font: inherit; font-size: 16px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 4px 10px; }
 .memo button { min-height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: .85rem; cursor: pointer; }
 .memo button.pri { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
 .memo .memo-foot { display: flex; justify-content: flex-end; gap: 6px; }
 .memo .memo-foot button { min-height: 28px; padding: 0 10px; font-size: .74rem; color: var(--muted); }
-.memo p { margin: 0; font-size: .82rem; color: var(--muted); }`;
+.memo p { margin: 0; font-size: .82rem; color: var(--muted); }
+.memo.memo-flash { box-shadow: 0 0 0 3px var(--accent); transition: box-shadow .4s; }`;
   document.head.appendChild(style);
 
   // 메모 칸 하나를 그림 (공유 코드가 없으면 코드 입력 칸)
@@ -122,7 +123,7 @@
     ta.dataset.key = key;
     ta.value = notes[key]?.text || '';
     ta.addEventListener('input', () => {
-      notes[key] = pending[key] = { text: ta.value, at: Date.now(), by: me() };
+      notes[key] = pending[key] = { text: ta.value, at: Date.now(), by: me(), title: title.replace(/ 메모$/, '') };
       saveLocal();
       box.querySelector('.memo-st').textContent = '저장 중…';
       clearTimeout(saveTimer);
@@ -158,7 +159,26 @@
       if (ta && document.activeElement !== ta && !pending[ta.dataset.key]) ta.value = notes[ta.dataset.key]?.text || '';
       status(box);
     });
+    // 메인 목록 카드: <div data-memo-sum="여행지키"> → "메모 3개 · 최근 12/4 00:47 · 동일" (내용 있는 여행지·관광지 메모만 셈)
+    document.querySelectorAll('[data-memo-sum]').forEach(el => {
+      const t = el.dataset.memoSum;
+      const list = code ? Object.entries(notes).filter(([k, n]) => (k === 'trip_' + t || k.startsWith('place_' + t + '_')) && n.text.trim()).map(([, n]) => n) : [];
+      const last = list.reduce((a, n) => (!a || n.at > a.at ? n : a), null);
+      el.textContent = list.length ? `메모 ${list.length}개 · 최근 ${fmt(last.at)}${last.by ? ` · ${last.by}` : ''}` : '';
+    });
+    notify();
   }
+  // 다른 스크립트(메인 메뉴의 메모 모아보기)용: 메모 목록·공유 코드 입력·변경 알림
+  const listeners = [];
+  window.HoneyMemo = {
+    hasCode: () => !!code,
+    notes: () => notes,
+    setCode: v => setCode(v),
+    minCode: MIN_CODE,
+    onUpdate: fn => listeners.push(fn),
+    refresh: () => pull(),
+  };
+  const notify = () => listeners.forEach(fn => { try { fn(); } catch {} });
   function setCode(v) {
     code = v;
     if (v) ls.set('code', v); else ls.del('code');
@@ -166,6 +186,32 @@
     document.querySelectorAll('[data-memo]').forEach(b => { delete b.dataset.memoReady; });
     render();
     pull();
+  }
+
+  // 메모 모아보기에서 넘어온 주소(#memo=키): 해당 화면을 열고 메모 칸으로 스크롤·강조
+  //  - trip_<폴더>: 전체 일정 화면 · place_<폴더>_<관광지>: 그 관광지 화면
+  //  - 관광지가 이 페이지에 없으면(뉴욕↔LA 경유 버전) 경유지 선택의 다른 페이지로 한 번만 넘김
+  function goToMemo() {
+    const m = location.hash.match(/^#memo=([A-Za-z0-9_]+)(&tried)?$/);
+    if (!m || typeof showView !== 'function') return;
+    const key = m[1];
+    history.replaceState(null, '', location.pathname + location.search);
+    if (key.startsWith('place_')) {
+      const id = typeof P === 'object' ? Object.keys(P).find(i => key.endsWith('_' + fieldKey(i))) : null;
+      if (!id) {
+        const other = [...document.querySelectorAll('#via option')].find(o => !o.selected);
+        if (other && !m[2]) location.replace(other.value + '#memo=' + key + '&tried');
+        return;
+      }
+      selectPlace(id);
+    } else showView('all', true);
+    setTimeout(() => {
+      const box = [...document.querySelectorAll('[data-memo]')].find(b => fieldKey(b.dataset.memo) === key);
+      if (!box) return;
+      box.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      box.classList.add('memo-flash');
+      setTimeout(() => box.classList.remove('memo-flash'), 2200);
+    }, 450);
   }
 
   // 패널이 다시 그려지면 새 메모 자리를 채움
@@ -176,7 +222,8 @@
   }).observe(document.body, { childList: true, subtree: true });
   render();
   pull();
-  setInterval(() => { if (document.visibilityState === 'visible' && document.querySelector('[data-memo]')) pull(); }, POLL_MS);
+  goToMemo();
+  setInterval(() => { if (document.visibilityState === 'visible' && document.querySelector('[data-memo],[data-memo-sum]')) pull(); }, POLL_MS);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') pull(); });
   addEventListener('online', () => { online = true; push(); pull(); });
 })();

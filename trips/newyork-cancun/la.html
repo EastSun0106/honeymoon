@@ -885,6 +885,8 @@ const STAY_TIERS = RESORTS.map(r => {
   const usd = r.perNight * 6 / 2;
   return { label: `칸쿤 올인클루시브 6박 · ${r.tier} ${r.name} (2인 US$${r.perNight.toLocaleString()} / 박, 1인분)`, text: `US$${usd.toLocaleString()} ≈ ${Math.round(usd * FX_KRW.USD / 1e4)}만 원`, man: Math.round(usd * FX_KRW.USD / 1e4), tier: r.tier };
 });
+// 예산 계산기(루트 budget.js) 기본값: 1인 · 만 원 (경유 도시 경비 + 칸쿤 리조트)
+const BUDGET = { air: AIR_KRW, rows: [...COSTS.filter(r => r[2]).map(([label, , man]) => ({ label, man })), ...STAY_TIERS.map(t => ({ label: t.label, man: t.man }))] };
 
 
 /* ───────────────── 유틸 ───────────────── */
@@ -1351,7 +1353,8 @@ function renderCost() {
       ${STAY_TIERS.map(t => `<tr class="sum"><td>${esc(t.tier)} 리조트 · 현지 경비 합계 (항공권 제외)</td><td class="num">약 ${local + t.man}만 원</td></tr>
       <tr class="sum"><td>${esc(t.tier)} 리조트 · 항공권 포함 총액</td><td class="num">약 ${local + t.man + AIR_KRW[0]}–${local + t.man + AIR_KRW[1]}만 원</td></tr>
       <tr class="sum"><td><b>${esc(t.tier)} 리조트 · 2인 합산 (항공권 포함)</b></td><td class="num"><b>약 ${((local + t.man + AIR_KRW[0]) * 2).toLocaleString()}–${((local + t.man + AIR_KRW[1]) * 2).toLocaleString()}만 원</b></td></tr>`).join('')}</tbody></table></div>
-    <p class="s" style="font-size:.8rem;color:var(--muted);margin:6px 0 0">원화는 ${FX_NOTE} 환산: US$1 = ${FX_KRW.USD.toLocaleString()}원, MX$1 = ${FX_KRW.MXN}원. 공개 요금을 바탕으로 한 대략적인 예상치이며 2027년 요금은 달라질 수 있습니다. 항공권은 출발 3–5개월 전 다구간으로 검색하세요. 칸쿤 리조트 요금에 식사·음료가 포함돼 칸쿤 식비는 리조트 밖 점심·간식만 잡았습니다. 리조트 요금은 2026년 말 예약 사이트에 나온 요금으로 추정한 3월 성수기 예상치입니다.</p></div>`);
+    <p class="s" style="font-size:.8rem;color:var(--muted);margin:6px 0 0">원화는 ${FX_NOTE} 환산: US$1 = ${FX_KRW.USD.toLocaleString()}원, MX$1 = ${FX_KRW.MXN}원. 공개 요금을 바탕으로 한 대략적인 예상치이며 2027년 요금은 달라질 수 있습니다. 항공권은 출발 3–5개월 전 다구간으로 검색하세요. 칸쿤 리조트 요금에 식사·음료가 포함돼 칸쿤 식비는 리조트 밖 점심·간식만 잡았습니다. 리조트 요금은 2026년 말 예약 사이트에 나온 요금으로 추정한 3월 성수기 예상치입니다.</p></div>
+    <div data-budget="newyork_cancun_${esc(TRIP.city)}"></div>`);
 }
 
 function renderCheck() {
@@ -1494,7 +1497,7 @@ map.whenReady(() => setTimeout(applyMap, 0));
    페이지가 열릴 때·홈 화면 앱이 다시 앞으로 나올 때 version.json을 캐시 없이 확인해, 번호가 다르면 새로고침할지 묻는 창을 띄웁니다.
    [나중에]로 닫아도 최신 버전으로 바꿀 때까지 열 때마다 다시 띄웁니다. */
 {
-  const APP_VERSION = '20261204-005131';
+  const APP_VERSION = '20261204-020020';
   const VERSION_URL = '../../version.json';
   let lastCheck = 0;
   async function checkVersion() {
@@ -1531,6 +1534,7 @@ map.whenReady(() => setTimeout(applyMap, 0));
 }
 </script>
 <!-- 공유 메모 (루트 memo.js, v는 배포 번호로 캐시 갱신) -->
-<script src="../../memo.js?v=20261204-005131"></script>
+<script src="../../memo.js?v=20261204-020020"></script>
+<script src="../../budget.js?v=20261204-020020"></script>
 
 </html>

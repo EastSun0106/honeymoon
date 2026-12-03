@@ -844,6 +844,8 @@ const COSTS = [
   ['식비 (하루 약 10만 원 × 11일)', '110만 원', 110],
 ];
 const AIR_KRW = [195, 265]; // 4구간 다구간 항공권 만 원 범위 (운임 미확인: 국제선 150–220 + 구간 약 45 예상)
+// 예산 계산기(루트 budget.js) 기본값: 1인 · 만 원
+const BUDGET = { air: AIR_KRW, rows: COSTS.filter(r => r[2]).map(([label, , man]) => ({ label, man })) };
 
 /* ───────────────── 유틸 ───────────────── */
 const $ = s => document.querySelector(s);
@@ -1298,7 +1300,8 @@ function renderCost() {
       <tr class="sum"><td>현지 경비 합계 (항공권 제외)</td><td class="num">약 ${local}만 원</td></tr>
       <tr class="sum"><td>항공권 포함 총액</td><td class="num">약 ${local + AIR_KRW[0]}–${local + AIR_KRW[1]}만 원</td></tr>
       <tr class="sum"><td><b>2인 합산 (항공권 포함)</b></td><td class="num"><b>약 ${(local + AIR_KRW[0]) * 2}–${(local + AIR_KRW[1]) * 2}만 원</b></td></tr></tbody></table></div>
-    <p class="s" style="font-size:.8rem;color:var(--muted);margin:6px 0 0">원화는 ${FX_NOTE} 환산: A$1 = ${FX_KRW.AUD}원, NZ$1 = ${FX_KRW.NZD}원. 공개 요금을 바탕으로 한 대략적인 예상치이며 2027년 요금은 달라질 수 있습니다. 항공권은 출발 3–5개월 전 다구간으로 검색하세요.</p></div>`);
+    <p class="s" style="font-size:.8rem;color:var(--muted);margin:6px 0 0">원화는 ${FX_NOTE} 환산: A$1 = ${FX_KRW.AUD}원, NZ$1 = ${FX_KRW.NZD}원. 공개 요금을 바탕으로 한 대략적인 예상치이며 2027년 요금은 달라질 수 있습니다. 항공권은 출발 3–5개월 전 다구간으로 검색하세요.</p></div>
+    <div data-budget="sydney_newzealand"></div>`);
 }
 
 function renderCheck() {
@@ -1426,7 +1429,7 @@ map.whenReady(() => setTimeout(applyMap, 0));
    페이지가 열릴 때·홈 화면 앱이 다시 앞으로 나올 때 version.json을 캐시 없이 확인해, 번호가 다르면 새로고침할지 묻는 창을 띄웁니다.
    [나중에]로 닫아도 최신 버전으로 바꿀 때까지 열 때마다 다시 띄웁니다. */
 {
-  const APP_VERSION = '20261204-005131';
+  const APP_VERSION = '20261204-020020';
   const VERSION_URL = '../../version.json';
   let lastCheck = 0;
   async function checkVersion() {
@@ -1463,6 +1466,7 @@ map.whenReady(() => setTimeout(applyMap, 0));
 }
 </script>
 <!-- 공유 메모 (루트 memo.js, v는 배포 번호로 캐시 갱신) -->
-<script src="../../memo.js?v=20261204-005131"></script>
+<script src="../../memo.js?v=20261204-020020"></script>
+<script src="../../budget.js?v=20261204-020020"></script>
 
 </html>
