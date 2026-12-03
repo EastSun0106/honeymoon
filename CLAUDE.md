@@ -57,6 +57,15 @@ honeymoon/
 - 헤더의 `← 신혼여행지 목록` 링크는 `../../index.html`로 메인에 돌아갑니다. 폴더 깊이를 바꾸면 이 경로도 고칠 것.
 - 사진 경로(`img/spots/...`)는 이 폴더 기준 상대 경로입니다.
 
+## 공유 메모 (`memo.js`)
+
+- 둘이 함께 보는 메모. 루트 `memo.js` 하나를 각 여행지 페이지 끝에서 `<script src="../../memo.js?v=배포번호">`로 불러옵니다(`stamp-version.js`가 v를 갱신).
+- 저장소는 Firebase Firestore(프로젝트 `honeymoon-9f88a`) REST API. 공유 코드 하나 = 문서 `rooms/{코드}` 하나에 사이트 전체 메모를 `notes.<키>` = {text, at, by}로 저장합니다. by는 마지막 수정자(기기에서 [내 이름]으로 정한 이름, 없으면 "아이폰 Safari"처럼 기기·브라우저). IP는 쓰지 않습니다. 보안 규칙은 Firebase 콘솔에 있고(문서 id 20자 이상일 때만 get·create·update, 목록·삭제 금지), API 키는 쓰지 않습니다.
+- **공유 코드는 저장소·문서·커밋에 절대 적지 말 것** (공개 저장소). 기기마다 메모 칸에서 한 번 입력하면 localStorage(`honeymoon:memo:code`)에 기억합니다.
+- 페이지는 `<div data-memo="키" data-memo-title="제목"></div>` 자리만 그리면 memo.js가 채웁니다. 키: 여행지 메모 `trip_<폴더>`, 관광지 메모 `place_<폴더>_<관광지id>` (영문·숫자·_만, 하이픈은 _로). 뉴욕·LA 경유 버전은 같은 폴더라 메모를 공유합니다.
+- 다른 기기 변경은 20초마다·앱이 다시 앞으로 나올 때 가져오고, 쓰는 중인 칸은 덮어쓰지 않습니다. 오프라인이면 기기에 임시 저장 후 재전송.
+- 아티팩트에 게시할 때 `memo.js`도 함께 올릴 것.
+
 ## 디자인 ("루트 보드" + 선셋 로즈 테마)
 
 - **현재 테마는 "선셋 로즈"**: 크림 바탕, 로즈 포인트(`--accent`), 명조 제목(Noto Serif KR), 국가 색은 피치·라군·핑크. 원본은 `tools/theme-rose.css`이고, `node tools/apply-theme.js`가 메인 `index.html`과 각 여행지 `index.src.html`의 `<style>` 끝(`/* THEME:START */`~`/* THEME:END */`)에 같은 내용을 넣습니다(여러 번 실행해도 안전, 그 뒤 여행지 빌드). 색·모양을 바꿀 때는 이 파일을 고치고 다시 실행할 것. 아래 기본 토큰은 그 밑바탕입니다.
@@ -66,7 +75,7 @@ honeymoon/
 
 ## 배포
 
-**배포 순서 (반드시 지킬 것)**: 수정 → 빌드 → ① claude.ai 아티팩트(테스트 페이지)에 자동 게시 → 사용자에게 링크와 변경 내용을 보고하고 컨펌 대기 → ② 사용자가 컨펌하면 `deploy.ps1`로 GitHub Pages(실서비스)에 배포. 컨펌 없이 GitHub에 푸시하지 말 것.
+**배포 순서 (반드시 지킬 것)**: 수정 → 빌드 → ① claude.ai 아티팩트(테스트 페이지)에 자동 게시 → 사용자에게 링크와 변경 내용을 보고하고 컨펌 대기 → ② 사용자가 컨펌하면 `deploy.ps1`로 GitHub Pages(실서비스)에 배포. 컨펌 없이 GitHub에 푸시하지 말 것. 사용자가 **"전체배포"** 라고 하면 컨펌을 받은 것으로 보고 아티팩트와 GitHub에 같은 배포 번호로 함께 배포합니다(deploy.ps1 실행 → 그 결과 파일로 아티팩트 게시).
 
 - **일반 웹 주소 (GitHub Pages, 실서비스)**: https://eastsun0106.github.io/honeymoon/ — 저장소 https://github.com/EastSun0106/honeymoon (공개, `main` 브랜치 루트를 그대로 서비스).
   - 이 폴더는 홈 디렉터리 저장소와 별개인 독립 git 저장소입니다(`core.autocrlf=false`).

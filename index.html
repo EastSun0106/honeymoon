@@ -48,13 +48,13 @@ a { color: inherit; }
 .trips { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
 .trips > li { min-width: 0; }
 .trip {
-  display: grid; grid-template-columns: 56px 200px minmax(0, 1fr) 24px; gap: 20px; align-items: center;
+  display: grid; grid-template-columns: 64px 200px minmax(0, 1fr) 24px; gap: 20px; align-items: center;
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px 16px 16px;
   text-decoration: none; transition: border-color .2s, box-shadow .2s, transform .2s;
 }
 .trip:hover { border-color: var(--accent); box-shadow: var(--shadow); transform: translateY(-1px); }
 .letter {
-  width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center;
+  width: 64px; height: 64px; border-radius: 14px; display: grid; place-items: center;
   background: var(--accent-bg); color: var(--accent); font: 700 .7rem var(--f-body); letter-spacing: .04em; line-height: 1.1; text-align: center;
 }
 .letter b { display: block; font: 700 1.5rem var(--f-mono); }
@@ -100,8 +100,8 @@ a { color: inherit; }
 @media (max-width: 720px) {
   .wrap { padding-top: 28px; gap: 20px; }
   .head h1 { font-size: 1.5rem; }
-  .trip { grid-template-columns: 44px minmax(0, 1fr) 20px; gap: 12px 14px; padding: 14px; }
-  .letter { width: 44px; height: 44px; border-radius: 12px; font-size: .62rem; }
+  .trip { grid-template-columns: 52px minmax(0, 1fr) 20px; gap: 12px 14px; padding: 14px; }
+  .letter { width: 52px; height: 52px; border-radius: 12px; font-size: .62rem; }
   .letter b { font-size: 1.2rem; }
   .cover { grid-column: 1 / -1; grid-row: 1; }
   .cover img, .cover-ph { width: 100%; }
@@ -186,7 +186,6 @@ body:has(> .wrap) { background-image: radial-gradient(1200px 500px at 85% -10%, 
     <span class="count" id="count"></span>
   </header>
   <ol class="trips" id="trips" aria-label="여행지 목록"></ol>
-  <p class="note">다른 후보지는 정리되는 대로 이 목록에 추가됩니다.</p>
 </main>
 
 <script>
@@ -290,7 +289,7 @@ renderTrips();
    페이지가 열릴 때·홈 화면 앱이 다시 앞으로 나올 때 version.json을 캐시 없이 확인해, 번호가 다르면 새로고침할지 묻는 창을 띄웁니다.
    [나중에]로 닫아도 최신 버전으로 바꿀 때까지 열 때마다 다시 띄웁니다. */
 {
-  const APP_VERSION = '20261204-001330';
+  const APP_VERSION = '20261204-004807';
   const VERSION_URL = 'version.json';
   let lastCheck = 0;
   async function checkVersion() {

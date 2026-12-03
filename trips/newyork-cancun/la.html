@@ -529,7 +529,7 @@ body:has(> .wrap) { background-image: radial-gradient(1200px 500px at 85% -10%, 
 <header class="top">
   <div class="top-title">
     <div class="top-links">
-      <a class="home-link" href="../../index.html">← 신혼여행지 목록</a>
+      <a class="home-link" href="../../index.html">← 목록</a>
       <!-- 경유 도시 선택: 바꾸면 그 경유지 페이지(index.html / la.html)로 바꿔 열림 -->
       <label class="via"><span>경유지</span><select id="via" autocomplete="off" aria-label="경유지 선택"><option value="index.html">뉴욕 경유</option><option value="la.html" selected>LA 경유</option></select></label>
     </div>
@@ -1233,6 +1233,7 @@ function renderAll() {
     <div class="eyebrow">2027년 3월 · 8박 10일 · 2개국 2개 지역 8곳</div>
     <h2>${esc(TRIP.allTitle)}</h2>
     <p class="lead">${esc(TRIP.allLead)} 칸쿤에서는 중간 등급 성인 전용 올인클루시브 리조트 시크릿 더 바인에 6박 머물며 이슬라 무헤레스 반나절, 치첸이트사, 툴룸·플라야 델 카르멘을 다녀오고, 하루는 이동 없이 리조트에서 쉽니다.</p>
+    <div data-memo="trip_newyork_cancun" data-memo-title="여행지 메모"></div>
     ${routeBoard()}
     ${flightCard()}
     <div class="alert stop"><strong>3월에 꼭 알아둘 것</strong><span>${esc(TRIP.allAlert)} 왼쪽 <b>3월 확인</b> 버튼에서 전체 목록을 볼 수 있어요.</span></div>
@@ -1296,6 +1297,7 @@ function renderPlace(id) {
     ${gallery(placeShots(id), p.name)}
     <p class="lead">${esc(p.desc)}</p>
     <div class="alert ${p.warn.lv}"><strong>${LV[p.warn.lv]} · ${esc(p.warn.t)}</strong>${esc(p.warn.d)}</div>
+    <div data-memo="place_newyork_cancun_${id}" data-memo-title="${esc(p.name)} 메모"></div>
     <div><h3>유명한 것</h3><ul class="bul">${p.famous.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
     <div><h3>즐길거리</h3><ul class="bul">${p.enjoy.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
     ${id === 'hotelzone' ? resortCard() : ''}
@@ -1492,7 +1494,7 @@ map.whenReady(() => setTimeout(applyMap, 0));
    페이지가 열릴 때·홈 화면 앱이 다시 앞으로 나올 때 version.json을 캐시 없이 확인해, 번호가 다르면 새로고침할지 묻는 창을 띄웁니다.
    [나중에]로 닫아도 최신 버전으로 바꿀 때까지 열 때마다 다시 띄웁니다. */
 {
-  const APP_VERSION = '20261204-001330';
+  const APP_VERSION = '20261204-004807';
   const VERSION_URL = '../../version.json';
   let lastCheck = 0;
   async function checkVersion() {
@@ -1528,5 +1530,7 @@ map.whenReady(() => setTimeout(applyMap, 0));
   addEventListener('pageshow', e => { if (e.persisted) checkVersion(); });
 }
 </script>
+<!-- 공유 메모 (루트 memo.js, v는 배포 번호로 캐시 갱신) -->
+<script src="../../memo.js?v=20261204-004807"></script>
 
 </html>

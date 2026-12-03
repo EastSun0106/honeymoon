@@ -526,7 +526,7 @@ body:has(> .wrap) { background-image: radial-gradient(1200px 500px at 85% -10%, 
 
 <header class="top">
   <div class="top-title">
-    <a class="home-link" href="../../index.html">← 신혼여행지 목록</a>
+    <a class="home-link" href="../../index.html">← 목록</a>
     <h1>동유럽 허니문 9박 11일</h1>
     <div class="meta">
       <span class="mono">2027.03.15 (월) – 03.25 (목)</span>
@@ -1137,6 +1137,7 @@ function renderAll() {
     <div class="eyebrow">2027년 3월 · 9박 11일 · 3개국 6개 도시</div>
     <h2>프라하로 들어가 부다페스트에서 나오는 한 방향 동선</h2>
     <p class="lead">되돌아가는 구간 없이 북서쪽에서 남동쪽으로 내려옵니다. 샤프베르크 열차가 주말에만 다니는 3월 사정에 맞춰, 잘츠카머구트 일정이 토요일(3/20)에 오도록 짰습니다.</p>
+    <div data-memo="trip_eastern_europe" data-memo-title="여행지 메모"></div>
     ${routeBoard()}
     ${flightCard()}
     <div class="alert stop"><strong>3월에 꼭 알아둘 것</strong><span>샤프베르크반은 중간역(1,364m)까지만, 체스키크룸로프 성 내부는 4월부터 엽니다. 왼쪽 <b>3월 운영</b> 버튼에서 전체 목록을 볼 수 있어요.</span></div>
@@ -1190,6 +1191,7 @@ function renderPlace(id) {
     ${gallery(placeShots(id), p.name)}
     <p class="lead">${esc(p.desc)}</p>
     <div class="alert ${p.warn.lv}"><strong>${LV[p.warn.lv]} · ${esc(p.warn.t)}</strong>${esc(p.warn.d)}</div>
+    <div data-memo="place_eastern_europe_${id}" data-memo-title="${esc(p.name)} 메모"></div>
     <div><h3>유명한 것</h3><ul class="bul">${p.famous.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
     <div><h3>즐길거리</h3><ul class="bul">${p.enjoy.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
     <div><h3>경비 (1인 · 예상)</h3><dl class="kv">${p.cost.map(([k, v]) => `<dt>${esc(k)}</dt><dd class="mono">${esc(v)}${krwTag(v)}</dd>`).join('')}</dl></div>
@@ -1373,7 +1375,7 @@ map.whenReady(() => setTimeout(applyMap, 0));
    페이지가 열릴 때·홈 화면 앱이 다시 앞으로 나올 때 version.json을 캐시 없이 확인해, 번호가 다르면 새로고침할지 묻는 창을 띄웁니다.
    [나중에]로 닫아도 최신 버전으로 바꿀 때까지 열 때마다 다시 띄웁니다. */
 {
-  const APP_VERSION = '20261204-001330';
+  const APP_VERSION = '20261204-004807';
   const VERSION_URL = '../../version.json';
   let lastCheck = 0;
   async function checkVersion() {
@@ -1409,5 +1411,7 @@ map.whenReady(() => setTimeout(applyMap, 0));
   addEventListener('pageshow', e => { if (e.persisted) checkVersion(); });
 }
 </script>
+<!-- 공유 메모 (루트 memo.js, v는 배포 번호로 캐시 갱신) -->
+<script src="../../memo.js?v=20261204-004807"></script>
 
 </html>
