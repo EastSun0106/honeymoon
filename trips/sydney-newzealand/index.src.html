@@ -583,12 +583,12 @@ const REGION = /*REGION*/null;
 // 스팟별 사진: Wikimedia Commons 커뮤니티 평가(추천·우수 사진) → 검색 순위 순 (조회수 API는 요청 제한으로 받지 못해 0)
 const SPOT_PHOTOS = /*CREDITS*/{};
 </script>
+<!-- 환율 자동 갱신 (루트 fx.js, 본문 스크립트보다 먼저) -->
+<script src="../../fx.js?v=dev"></script>
 <script>
 /* ───────────────── 데이터 ───────────────── */
-// 원화 환산 환율 (원 / 1단위): 2026-12-02 매매기준율 = 환율우대 100%(최고우대)로 바꿀 때의 환율
-// EUR·AUD 하나은행, NZD 우리은행 12/2 고시. CZK·HUF는 원화 고시값이 없어 12/2 유로 고시(1,441원) ÷ ECB 기준환율(12/1: 24.357 CZK, 368.55 HUF)
-const FX_KRW = { EUR: 1441.00, AUD: 878.54, NZD: 719.74, CZK: 59.16, HUF: 3.91 };
-const FX_NOTE = '2026.12.02 매매기준율(환율우대 100% 기준)';
+// 원화 환산 환율 (원 / 1단위): 루트 fx.js가 매일 자동 갱신(HoneyFX.rates, 같은 객체가 바뀜). 문구는 HoneyFX.note()
+const FX_KRW = HoneyFX.rates;
 // 항공편 (비어 있으면 항공편 카드를 숨김). plus: 도착이 다음 날이면 1
 const FLIGHT_PLAN = [
   { date: '3/15 (월)', kind: 'IN', from: '인천 ICN', to: '시드니 SYD', dep: '20:00', arr: '08:20', plus: 1, dur: '10시간 20분', carrier: '대한항공', note: '기내 1박 · 시드니는 한국보다 2시간 빠름' },
@@ -611,9 +611,9 @@ const TRIP = {
 
 // 국가·지역 (뉴질랜드는 동선상 남섬·북섬을 나눠 별도 지역으로 다룸)
 const COUNTRIES = {
-  AU: { name: '호주', en: 'AUSTRALIA', pin: [-33.62, 150.82], bounds: [[-33.95, 150.25], [-33.68, 151.3]], money: '호주 달러(AUD) · A$1 ≈ 878.54원', nights: '3박 (시드니)' },
-  SI: { name: '남섬', en: 'SOUTH ISLAND', pin: [-44.35, 169.55], bounds: [[-45.5, 167.6], [-43.65, 170.6]], money: '뉴질랜드 달러(NZD) · NZ$1 ≈ 719.74원', nights: '4박 (퀸스타운 2 · 테카포 2)' },
-  NI: { name: '북섬', en: 'NORTH ISLAND', pin: [-37.35, 175.25], bounds: [[-37.95, 174.7], [-36.75, 175.75]], money: '뉴질랜드 달러(NZD) · NZ$1 ≈ 719.74원', nights: '3박 (오클랜드)' },
+  AU: { name: '호주', en: 'AUSTRALIA', pin: [-33.62, 150.82], bounds: [[-33.95, 150.25], [-33.68, 151.3]], get money() { return `호주 달러(AUD) · A$1 ≈ ${HoneyFX.won('AUD')}`; }, nights: '3박 (시드니)' },
+  SI: { name: '남섬', en: 'SOUTH ISLAND', pin: [-44.35, 169.55], bounds: [[-45.5, 167.6], [-43.65, 170.6]], get money() { return `뉴질랜드 달러(NZD) · NZ$1 ≈ ${HoneyFX.won('NZD')}`; }, nights: '4박 (퀸스타운 2 · 테카포 2)' },
+  NI: { name: '북섬', en: 'NORTH ISLAND', pin: [-37.35, 175.25], bounds: [[-37.95, 174.7], [-36.75, 175.75]], get money() { return `뉴질랜드 달러(NZD) · NZ$1 ≈ ${HoneyFX.won('NZD')}`; }, nights: '3박 (오클랜드)' },
 };
 
 // 관광지 = 상세 핀
@@ -829,18 +829,20 @@ const INOUT = [
   ['퀸스타운 IN 또는 OUT', '인천 직항 없음 (경유 필수)', '환승이 늘어 비추천'],
 ];
 
-// 1인 예상 경비 (2인 여행, 숙박·렌터카는 1인분). 세 번째 값은 합계용 만 원 단위
+// 1인 예상 경비 (2인 여행, 숙박·렌터카는 1인분). 세 번째 값은 합계용 통화별 금액(MAN = 이미 만 원) → 그때 환율로 만 원 환산
 const COSTS = [
   ['항공권 4구간 다구간 (ICN→SYD · SYD→ZQN · CHC→AKL · AKL→ICN, 예상)', '195–265만 원', null],
-  ['숙박 10박 (2인 1실 1인분)', 'A$450 + NZ$1,050 ≈ 115만 원', 115],
-  ['렌터카 3일 (편도 반납 수수료 포함, 1인분)', 'NZ$300 ≈ 22만 원', 22],
-  ['투어·입장료 (밀포드·별 관측·호비튼·곤돌라·스카이 타워·시닉 월드·오페라하우스·와이헤케 페리)', 'A$114 + NZ$1,000 ≈ 82만 원', 82],
-  ['현지 교통 (오팔 카드·공항철도·페리·연료)', 'A$80 + NZ$150 ≈ 18만 원', 18],
-  ['식비 (하루 약 10만 원 × 11일)', '110만 원', 110],
+  ['숙박 10박 (2인 1실 1인분)', 'A$450 + NZ$1,050', { AUD: 450, NZD: 1050 }],
+  ['렌터카 3일 (편도 반납 수수료 포함, 1인분)', 'NZ$300', { NZD: 300 }],
+  ['투어·입장료 (밀포드·별 관측·호비튼·곤돌라·스카이 타워·시닉 월드·오페라하우스·와이헤케 페리)', 'A$114 + NZ$1,000', { AUD: 114, NZD: 1000 }],
+  ['현지 교통 (오팔 카드·공항철도·페리·연료)', 'A$80 + NZ$150', { AUD: 80, NZD: 150 }],
+  ['식비 (하루 약 10만 원 × 11일)', '110만 원', { MAN: 110 }],
 ];
+const costMan = r => r[2] ? HoneyFX.man(r[2]) : 0; // 행 → 만 원
+const costText = r => String(r[1]).includes('원') ? r[1] : `${r[1]} ≈ ${costMan(r)}만 원`; // 외화 행은 원화 환산을 붙여 보여 줌
 const AIR_KRW = [195, 265]; // 4구간 다구간 항공권 만 원 범위 (운임 미확인: 국제선 150–220 + 구간 약 45 예상)
 // 예산 계산기(루트 budget.js) 기본값: 1인 · 만 원
-const BUDGET = { air: AIR_KRW, rows: COSTS.filter(r => r[2]).map(([label, , man]) => ({ label, man })) };
+const BUDGET = { air: AIR_KRW, get rows() { return COSTS.filter(r => r[2]).map(r => ({ label: r[0], man: costMan(r) })); } };
 
 /* ───────────────── 유틸 ───────────────── */
 const $ = s => document.querySelector(s);
@@ -1280,7 +1282,7 @@ function bindGallery() {
 }
 
 function renderCost() {
-  const local = COSTS.reduce((a, r) => a + (r[2] || 0), 0); // 만 원
+  const local = COSTS.reduce((a, r) => a + costMan(r), 0); // 만 원
   setPanel(`
     <div class="eyebrow">IN–OUT 최적화 · 1인 예상 경비</div>
     <h2>왜 시드니 IN, 오클랜드 OUT인가</h2>
@@ -1291,11 +1293,11 @@ function renderCost() {
       <thead><tr><th>구간</th><th>수단 · 시간</th><th class="num">1인</th></tr></thead>
       <tbody>${LEGS.map(l => `<tr><td>${P[l.from].name} → ${P[l.to].name}</td><td>${esc(l.mode)}<span class="sub">${esc(l.time)}</span></td><td class="num cost">${esc(l.cost)}${krwTag(l.cost)}</td></tr>`).join('')}</tbody></table></div></div>
     <div><h3>1인 총경비 (2인 여행 기준)</h3><div class="tbl-wrap"><table>
-      <tbody>${COSTS.map(([k, v]) => `<tr><td>${esc(k)}</td><td class="num cost">${esc(v)}${krwTag(v)}</td></tr>`).join('')}
+      <tbody>${COSTS.map(r => `<tr><td>${esc(r[0])}</td><td class="num cost">${esc(costText(r))}</td></tr>`).join('')}
       <tr class="sum"><td>현지 경비 합계 (항공권 제외)</td><td class="num">약 ${local}만 원</td></tr>
       <tr class="sum"><td>항공권 포함 총액</td><td class="num">약 ${local + AIR_KRW[0]}–${local + AIR_KRW[1]}만 원</td></tr>
       <tr class="sum"><td><b>2인 합산 (항공권 포함)</b></td><td class="num"><b>약 ${(local + AIR_KRW[0]) * 2}–${(local + AIR_KRW[1]) * 2}만 원</b></td></tr></tbody></table></div>
-    <p class="s" style="font-size:.8rem;color:var(--muted);margin:6px 0 0">원화는 ${FX_NOTE} 환산: A$1 = ${FX_KRW.AUD}원, NZ$1 = ${FX_KRW.NZD}원. 공개 요금을 바탕으로 한 대략적인 예상치이며 2027년 요금은 달라질 수 있습니다. 항공권은 출발 3–5개월 전 다구간으로 검색하세요.</p></div>
+    <p class="s" style="font-size:.8rem;color:var(--muted);margin:6px 0 0">원화 환산: A$1 = ${HoneyFX.won('AUD')}, NZ$1 = ${HoneyFX.won('NZD')} · 환율 <span data-fx-note>${esc(HoneyFX.note())}</span>. 공개 요금을 바탕으로 한 대략적인 예상치이며 2027년 요금은 달라질 수 있습니다. 항공권은 출발 3–5개월 전 다구간으로 검색하세요.</p></div>
     <div data-budget="sydney_newzealand"></div>`);
 }
 
@@ -1310,9 +1312,26 @@ function renderCheck() {
     <div><h3>출처</h3><ul class="bul" style="font-size:.82rem">${SOURCES.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul></div>`);
 }
 
+/* ───────────────── 환율 자동 갱신 ───────────────── */
+// 새 환율이 들어오면 지금 보는 화면을 다시 그림(스크롤 위치 유지, 지도는 그대로).
+// 메모·계산기에 입력 중이면 끊지 않도록 환율 문구만 바꾸고, 다음 화면 이동 때 새 값으로 그려짐
+HoneyFX.onUpdate(() => {
+  const a = document.activeElement;
+  if (a && panel.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) {
+    document.querySelectorAll('[data-fx-note]').forEach(el => { el.textContent = HoneyFX.note(); });
+    return;
+  }
+  const box = $('#panel'), top = box.scrollTop, s = state;
+  if (s.view === 'spot') renderSpot(s.place, s.spot);
+  else if (s.view === 'place') renderPlace(s.place);
+  else if (s.view === 'country') renderCountry(s.country);
+  else ({ all: renderAll, cost: renderCost, check: renderCheck })[s.view]?.();
+  box.scrollTop = top;
+});
+
 /* ───────────────── 총정리 텍스트 ───────────────── */
 function summaryText() {
-  const local = COSTS.reduce((a, r) => a + (r[2] || 0), 0); // 만 원
+  const local = COSTS.reduce((a, r) => a + costMan(r), 0); // 만 원
   const lines = [], L = { push: s => lines.push(s), join: j => lines.join(j) };
   L.push(`■ ${TRIP.title} (${TRIP.dates})`);
   L.push(`동선: ${TRIP.route}`);
@@ -1341,8 +1360,8 @@ function summaryText() {
   });
   L.push('');
   L.push('■ 1인 예상 경비 (2인 여행)');
-  COSTS.forEach(([k, v]) => L.push(`- ${k}: ${v}${krwText(v)}`));
-  L.push(`- 현지 경비 합계 약 ${local}만 원 (A$1=${FX_KRW.AUD}원, NZ$1=${FX_KRW.NZD}원, ${FX_NOTE}), 항공권 포함 약 ${local + AIR_KRW[0]}–${local + AIR_KRW[1]}만 원 · 2인 합산 약 ${(local + AIR_KRW[0]) * 2}–${(local + AIR_KRW[1]) * 2}만 원`);
+  COSTS.forEach(r => L.push(`- ${r[0]}: ${costText(r)}`));
+  L.push(`- 현지 경비 합계 약 ${local}만 원 (A$1=${HoneyFX.won('AUD')}, NZ$1=${HoneyFX.won('NZD')}, 환율 ${HoneyFX.note()}), 항공권 포함 약 ${local + AIR_KRW[0]}–${local + AIR_KRW[1]}만 원 · 2인 합산 약 ${(local + AIR_KRW[0]) * 2}–${(local + AIR_KRW[1]) * 2}만 원`);
   L.push('');
   L.push('■ 3월 15–26일 확인 사항');
   CHECKS.forEach(c => L.push(`- [${LV[c.lv]}] ${c.t}: ${c.d}`));

@@ -45,7 +45,7 @@ honeymoon/
 ## 메인 목록 (`index.html`)
 
 - 인라인 스크립트의 `TRIPS` 배열이 목록 데이터입니다. 화면에는 2인 총경비 상한(경유지 버전이 여럿이면 가장 비싼 버전) 내림차순으로 정렬해 보여 주고, 그 순서대로 "여행지 A, B, C…" 라벨이 자동으로 붙습니다(`maxTotal`, `letterOf`). 머리 제목은 "Honeymoon List".
-- 새 여행지 추가 순서: `trips/<새 폴더>/`에 페이지 만들기 → `TRIPS`에 `href`, `title`, `dates`, `route`, `inout`, `countries`(code·name·nights), `cover`(사진·작가·라이선스·출처), `total`(2인 합산 총경비, 만 원·항공 포함 — 여행지 페이지 경비 표의 "2인 합산" 값과 같게) 항목 추가. 페이지 경비를 바꾸면 `total`도 함께 고칠 것. 국가 색 칩·막대는 국가 코드별 CSS(`.chip.CZ`, `.bar i.CZ` 등)를 쓰므로, 새 국가 코드는 CSS에도 추가할 것.
+- 새 여행지 추가 순서: `trips/<새 폴더>/`에 페이지 만들기 → `TRIPS`에 `href`, `title`, `dates`, `route`, `inout`, `countries`(code·name·nights), `cover`(사진·작가·라이선스·출처), `total`(2인 총경비 계산 재료: `air` 1인 항공권 [최소, 최대] 만 원 + `rows` 1인 경비 행별 통화 금액 — 여행지 페이지 COSTS와 같은 행 구분. `range`는 그때 환율로 자동 계산해 페이지 경비 표의 "2인 합산"과 같아짐) 항목 추가. 페이지 경비를 바꾸면 `total`도 함께 고칠 것. 국가 색 칩·막대는 국가 코드별 CSS(`.chip.CZ`, `.bar i.CZ` 등)를 쓰므로, 새 국가 코드는 CSS에도 추가할 것.
 - 데이터 문자열은 모두 `escapeHtml()`로 이스케이프한 뒤 삽입합니다.
 
 ## 여행지 페이지 (`trips/eastern-europe/index.src.html`)
@@ -66,6 +66,15 @@ honeymoon/
 - 다른 기기 변경은 20초마다·앱이 다시 앞으로 나올 때 가져오고, 쓰는 중인 칸은 덮어쓰지 않습니다. 오프라인이면 기기에 임시 저장 후 재전송.
 - 아티팩트에 게시할 때 `memo.js`도 함께 올릴 것.
 
+## 환율 자동 갱신 (`fx.js`)
+
+- 루트 `fx.js`가 모든 페이지의 환율(원 / 외화 1단위: USD·EUR·AUD·NZD·CZK·HUF·MXN)을 관리합니다. **페이지 본문 스크립트보다 먼저** `<script src="…/fx.js?v=배포번호">`로 불러올 것(여행지는 `../../fx.js`). 빠지면 페이지 전체가 멈춥니다.
+- 무료 API open.er-api.com(하루 1번 갱신, 미국 달러 기준 교차 계산)에서 받아 기기에 저장(`honeymoon:fx`)하고 다음 갱신 시각이 지나면 다시 받음. 실패하면 jsDelivr currency-api → 저장값 → fx.js 안의 기본값(2026.12.02 은행 매매기준율) 순.
+- 페이지는 `const FX_KRW = HoneyFX.rates`(같은 객체가 바뀜)를 쓰고, 경비는 통화별 금액으로 적어 `HoneyFX.man({ USD: 350, MAN: 54 })`(MAN = 이미 만 원)로 만 원 환산합니다. 그래서 경비 행 세 번째 값은 `{ AUD: 450, NZD: 1050 }` 같은 객체(동유럽은 유로 숫자). 통화 문구(`money` getter)·`BUDGET.rows`(getter)·칸쿤 리조트(`stayTiers()`)는 늘 그때 값.
+- 갱신 시각 표시: `HoneyFX.note()`(경비 표 아래, "2026.12.03 09:02(한국 시간) 국제 시세 · 매일 자동 갱신"), `HoneyFX.short()`(메인 머리말·비교표, "환율 12/3 09:02 기준 자동 반영"). `data-fx-note`(짧은 문구는 `="short"`) 자리는 표시만 바뀔 때 fx.js가 직접 고칩니다.
+- 새 환율이 들어오면 `HoneyFX.onUpdate`로 여행지 페이지는 지금 화면을 다시 그리고(메모·계산기 입력 중이면 문구만), 메인은 총경비·순서를 다시 계산합니다.
+- 아티팩트에 게시할 때 `fx.js`도 함께 올릴 것.
+
 ## 예산 계산기 (`budget.js`) · 후보지 비교표 · 메모 요약
 
 - **예산 계산기**: 루트 `budget.js`를 각 여행지 페이지 끝에서 불러오고(`?v=` 배포 번호), 경비·동선 화면의 `<div data-budget="키">` 자리를 채웁니다. 기본값은 각 페이지의 `const BUDGET = { air: [최소, 최대], rows: [{label, man}] }`(1인 · 만 원, COSTS에서 만듦 — 동유럽은 유로를 원화로 환산, 뉴욕·칸쿤은 STAY_TIERS 포함). 경비를 고치면 BUDGET도 맞는지 확인. 바꾼 값은 기기별 localStorage(`honeymoon:budget:<키>`).
@@ -73,7 +82,7 @@ honeymoon/
 - **메인 메뉴**: 오른쪽 위 ☰ 버튼(`#menu-btn`) → 오른쪽 세로 메뉴(`#drawer`) → 항목을 누르면 팝업(`#mpop`, 모바일은 아래 시트). 항목: 후보지 한눈에 비교(`renderCompare`), 메모 모아보기(`renderMemos`: memo.js의 `window.HoneyMemo`로 여행지별·최근순 목록, 공유 코드가 없으면 입력 칸). 새 항목은 `data-pop` 버튼 + `openPop` 분기로 추가.
 - **메모 바로가기**: 여행지 페이지 주소에 `#memo=키`를 붙이면 memo.js가 그 화면(전체 일정 또는 관광지)을 열고 메모 칸으로 스크롤·강조합니다. 이 페이지에 없는 관광지면(뉴욕↔LA) 경유지 선택의 다른 페이지로 한 번 넘깁니다. 메모에는 자리 이름(title)도 저장해 목록에 표시합니다.
 - **메모 요약**: 메인도 `memo.js`를 불러와 카드의 `<div data-memo-sum="여행지키">`에 "메모 n개 · 최근 시각 · 수정자"를 표시(공유 코드를 넣은 기기에서만).
-- 아티팩트에 게시할 때 `memo.js`, `budget.js`도 함께 올릴 것.
+- 아티팩트에 게시할 때 `memo.js`, `budget.js`, `fx.js`도 함께 올릴 것.
 
 ## 디자인 ("루트 보드" + 선셋 로즈 테마)
 

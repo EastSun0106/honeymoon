@@ -298,11 +298,15 @@ body:has(> .wrap) { background-image: radial-gradient(1200px 500px at 85% -10%, 
   </div>
 </div>
 
+<!-- 환율 자동 갱신 (fx.js, 본문 스크립트보다 먼저) — 총경비를 그때 환율로 계산 -->
+<script src="fx.js?v=20261204-022017"></script>
 <script>
 /* 여행지 목록 데이터: 새 여행지는 trips/<폴더>/ 아래에 페이지를 만들고 여기에 한 항목을 추가하면
    순서대로 "여행지 A, B, C…"로 표시됩니다. 모든 경로는 정적 호스팅을 위해 상대 경로로 작성합니다. */
 const TRIPS = [
-  // total: 2인 합산 총경비(만 원, 항공 포함) — 각 여행지 페이지의 경비 표와 같은 값으로 맞출 것 (경유지 버전이 여럿이면 버전마다 한 줄)
+  // total: 2인 합산 총경비 계산 재료 (경유지 버전이 여럿이면 버전마다 한 줄). range(만 원, 항공 포함)는 그때 환율로 자동 계산
+  //   air: 1인 항공권 [최소, 최대] 만 원, rows: 1인 경비 행별 통화 금액(MAN = 이미 만 원) — 각 여행지 페이지의 COSTS(+칸쿤 리조트)와 같은 값·같은 행 구분으로 맞출 것
+  //   (행마다 만 원으로 반올림해 더하므로 페이지 경비 표의 "2인 합산"과 정확히 같아짐)
   {
     href: 'trips/sydney-newzealand/index.html',
     title: '시드니 & 뉴질랜드 10박 12일',
@@ -315,7 +319,7 @@ const TRIPS = [
       { code: 'NI', name: '뉴질랜드 북섬', nights: 3 },
     ],
     regionCount: 2, // 국가 수 (남섬·북섬은 한 나라)
-    total: [{ label: '2인 총경비', range: [1084, 1224] }],
+    total: [{ label: '2인 총경비', air: [195, 265], rows: [{ AUD: 450, NZD: 1050 }, { NZD: 300 }, { AUD: 114, NZD: 1000 }, { AUD: 80, NZD: 150 }, { MAN: 110 }] }],
     compare: {
       flight: '인천→시드니 직항 10시간 20분 · 오클랜드→인천 직항 11시간 55분 (현지 국내선 2회)',
       weather: '시드니 25° / 19° 늦여름 · 퀸스타운 19° / 8° 초가을 · 오클랜드 23° / 16°',
@@ -341,7 +345,10 @@ const TRIPS = [
       { code: 'US', name: '뉴욕', nights: 2 },
       { code: 'MX', name: '칸쿤', nights: 6 },
     ],
-    total: [{ label: '뉴욕 경유 2인 총경비', range: [1368, 1528] }, { label: 'LA 경유 2인 총경비', range: [1222, 1402] }],
+    total: [ // 마지막 행 US$1,560 = 칸쿤 리조트 6박 1인분 (2인 US$520 / 박 × 6 ÷ 2)
+      { label: '뉴욕 경유 2인 총경비', air: [250, 330], rows: [{ USD: 350 }, { USD: 500 }, { USD: 170 }, { MAN: 54 }, { USD: 250 }, { USD: 1560 }] },
+      { label: 'LA 경유 2인 총경비', air: [210, 300], rows: [{ USD: 280 }, { USD: 330 }, { USD: 190 }, { MAN: 51 }, { USD: 250 }, { USD: 1560 }] },
+    ],
     compare: {
       flight: '인천→뉴욕 약 14시간 (LA 경유는 약 11시간) · 칸쿤→인천 약 22시간 (미국 경유, 직항 없음)',
       weather: '뉴욕 10° / 0° 쌀쌀 (LA 20° / 10°) · 칸쿤 29° / 21° 건기 여름',
@@ -368,7 +375,7 @@ const TRIPS = [
       { code: 'AT', name: '오스트리아', nights: 5 },
       { code: 'HU', name: '헝가리', nights: 1 },
     ],
-    total: [{ label: '2인 총경비', range: [748, 848] }],
+    total: [{ label: '2인 총경비', air: [150, 200], rows: [{ EUR: 1555 }] }], // 유로 경비 합계 €1,555를 한 번에 환산(페이지와 같음)
     compare: {
       flight: '인천→프라하 직항 약 13시간 30분 · 부다페스트→인천 약 12시간 (직항·경유는 예약 시 확인)',
       weather: '프라하 9° / 0° · 비엔나 11° / 2° · 부다페스트 12° / 3° (초봄, 쌀쌀)',
@@ -392,10 +399,18 @@ const won = ([a, b]) => `약 ${a.toLocaleString('ko-KR')}–${b.toLocaleString('
 const letterOf = i => String.fromCharCode(65 + i); // 0 → A, 1 → B …
 // 목록 순서: 2인 총경비 내림차순 (경유지 버전이 여럿이면 가장 비싼 버전의 상한 기준, 총경비 없는 여행지는 맨 뒤)
 const maxTotal = t => Math.max(-1, ...(t.total || []).map(x => x.range[1]));
-TRIPS.sort((a, b) => maxTotal(b) - maxTotal(a));
+// 2인 총경비 = (1인 경비 행별 만 원 합 + 항공권) × 2, 환율이 바뀌면 다시 계산하고 다시 정렬
+function computeTotals() {
+  TRIPS.forEach(t => (t.total || []).forEach(x => {
+    const local = x.rows.reduce((a, r) => a + HoneyFX.man(r), 0);
+    x.range = x.air.map(a => (local + a) * 2);
+  }));
+  TRIPS.sort((a, b) => maxTotal(b) - maxTotal(a));
+}
+computeTotals();
 
 function renderTrips() {
-  document.getElementById('count').textContent = `후보 ${TRIPS.length}곳`;
+  document.getElementById('count').innerHTML = `후보 ${TRIPS.length}곳 · <span data-fx-note="short">${escapeHtml(HoneyFX.short())}</span>`;
   document.getElementById('trips').innerHTML = TRIPS.map((t, i) => {
     const nights = t.countries.reduce((a, c) => a + c.nights, 0);
     return `<li>
@@ -435,12 +450,22 @@ function renderCompare() {
     ['장점', t => `<ul>${t.compare.pros.map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul>`],
     ['아쉬운 점', t => `<ul>${t.compare.cons.map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul>`],
   ];
-  return `<p class="sub">날씨는 3월 평년 기준 대략값(낮 최고 / 밤 최저), 경비는 각 페이지 경비 표의 예상치입니다.</p>
+  return `<p class="sub">날씨는 3월 평년 기준 대략값(낮 최고 / 밤 최저), 경비는 각 페이지 경비 표의 예상치입니다(<span data-fx-note="short">${escapeHtml(HoneyFX.short())}</span>).</p>
   <div class="cmp-wrap"><table class="cmp">
     <thead><tr><th scope="col"><span class="sr-only">항목</span></th>${list.map(t => `<th scope="col"><a href="${escapeHtml(t.href)}"><b>${letterOf(TRIPS.indexOf(t))}</b>${escapeHtml(t.title)}</a></th>`).join('')}</tr></thead>
     <tbody>${rows.map(([h, f]) => `<tr><th scope="row">${h}</th>${list.map(t => `<td>${f(t)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 renderTrips();
+
+// 새 환율이 들어오면 총경비·순서를 다시 계산해 목록을 다시 그림 (메모 요약은 그대로 옮겨 붙임, 열린 비교 팝업도 새로)
+HoneyFX.onUpdate(() => {
+  const sums = {};
+  document.querySelectorAll('[data-memo-sum]').forEach(el => { sums[el.dataset.memoSum] = el.innerHTML; });
+  computeTotals();
+  renderTrips();
+  document.querySelectorAll('[data-memo-sum]').forEach(el => { if (sums[el.dataset.memoSum] != null) el.innerHTML = sums[el.dataset.memoSum]; });
+  if (popKind === 'compare') popBody.innerHTML = renderCompare();
+});
 
 /* ───── 메뉴(오른쪽 서랍)와 팝업 ───── */
 const fmtAt = t => { const d = new Date(+t); return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
@@ -540,7 +565,7 @@ addEventListener('load', () => {
    페이지가 열릴 때·홈 화면 앱이 다시 앞으로 나올 때 version.json을 캐시 없이 확인해, 번호가 다르면 새로고침할지 묻는 창을 띄웁니다.
    [나중에]로 닫아도 최신 버전으로 바꿀 때까지 열 때마다 다시 띄웁니다. */
 {
-  const APP_VERSION = '20261204-020020';
+  const APP_VERSION = '20261204-022017';
   const VERSION_URL = 'version.json';
   let lastCheck = 0;
   async function checkVersion() {
@@ -577,6 +602,6 @@ addEventListener('load', () => {
 }
 </script>
 <!-- 공유 메모 요약 (루트 memo.js, v는 배포 번호로 캐시 갱신) -->
-<script src="memo.js?v=20261204-020020"></script>
+<script src="memo.js?v=20261204-022017"></script>
 </body>
 </html>

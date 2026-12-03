@@ -583,19 +583,19 @@ const REGION = /*REGION*/null;
 // 스팟별 사진: Wikimedia 미디어 조회수(2025.12–2026.11) 상위 순
 const SPOT_PHOTOS = /*CREDITS*/{};
 </script>
+<!-- 환율 자동 갱신 (루트 fx.js, 본문 스크립트보다 먼저) -->
+<script src="../../fx.js?v=dev"></script>
 <script>
 /* ───────────────── 데이터 ───────────────── */
-// 원화 환산 환율 (원 / 1단위): 2026-12-02 매매기준율 = 환율우대 100%(최고우대)로 바꿀 때의 환율
-// EUR·AUD 하나은행, NZD 우리은행 12/2 고시. CZK·HUF는 원화 고시값이 없어 12/2 유로 고시(1,441원) ÷ ECB 기준환율(12/1: 24.357 CZK, 368.55 HUF)
-const FX_KRW = { EUR: 1441.00, AUD: 878.54, NZD: 719.74, CZK: 59.16, HUF: 3.91 };
-const FX_NOTE = '2026.12.02 매매기준율(환율우대 100% 기준)';
+// 원화 환산 환율 (원 / 1단위): 루트 fx.js가 매일 자동 갱신(HoneyFX.rates, 같은 객체가 바뀜). 문구는 HoneyFX.note()
+const FX_KRW = HoneyFX.rates;
 // 항공편 (비어 있으면 항공편 카드를 숨김). plus: 도착이 다음 날이면 1
 const FLIGHT_PLAN = [];
 const FLIGHT_NOTE = '';
 const COUNTRIES = {
-  CZ: { name: '체코', en: 'CZECHIA', pin: [49.75, 15.6], bounds: [[48.55, 13.9], [50.35, 14.85]], money: '코루나(CZK) · 1€ ≈ 25 CZK · 1 CZK ≈ 59.16원', nights: '3박 (프라하 2 · 체스키크룸로프 1)' },
-  AT: { name: '오스트리아', en: 'AUSTRIA', pin: [47.25, 14.9], bounds: [[47.45, 12.85], [48.4, 16.55]], money: '유로(EUR) · 1€ ≈ 1,441원', nights: '5박 (할슈타트 1 · 잘츠부르크 2 · 비엔나 2)' },
-  HU: { name: '헝가리', en: 'HUNGARY', pin: [46.95, 19.9], bounds: [[47.46, 18.98], [47.55, 19.11]], money: '포린트(HUF) · 1€ ≈ 400 HUF · 100 HUF ≈ 391원', nights: '1박 (부다페스트)' },
+  CZ: { name: '체코', en: 'CZECHIA', pin: [49.75, 15.6], bounds: [[48.55, 13.9], [50.35, 14.85]], get money() { return `코루나(CZK) · 1€ ≈ ${Math.round(FX_KRW.EUR / FX_KRW.CZK)} CZK · 1 CZK ≈ ${HoneyFX.won('CZK')}`; }, nights: '3박 (프라하 2 · 체스키크룸로프 1)' },
+  AT: { name: '오스트리아', en: 'AUSTRIA', pin: [47.25, 14.9], bounds: [[47.45, 12.85], [48.4, 16.55]], get money() { return `유로(EUR) · 1€ ≈ ${HoneyFX.won('EUR')}`; }, nights: '5박 (할슈타트 1 · 잘츠부르크 2 · 비엔나 2)' },
+  HU: { name: '헝가리', en: 'HUNGARY', pin: [46.95, 19.9], bounds: [[47.46, 18.98], [47.55, 19.11]], get money() { return `포린트(HUF) · 1€ ≈ ${Math.round(FX_KRW.EUR / FX_KRW.HUF)} HUF · 100 HUF ≈ ${HoneyFX.won('HUF', 100)}`; }, nights: '1박 (부다페스트)' },
 };
 
 // 반드시 포함할 8곳 = 상세 핀
@@ -781,9 +781,9 @@ const COSTS = [
   ['입장료 (프라하성·소금광산·요새·쇤브룬·벨베데레·국회의사당·온천·크루즈)', '€240', 240],
   ['식비 (하루 €45 × 10일)', '€450', 450],
 ];
-const EUR_KRW = FX_KRW.EUR; // 경비 합계 원화 환산
-// 예산 계산기(루트 budget.js) 기본값: 1인 · 만 원 (유로 항목은 원화로 환산, 항공권은 경비 표의 150–200만 원)
-const BUDGET = { air: [150, 200], rows: COSTS.filter(r => r[2]).map(([label, , eur]) => ({ label, man: Math.round(eur * EUR_KRW / 1e4) })) };
+const eurMan = eur => HoneyFX.man({ EUR: eur }); // 유로 → 만 원 (그때 환율)
+// 예산 계산기(루트 budget.js) 기본값: 1인 · 만 원 (유로 항목은 그때 환율로 환산, 항공권은 경비 표의 150–200만 원)
+const BUDGET = { air: [150, 200], get rows() { return COSTS.filter(r => r[2]).map(([label, , eur]) => ({ label, man: eurMan(eur) })); } };
 
 /* ───────────────── 유틸 ───────────────── */
 const $ = s => document.querySelector(s);
@@ -1241,10 +1241,10 @@ function renderCost() {
       <tbody>${LEGS.map(l => `<tr><td>${P[l.from].name} → ${P[l.to].name}</td><td>${esc(l.mode)}<span class="sub">${esc(l.time)}</span></td><td class="num cost">${esc(l.cost)}${krwTag(l.cost)}</td></tr>`).join('')}</tbody></table></div></div>
     <div><h3>1인 총경비 (2인 여행 기준)</h3><div class="tbl-wrap"><table>
       <tbody>${COSTS.map(([k, v]) => `<tr><td>${esc(k)}</td><td class="num cost">${esc(v)}${krwTag(v)}</td></tr>`).join('')}
-      <tr class="sum"><td>현지 경비 합계</td><td class="num">€${eur.toLocaleString()} ≈ ${Math.round(eur * EUR_KRW / 10000)}만 원</td></tr>
-      <tr class="sum"><td>항공 포함 총액</td><td class="num">약 ${Math.round(eur * EUR_KRW / 10000) + 150}–${Math.round(eur * EUR_KRW / 10000) + 200}만 원</td></tr>
-      <tr class="sum"><td><b>2인 합산 (항공 포함)</b></td><td class="num"><b>약 ${(Math.round(eur * EUR_KRW / 10000) + 150) * 2}–${(Math.round(eur * EUR_KRW / 10000) + 200) * 2}만 원</b></td></tr></tbody></table></div>
-    <p class="s" style="font-size:.8rem;color:var(--muted);margin:6px 0 0">원화는 ${FX_NOTE} 환산: 1€ = ${EUR_KRW.toLocaleString()}원, 1 CZK = ${FX_KRW.CZK}원, 1 HUF = ${FX_KRW.HUF}원 (CZK·HUF는 12/2 유로 고시를 ECB 기준환율로 교차 계산). 2025–2026년 공개 요금 기준 예상치이며 2027년 요금은 달라질 수 있습니다. 항공권은 출발 3–5개월 전 다구간 검색을 권장합니다.</p></div>
+      <tr class="sum"><td>현지 경비 합계</td><td class="num">€${eur.toLocaleString()} ≈ ${eurMan(eur)}만 원</td></tr>
+      <tr class="sum"><td>항공 포함 총액</td><td class="num">약 ${eurMan(eur) + 150}–${eurMan(eur) + 200}만 원</td></tr>
+      <tr class="sum"><td><b>2인 합산 (항공 포함)</b></td><td class="num"><b>약 ${(eurMan(eur) + 150) * 2}–${(eurMan(eur) + 200) * 2}만 원</b></td></tr></tbody></table></div>
+    <p class="s" style="font-size:.8rem;color:var(--muted);margin:6px 0 0">원화 환산: 1€ = ${HoneyFX.won('EUR')}, 1 CZK = ${HoneyFX.won('CZK')}, 1 HUF = ${HoneyFX.won('HUF')} · 환율 <span data-fx-note>${esc(HoneyFX.note())}</span>. 2025–2026년 공개 요금 기준 예상치이며 2027년 요금은 달라질 수 있습니다. 항공권은 출발 3–5개월 전 다구간 검색을 권장합니다.</p></div>
     <div data-budget="eastern_europe"></div>`);
 }
 
@@ -1258,6 +1258,23 @@ function renderCheck() {
       <div class="alert ${c.lv}"><strong>${LV[c.lv]}${c.place ? ` · <button class="linkish" data-place="${c.place}" style="font-size:inherit">${P[c.place].name}</button>` : ''}</strong><b>${esc(c.t)}</b>${esc(c.d)}</div>`).join('')}</div>
     <div><h3>출처</h3><ul class="bul" style="font-size:.82rem">${SOURCES.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul></div>`);
 }
+
+/* ───────────────── 환율 자동 갱신 ───────────────── */
+// 새 환율이 들어오면 지금 보는 화면을 다시 그림(스크롤 위치 유지, 지도는 그대로).
+// 메모·계산기에 입력 중이면 끊지 않도록 환율 문구만 바꾸고, 다음 화면 이동 때 새 값으로 그려짐
+HoneyFX.onUpdate(() => {
+  const a = document.activeElement;
+  if (a && panel.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) {
+    document.querySelectorAll('[data-fx-note]').forEach(el => { el.textContent = HoneyFX.note(); });
+    return;
+  }
+  const box = $('#panel'), top = box.scrollTop, s = state;
+  if (s.view === 'spot') renderSpot(s.place, s.spot);
+  else if (s.view === 'place') renderPlace(s.place);
+  else if (s.view === 'country') renderCountry(s.country);
+  else ({ all: renderAll, cost: renderCost, check: renderCheck })[s.view]?.();
+  box.scrollTop = top;
+});
 
 /* ───────────────── 총정리 텍스트 ───────────────── */
 function summaryText() {
@@ -1291,7 +1308,7 @@ function summaryText() {
   L.push('');
   L.push('■ 1인 예상 경비 (2인 여행)');
   COSTS.forEach(([k, v]) => L.push(`- ${k}: ${v}${krwText(v)}`));
-  L.push(`- 현지 경비 합계 €${eur} ≈ ${Math.round(eur * EUR_KRW / 10000)}만 원 (1€=${EUR_KRW}원, ${FX_NOTE}), 항공 포함 약 ${Math.round(eur * EUR_KRW / 10000) + 150}–${Math.round(eur * EUR_KRW / 10000) + 200}만 원 · 2인 합산 약 ${(Math.round(eur * EUR_KRW / 10000) + 150) * 2}–${(Math.round(eur * EUR_KRW / 10000) + 200) * 2}만 원`);
+  L.push(`- 현지 경비 합계 €${eur} ≈ ${eurMan(eur)}만 원 (1€=${HoneyFX.won('EUR')}, 환율 ${HoneyFX.note()}), 항공 포함 약 ${eurMan(eur) + 150}–${eurMan(eur) + 200}만 원 · 2인 합산 약 ${(eurMan(eur) + 150) * 2}–${(eurMan(eur) + 200) * 2}만 원`);
   L.push('');
   L.push('■ 3월 15–25일 운영 체크');
   CHECKS.forEach(c => L.push(`- [${LV[c.lv]}] ${c.t}: ${c.d}`));
