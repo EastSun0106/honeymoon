@@ -106,6 +106,17 @@ a { color: inherit; }
   .cover img, .cover-ph { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* 새 버전 알림 창 (tools/update-check.snippet.html) */
+#upd {
+  position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 5000;
+  width: min(360px, calc(100% - 32px)); display: grid; gap: 2px; padding: 14px 16px;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); font-size: .9rem;
+}
+#upd p { margin: 0; }
+#upd div { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+#upd button { min-height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+#upd button[data-upd="reload"] { background: var(--accent); border-color: var(--accent); color: var(--accent-bg); font-weight: 700; }
 </style>
 </head>
 <body>
@@ -211,6 +222,46 @@ function renderTrips() {
   }).join('');
 }
 renderTrips();
+</script>
+<script>
+/* 새 버전 알림: 배포할 때 tools/stamp-version.js가 APP_VERSION과 version.json에 같은 배포 번호를 기록합니다.
+   페이지가 열릴 때·홈 화면 앱이 다시 앞으로 나올 때 version.json을 캐시 없이 확인해, 번호가 다르면 새로고침할지 묻는 창을 띄웁니다. */
+{
+  const APP_VERSION = '20261203-220637';
+  const VERSION_URL = 'version.json';
+  let lastCheck = 0, dismissed = '';
+  async function checkVersion() {
+    if (APP_VERSION === 'dev' || Date.now() - lastCheck < 60000) return; // 로컬 미리보기는 건너뜀, 1분에 한 번만 확인
+    lastCheck = Date.now();
+    try {
+      const res = await fetch(VERSION_URL + '?t=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) return;
+      const v = String((await res.json()).v || '');
+      if (v && v !== APP_VERSION && v !== dismissed) showUpdate(v);
+    } catch (e) { /* 오프라인 등: 조용히 넘어감 */ }
+  }
+  function showUpdate(v) {
+    if (document.getElementById('upd')) return;
+    const el = document.createElement('div');
+    el.id = 'upd';
+    el.setAttribute('role', 'alertdialog');
+    el.setAttribute('aria-labelledby', 'upd-t');
+    el.setAttribute('aria-describedby', 'upd-d');
+    el.innerHTML = '<p id="upd-t"><b>새 버전이 배포됐어요</b></p><p id="upd-d">지금 새로고침해서 최신 내용을 볼까요?</p>'
+      + '<div><button type="button" data-upd="later">나중에</button><button type="button" data-upd="reload">새로고침</button></div>';
+    el.addEventListener('click', e => {
+      const b = e.target.closest('[data-upd]');
+      if (!b) return;
+      if (b.dataset.upd === 'reload') location.reload();
+      else { dismissed = v; el.remove(); } // 같은 버전은 다시 묻지 않음
+    });
+    document.body.appendChild(el);
+    el.querySelector('[data-upd="reload"]').focus({ preventScroll: true });
+  }
+  addEventListener('load', () => setTimeout(checkVersion, 1500));
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkVersion(); });
+  addEventListener('pageshow', e => { if (e.persisted) checkVersion(); });
+}
 </script>
 </body>
 </html>

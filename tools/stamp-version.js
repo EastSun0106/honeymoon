@@ -1,0 +1,23 @@
+// 배포 번호 기록: version.json과 배포되는 모든 페이지의 APP_VERSION을 같은 값(한국 시간 배포 시각)으로 맞춤
+// 실행: 루트에서 `node tools/stamp-version.js` (deploy.ps1이 빌드 후 자동 실행. 여행지 index.html은 빌드 결과물이라 빌드 뒤에 실행할 것)
+// `node tools/stamp-version.js keep`: 새 번호 대신 version.json의 현재 번호를 다시 기록 (빌드로 dev가 된 페이지를 되돌려 실제 변경 여부를 판단할 때)
+const fs = require('fs');
+const path = require('path');
+const root = path.join(__dirname, '..');
+
+const vf = path.join(root, 'version.json');
+const keep = process.argv[2] === 'keep';
+if (keep && !fs.existsSync(vf)) { console.log('version.json 없음 - 건너뜀'); process.exit(0); }
+const kst = new Date(Date.now() + 9 * 3600e3).toISOString(); // 2026-12-03T22:10:05.000Z 형태
+const v = keep ? JSON.parse(fs.readFileSync(vf, 'utf8')).v : kst.slice(0, 19).replace(/[-:]/g, '').replace('T', '-'); // 20261203-221005
+const pages = ['index.html', ...fs.readdirSync(path.join(root, 'trips')).map(d => `trips/${d}/index.html`)]
+  .filter(p => fs.existsSync(path.join(root, p)));
+for (const p of pages) {
+  const f = path.join(root, p);
+  const s = fs.readFileSync(f, 'utf8');
+  const out = s.replace(/const APP_VERSION = '[^']*';/, `const APP_VERSION = '${v}';`);
+  if (out === s && !s.includes(`const APP_VERSION = '${v}';`)) throw new Error('APP_VERSION 줄을 찾지 못했습니다: ' + p);
+  fs.writeFileSync(f, out);
+}
+fs.writeFileSync(path.join(root, 'version.json'), JSON.stringify({ v }) + '\n');
+console.log(`배포 번호 ${v} 기록 (${pages.length}개 페이지)`);

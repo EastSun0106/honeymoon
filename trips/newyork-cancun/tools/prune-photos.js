@@ -16,6 +16,8 @@ const DROP = {
   'downtown-4-3': '맨홀 뚜껑', 'downtown-4-4': '거리 표지판',
   'hotelzone-0-1': '아쿠말 바다거북 (다른 장소)', 'hotelzone-0-2': '아쿠말 바다거북 (다른 장소)', 'hotelzone-0-3': '아쿠말 바다거북 (다른 장소)',
   'hotelzone-0-4': '아쿠말 바다거북 (다른 장소)', 'hotelzone-0-5': '아쿠말 바다거북 (다른 장소)',
+  'hotelzone-2-2': '영화관 간판', 'hotelzone-5-2': '홀박스 섬 (다른 장소)',
+  'mujeres-1-1': '호텔 광고', 'mujeres-1-2': '크리스마스 장식', 'mujeres-1-5': '치첸이트사 (다른 장소)',
 };
 
 const p = path.join(dir, 'img/spots.json');

@@ -19,9 +19,14 @@ Get-ChildItem trips -Directory | Where-Object { Test-Path "$($_.FullName)\build.
   Pop-Location
 }
 
-# 2) 변경이 있으면 커밋 후 푸시
-git add -A
+# 2) 변경이 있으면 새 배포 번호 기록(새 버전 알림용 version.json) → 커밋 후 푸시
+#    빌드하면 페이지의 APP_VERSION이 dev로 돌아가므로, 기존 번호를 먼저 되돌린 뒤 실제 변경 여부를 판단
+node tools/stamp-version.js keep
+if ($LASTEXITCODE -ne 0) { throw '배포 번호 복원 실패' }
 if (-not (git status --porcelain)) { Write-Host '변경 없음 - 배포 생략'; exit 0 }
+node tools/stamp-version.js
+if ($LASTEXITCODE -ne 0) { throw '배포 번호 기록 실패' }
+git add -A
 git commit -m $Message
 git push origin main
 Write-Host '푸시 완료 - 1~2분 뒤 GitHub Pages에 반영됩니다.'
