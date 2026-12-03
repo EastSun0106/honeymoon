@@ -74,9 +74,13 @@ a { color: inherit; }
 .chip.AU { color: var(--cz-ink); background: var(--cz-bg); }
 .chip.SI { color: var(--at-ink); background: var(--at-bg); }
 .chip.NI { color: var(--hu-ink); background: var(--hu-bg); }
+/* 여행지 C (뉴욕·칸쿤): 미국·멕시코에 같은 팔레트의 앞 두 색 사용 */
+.chip.US { color: var(--cz-ink); background: var(--cz-bg); }
+.chip.MX { color: var(--at-ink); background: var(--at-bg); }
 .bar { display: flex; gap: 3px; height: 8px; max-width: 320px; }
 .bar i { border-radius: 4px; }
 .bar i.CZ { background: var(--cz); } .bar i.AT { background: var(--at); } .bar i.HU { background: var(--hu); }
+.bar i.US { background: var(--cz); } .bar i.MX { background: var(--at); }
 .bar i.AU { background: var(--cz); } .bar i.SI { background: var(--at); } .bar i.NI { background: var(--hu); }
 /* 대표 사진이 아직 없는 여행지 */
 .cover-ph {
@@ -88,6 +92,9 @@ a { color: inherit; }
 .credit { font-size: .7rem; color: var(--muted); }
 .credit a { color: var(--muted); }
 .note { font-size: .84rem; color: var(--muted); margin: 0; }
+/* 2인 총경비 (항공 포함, 각 여행지 페이지 경비 표의 2인 합산과 같은 값) */
+.total { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: .84rem; color: var(--muted); }
+.total b { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
 
 @media (max-width: 720px) {
   .wrap { padding-top: 28px; gap: 20px; }
@@ -116,24 +123,7 @@ a { color: inherit; }
 /* 여행지 목록 데이터: 새 여행지는 trips/<폴더>/ 아래에 페이지를 만들고 여기에 한 항목을 추가하면
    순서대로 "여행지 A, B, C…"로 표시됩니다. 모든 경로는 정적 호스팅을 위해 상대 경로로 작성합니다. */
 const TRIPS = [
-  {
-    href: 'trips/eastern-europe/index.html',
-    title: '동유럽 9박 11일',
-    dates: '2027.03.15 (월) – 03.25 (목)',
-    route: ['프라하', '체스키크룸로프', '할슈타트', '잘츠부르크', '비엔나', '부다페스트'],
-    inout: '프라하 IN · 부다페스트 OUT',
-    countries: [
-      { code: 'CZ', name: '체코', nights: 3 },
-      { code: 'AT', name: '오스트리아', nights: 5 },
-      { code: 'HU', name: '헝가리', nights: 1 },
-    ],
-    cover: {
-      file: 'trips/eastern-europe/img/prague-1.jpg',
-      alt: '프라하 구시청사 탑에서 내려다본 구시가 광장',
-      artist: 'A.Savin', license: 'FAL',
-      page: 'https://commons.wikimedia.org/wiki/File:Prague_07-2016_View_from_Old_Town_Hall_Tower_img3.jpg',
-    },
-  },
+  // total: 2인 합산 총경비(만 원, 항공 포함) — 각 여행지 페이지의 경비 표와 같은 값으로 맞출 것
   {
     href: 'trips/sydney-newzealand/index.html',
     title: '시드니 & 뉴질랜드 10박 12일',
@@ -146,6 +136,7 @@ const TRIPS = [
       { code: 'NI', name: '뉴질랜드 북섬', nights: 3 },
     ],
     regionCount: 2, // 국가 수 (남섬·북섬은 한 나라)
+    total: [{ label: '2인 총경비', range: [1084, 1224] }],
     cover: {
       file: 'trips/sydney-newzealand/img/spots/sydney-2-4.jpg',
       alt: '해 질 녘 시드니 오페라하우스와 하버브리지',
@@ -153,10 +144,48 @@ const TRIPS = [
       page: 'https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_and_Harbour_Bridge_Dusk_(3)_2019-06-21.jpg',
     },
   },
+  {
+    href: 'trips/newyork-cancun/index.html',
+    title: '뉴욕 & 칸쿤 8박 10일',
+    dates: '2027.03.15 (월) – 03.24 (수)',
+    route: ['뉴욕', '센트럴파크', '다운타운', '칸쿤 올인클루시브', '이슬라 무헤레스', '치첸이트사', '툴룸·플라야 델 카르멘'],
+    inout: '뉴욕 IN · 칸쿤 OUT',
+    countries: [
+      { code: 'US', name: '뉴욕', nights: 2 },
+      { code: 'MX', name: '칸쿤', nights: 6 },
+    ],
+    total: [{ label: '2인 총경비', range: [1368, 1528] }],
+    cover: {
+      file: 'trips/newyork-cancun/img/spots/central-1-3.jpg',
+      alt: '센트럴파크 호수 위 보우 브리지와 맨해튼 건물',
+      artist: 'Superbass', license: 'CC BY-SA 4.0',
+      page: 'https://commons.wikimedia.org/wiki/File:2024-11-19-Bow_Bridge_(Central_Park)-0644.jpg',
+    },
+  },
+  {
+    href: 'trips/eastern-europe/index.html',
+    title: '동유럽 9박 11일',
+    dates: '2027.03.15 (월) – 03.25 (목)',
+    route: ['프라하', '체스키크룸로프', '할슈타트', '잘츠부르크', '비엔나', '부다페스트'],
+    inout: '프라하 IN · 부다페스트 OUT',
+    countries: [
+      { code: 'CZ', name: '체코', nights: 3 },
+      { code: 'AT', name: '오스트리아', nights: 5 },
+      { code: 'HU', name: '헝가리', nights: 1 },
+    ],
+    total: [{ label: '2인 총경비', range: [748, 848] }],
+    cover: {
+      file: 'trips/eastern-europe/img/prague-1.jpg',
+      alt: '프라하 구시청사 탑에서 내려다본 구시가 광장',
+      artist: 'A.Savin', license: 'FAL',
+      page: 'https://commons.wikimedia.org/wiki/File:Prague_07-2016_View_from_Old_Town_Hall_Tower_img3.jpg',
+    },
+  },
 ];
 
 // 사용자·데이터 문자열은 모두 이스케이프한 뒤 삽입
 const escapeHtml = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const won = ([a, b]) => `약 ${a.toLocaleString('ko-KR')}–${b.toLocaleString('ko-KR')}만 원`;
 const letterOf = i => String.fromCharCode(65 + i); // 0 → A, 1 → B …
 
 function renderTrips() {
@@ -172,6 +201,7 @@ function renderTrips() {
           <div class="meta"><span class="mono">${escapeHtml(t.dates)}</span><span>${escapeHtml(t.inout)}</span><span>${nights}박 · ${t.regionCount || t.countries.length}개국</span></div>
           <div class="route">${t.route.map(escapeHtml).join('<span aria-hidden="true">→</span>')}</div>
           <div class="chips">${t.countries.map(c => `<span class="chip ${escapeHtml(c.code)}">${escapeHtml(c.name)} ${c.nights}박</span>`).join('')}</div>
+          ${t.total ? `<div class="total">${t.total.map(x => `<span>${escapeHtml(x.label)} <b>${won(x.range)}</b></span>`).join('')}<span>(항공 포함)</span></div>` : ''}
           <div class="bar" aria-hidden="true">${t.countries.map(c => `<i class="${escapeHtml(c.code)}" style="flex:${Number(c.nights)}"></i>`).join('')}</div>
         </div>
         <svg class="go" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>

@@ -24,6 +24,9 @@ honeymoon/
       ├─ data/region.json      호주·남섬(SI)·북섬(NI) 경계 (tools/extract-region.js로 생성)
       ├─ img/spots.json · img/spots/*.jpg          (tools/fetch-photos.js로 수집)
       └─ tools/                extract-region.js · fetch-photos.js
+   └─ newyork-cancun/          여행지 C: 뉴욕 2박 + 칸쿤 6박 (2027.03.15–24, 목록에서는 B)
+      ├─ 시드니 페이지와 같은 구성. 국가 코드 US·MX, 통화 US$·MX$
+      └─ 칸쿤 숙소는 중간 등급 올인클루시브 시크릿 더 바인 1곳(RESORTS), 숙박비는 STAY_TIERS로 합계에 더함
 ```
 
 - 여행지 B는 동유럽 페이지를 복제한 구조입니다. 국가 코드만 AU·SI·NI로 바뀌었고, 여행지에 고정되던 값(지도 범위, 큰 동선, IN/OUT 표, 총정리 머리말)은 데이터 영역의 `TRIP`, `BIG_ROUTE`, `FLIGHTS`, `INOUT`, `FX`, `AIR_KRW` 상수로 뺐습니다. 경비 합계는 원화(만 원) 기준입니다.
@@ -38,7 +41,7 @@ honeymoon/
 ## 메인 목록 (`index.html`)
 
 - 인라인 스크립트의 `TRIPS` 배열이 목록 데이터입니다. 배열 순서대로 "여행지 A, B, C…" 라벨이 자동으로 붙습니다(`letterOf`).
-- 새 여행지 추가 순서: `trips/<새 폴더>/`에 페이지 만들기 → `TRIPS`에 `href`, `title`, `dates`, `route`, `inout`, `countries`(code·name·nights), `cover`(사진·작가·라이선스·출처) 항목 추가. 국가 색 칩·막대는 국가 코드별 CSS(`.chip.CZ`, `.bar i.CZ` 등)를 쓰므로, 새 국가 코드는 CSS에도 추가할 것.
+- 새 여행지 추가 순서: `trips/<새 폴더>/`에 페이지 만들기 → `TRIPS`에 `href`, `title`, `dates`, `route`, `inout`, `countries`(code·name·nights), `cover`(사진·작가·라이선스·출처), `total`(2인 합산 총경비, 만 원·항공 포함 — 여행지 페이지 경비 표의 "2인 합산" 값과 같게) 항목 추가. 페이지 경비를 바꾸면 `total`도 함께 고칠 것. 국가 색 칩·막대는 국가 코드별 CSS(`.chip.CZ`, `.bar i.CZ` 등)를 쓰므로, 새 국가 코드는 CSS에도 추가할 것.
 - 데이터 문자열은 모두 `escapeHtml()`로 이스케이프한 뒤 삽입합니다.
 
 ## 여행지 페이지 (`trips/eastern-europe/index.src.html`)
@@ -57,11 +60,13 @@ honeymoon/
 
 ## 배포
 
-- **일반 웹 주소 (GitHub Pages)**: https://eastsun0106.github.io/honeymoon/ — 저장소 https://github.com/EastSun0106/honeymoon (공개, `main` 브랜치 루트를 그대로 서비스).
+**배포 순서 (반드시 지킬 것)**: 수정 → 빌드 → ① claude.ai 아티팩트(테스트 페이지)에 자동 게시 → 사용자에게 링크와 변경 내용을 보고하고 컨펌 대기 → ② 사용자가 컨펌하면 `deploy.ps1`로 GitHub Pages(실서비스)에 배포. 컨펌 없이 GitHub에 푸시하지 말 것.
+
+- **일반 웹 주소 (GitHub Pages, 실서비스)**: https://eastsun0106.github.io/honeymoon/ — 저장소 https://github.com/EastSun0106/honeymoon (공개, `main` 브랜치 루트를 그대로 서비스).
   - 이 폴더는 홈 디렉터리 저장소와 별개인 독립 git 저장소입니다(`core.autocrlf=false`).
   - 배포: 이 폴더에서 `powershell -ExecutionPolicy Bypass -File .\deploy.ps1 "변경 내용"` → 모든 여행지 빌드·문법 검사 → 커밋 → 푸시. Pages 반영까지 1–2분.
   - GitHub CLI는 `%LOCALAPPDATA%\Programs\gh\bin\gh.exe`(사용자 PATH 등록), 계정 `EastSun0106`로 로그인되어 있고 git 자격 증명도 gh가 처리합니다.
-- claude.ai 아티팩트(https://claude.ai/artifact/PvoB2T2owKkBqhakgMQwL2, 링크가 있는 누구나 열람)에 이 폴더 구조 그대로 배포합니다. 페이지 = 루트 `index.html`이고, 함께 올리는 파일은 `trips/<여행지>/index.html`, 그 페이지가 참조하는 `trips/<여행지>/img/spots/*.jpg`, 메인 표지 사진입니다. `index.src.html`, `build.js`, `data/`, `*.json`은 올리지 않습니다.
+- **테스트 페이지**: claude.ai 아티팩트(https://claude.ai/artifact/PvoB2T2owKkBqhakgMQwL2, 링크가 있는 누구나 열람)에 이 폴더 구조 그대로 배포합니다. 페이지 = 루트 `index.html`이고, 함께 올리는 파일은 `trips/<여행지>/index.html`, 그 페이지가 참조하는 `trips/<여행지>/img/spots/*.jpg`, 메인 표지 사진입니다. `index.src.html`, `build.js`, `data/`, `*.json`은 올리지 않습니다.
 - 게시 전에 반드시 `node build.js`로 다시 빌드할 것. 공개 링크라 게시하면 보는 사람에게 바로 반영됩니다.
 
 ## 저장소 관련 참고

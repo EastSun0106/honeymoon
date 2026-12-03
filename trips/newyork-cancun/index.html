@@ -1,0 +1,1350 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>뉴욕 & 칸쿤 허니문 지도</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="2027년 3월 15일~24일, 뉴욕 IN · 칸쿤 OUT 8박 10일 뉴욕·칸쿤 신혼여행 지도">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* 레이아웃: 왼쪽 버튼 레일 · 가운데 지도 · 오른쪽 상세 패널 (모바일은 지도 위, 패널 아래로 쌓임) */
+/* 디자인: "루트 보드" — 밝은 바탕 위 흰 카드, 국가별 컬러 상단 띠·배지, 초록 포인트 */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --ink: #18202b;
+  --muted: #52606f;
+  --line: #d3d9e0;
+  --line-soft: #e3e7ec;
+  --sea: #dde6ec;
+  --land: #ffffff;
+  --land-line: #c3ccd5;
+  --us: #f8bd9f; --us-line: #c2410c; --us-bg: #ffedd5; --us-ink: #9a3412;
+  --mx: #adc4f6; --mx-line: #1d4ed8; --mx-bg: #dbeafe; --mx-ink: #1e3a8a;
+  --accent: #1f6f5c;
+  --accent-bg: #e3f1ec;
+  --radius: 16px;
+  --warn: #b25a12;
+  --warn-bg: #fbeedd;
+  --stop: #a3312a;
+  --stop-bg: #f8e1de;
+  --ok: #2f6f45;
+  --ok-bg: #e1f0e5;
+  --shadow: 0 6px 24px rgba(27, 37, 48, .12);
+  --f-display: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --f-body: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f141a; --surface: #182029; --ink: #e6ebf0; --muted: #9aa7b4; --line: #2c3742; --line-soft: #24303a;
+    --sea: #0c1116; --land: #1a222b; --land-line: #3a4753;
+    --us: #f8bd9f; --us-line: #f0915a; --us-bg: #3a2216; --us-ink: #f5b48a;
+    --mx: #adc4f6; --mx-line: #7aa2f7; --mx-bg: #1c2a4a; --mx-ink: #a9c2fa;
+    --accent: #5cc2a6; --accent-bg: #17302a;
+    --warn: #f0a45a; --warn-bg: #3a2a17; --stop: #f08a80; --stop-bg: #3d1f1c; --ok: #7ccb94; --ok-bg: #18301f;
+    --shadow: 0 6px 24px rgba(0, 0, 0, .45);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f141a; --surface: #182029; --ink: #e6ebf0; --muted: #9aa7b4; --line: #2c3742; --line-soft: #24303a;
+  --sea: #0c1116; --land: #1a222b; --land-line: #3a4753;
+  --us: #f8bd9f; --us-line: #f0915a; --us-bg: #3a2216; --us-ink: #f5b48a;
+  --mx: #adc4f6; --mx-line: #7aa2f7; --mx-bg: #1c2a4a; --mx-ink: #a9c2fa;
+  --accent: #5cc2a6; --accent-bg: #17302a;
+  --warn: #f0a45a; --warn-bg: #3a2a17; --stop: #f08a80; --stop-bg: #3d1f1c; --ok: #7ccb94; --ok-bg: #18301f;
+  --shadow: 0 6px 24px rgba(0, 0, 0, .45);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.6; display: flex; flex-direction: column; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+button { font: inherit; color: inherit; }
+a { color: var(--mx-ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+/* 원화 병기: 본문보다 작고 흐리게, 줄바꿈 시 한 덩어리로. 표의 숫자 칸(줄바꿈 금지)에서는 아래 줄로 */
+.krw { font: 400 .72rem/1.3 var(--f-body); color: var(--muted); white-space: nowrap; margin-left: 5px; letter-spacing: 0; }
+td.num .krw { display: block; margin-left: 0; }
+/* 패널 카드가 표 내용 때문에 패널 밖으로 늘어나지 않게 (넘치는 표는 .tbl-wrap 안에서 가로 스크롤) */
+.panel-in > * { min-width: 0; }
+/* 금액 칸: 원화 병기로 길어지므로 줄바꿈 허용, 구간·항목 칸은 최소 너비 확보 */
+td.num.cost { white-space: normal; min-width: 6.5em; }
+td .sub { display: block; font: 500 .78rem var(--f-mono); color: var(--muted); }
+.tbl-wrap td:first-child { min-width: 6.5em; }
+.leaflet-tooltip .krw { margin-left: 0; font-size: .66rem; }
+
+/* ── 헤더 ── */
+.top {
+  background: var(--surface); border-bottom: 1px solid var(--line);
+  padding-block: 12px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px;
+}
+.top-title { display: grid; gap: 2px; min-width: 0; }
+.home-link { justify-self: start; font-size: .8rem; font-weight: 500; color: var(--accent); text-decoration: none; }
+.home-link:hover { text-decoration: underline; }
+.top h1 { font-family: var(--f-display); font-weight: 700; font-size: 1.45rem; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+.top .meta { color: var(--muted); font-size: .88rem; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+/* 헤더 오른쪽: 국가별 숙박 비율 진행 바 */
+.trip-bar { margin-left: auto; width: min(320px, 100%); display: grid; gap: 6px; }
+.trip-bar-head { display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted); }
+.trip-bar-head b { color: var(--ink); }
+.trip-bar-track { display: flex; gap: 3px; height: 10px; }
+.trip-bar-track i { border-radius: 5px; }
+.trip-bar-track i.US { flex: 2; background: var(--us); }
+.trip-bar-track i.MX { flex: 6; background: var(--mx); }
+.trip-bar-legend { display: flex; gap: 12px; font-size: .74rem; color: var(--muted); }
+.trip-bar-legend span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; vertical-align: 1px; }
+.trip-bar-legend .US::before { background: var(--us); }
+.trip-bar-legend .MX::before { background: var(--mx); }
+.route-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: .85rem; }
+.route-line b { font-weight: 500; }
+.route-line .arr { color: var(--muted); }
+
+/* ── 본문 3단 ── */
+.app {
+  display: grid; grid-template-columns: 76px minmax(0, 1fr) 400px;
+  flex: 1; min-height: 560px;
+}
+.rail {
+  background: var(--surface); border-right: 1px solid var(--line);
+  display: flex; flex-direction: column; gap: 6px; padding: 12px 8px;
+  padding-left: max(8px, env(safe-area-inset-left, 0px));
+}
+.rail button {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  border: 1px solid transparent; background: none; border-radius: 10px;
+  padding: 8px 2px; cursor: pointer; font-size: .74rem; color: var(--muted); line-height: 1.25;
+}
+.rail button .dot { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: .72rem; font-weight: 700; color: #fff; background: var(--ink); }
+.rail button[data-c="US"] .dot { background: var(--us); }
+.rail button[data-c="MX"] .dot { background: var(--mx); }
+.rail button .ico { width: 22px; height: 22px; }
+.rail button:hover { background: var(--bg); color: var(--ink); }
+.rail button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-bg); color: var(--ink); font-weight: 700; }
+.rail hr { width: 70%; border: 0; border-top: 1px solid var(--line); margin: 4px auto; }
+
+.map-wrap { position: relative; min-width: 0; }
+#map { position: absolute; inset: 0; background: var(--sea); }
+.legend {
+  position: absolute; left: 12px; bottom: 12px; z-index: 900;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow);
+  padding: 8px 12px; font-size: .78rem; color: var(--muted); display: grid; gap: 3px; max-width: calc(100% - 24px);
+}
+.legend i { display: inline-block; width: 26px; vertical-align: middle; margin-right: 6px; border-top: 3px dashed var(--ink); }
+.legend i.d { border-top: 3px solid var(--mx-line); }
+.legend i.w { border-top: 2px dotted var(--accent); }
+.hint {
+  position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 900;
+  background: var(--ink); color: var(--bg); font-size: .8rem; padding: 5px 12px; border-radius: 99px;
+  white-space: nowrap; pointer-events: none; transition: opacity .4s;
+}
+
+.panel { background: var(--bg); border-left: 1px solid var(--line); overflow-y: auto; min-width: 0; padding-right: env(safe-area-inset-right, 0px); }
+.panel-in { padding: 18px 20px 40px; display: grid; gap: 14px; }
+.panel h2 { font-family: var(--f-display); font-weight: 700; font-size: 1.3rem; margin: 0; line-height: 1.35; text-wrap: balance; }
+/* 소제목(h3)이 있는 패널 구획은 흰 보드 카드로 */
+.panel-in > div:has(> h3) { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+.panel h3 { font-size: .78rem; letter-spacing: .08em; color: var(--muted); margin: 0 0 6px; font-weight: 700; }
+.eyebrow { font-size: .78rem; letter-spacing: .06em; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.chip { display: inline-flex; align-items: center; gap: 4px; font-size: .74rem; padding: 1px 8px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.chip.US, .chip.MX { border-color: transparent; font-weight: 700; }
+.chip.US { color: var(--us-ink); background: var(--us-bg); }
+.chip.MX { color: var(--mx-ink); background: var(--mx-bg); }
+
+/* 국가별 루트 보드 (전체 일정 화면) */
+.board { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.col { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.col.US { border-top: 5px solid var(--us); } .col.MX { border-top: 5px solid var(--mx); }
+.col-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding: 12px 14px 10px; }
+.col-title { font-size: 1.05rem; }
+.col-sub { font-size: .76rem; color: var(--muted); }
+.col-items { list-style: none; margin: 0; padding: 0 12px 12px; display: grid; gap: 6px; }
+.col-items button {
+  width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--line-soft); border-radius: 10px; padding: 8px 10px; min-height: 44px; font-size: .9rem; font-weight: 500;
+}
+.col-items button:hover { border-color: var(--accent); }
+.col-items .num { flex: none; width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; color: #fff; font: 700 .72rem var(--f-mono); }
+.col-items .num.US { background: var(--us); } .col-items .num.MX { background: var(--mx); }
+.col-items .dd { margin-left: auto; font-size: .72rem; color: var(--muted); white-space: nowrap; }
+.col-items em { font-style: normal; font-size: .7rem; font-weight: 700; color: var(--stop); background: var(--stop-bg); padding: 0 6px; border-radius: 99px; }
+.back { justify-self: start; background: none; border: 1px solid var(--line); border-radius: 8px; padding: 3px 10px; cursor: pointer; font-size: .82rem; color: var(--muted); }
+.back:hover { color: var(--ink); }
+
+/* 항공편 카드 */
+.flights { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.flights li { border: 1px solid var(--line-soft); border-radius: 10px; padding: 10px 12px; display: grid; gap: 6px; }
+.fl-date { font-size: .78rem; color: var(--muted); display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.fl-route { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: center; }
+.fl-pt { display: grid; min-width: 0; }
+.fl-pt b { font-size: 1.15rem; line-height: 1.2; }
+.fl-pt sup { font: 700 .62rem var(--f-body); color: var(--accent); margin-left: 2px; }
+.fl-pt span { font-size: .76rem; color: var(--muted); overflow-wrap: anywhere; }
+.fl-pt.end { text-align: right; }
+.fl-mid { display: grid; justify-items: center; gap: 3px; font-size: .7rem; color: var(--muted); white-space: nowrap; }
+.fl-mid i { display: block; width: 56px; border-top: 2px dashed var(--line); }
+.fl-note { font-size: .74rem; color: var(--accent); }
+/* 이전·다음 관광지 */
+.place-nav { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.place-nav .back { min-height: 36px; }
+.place-nav .back:last-child { margin-left: auto; }
+/* PC: 긴 패널을 스크롤해도 뒤로가기 버튼이 위에 남도록 */
+@media (min-width: 821px) {
+  .panel-in > .back:first-child { position: sticky; top: 10px; z-index: 3; background: var(--surface); box-shadow: 0 2px 8px rgba(0, 0, 0, .08); }
+}
+
+/* 일정 타임라인 */
+.days { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.days li { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 12px; padding: 10px 12px; border: 1px solid var(--line-soft); border-radius: 10px; background: var(--surface); }
+.days .d { font-family: var(--f-mono); font-size: .8rem; color: var(--muted); line-height: 1.35; }
+.days .d b { display: block; font-size: 1rem; color: var(--ink); }
+.days li.US .d b { color: var(--us-ink); } .days li.MX .d b { color: var(--mx-ink); }
+.days .t { font-weight: 700; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+.days .s { font-size: .86rem; color: var(--muted); }
+.days .mv { font-size: .8rem; color: var(--accent); font-family: var(--f-mono); }
+.linkish { background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); font-weight: 700; }
+.linkish:hover { text-decoration-color: currentColor; }
+
+/* 사진 캐러셀 */
+.gallery { position: relative; }
+.shots { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 8px; border-radius: 12px; scrollbar-width: none; }
+.shots::-webkit-scrollbar { display: none; }
+.shots figure { flex: 0 0 100%; margin: 0; scroll-snap-align: start; min-width: 0; }
+.shots img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 12px; display: block; max-width: 100%; background: var(--line); }
+.shots figcaption { font-size: .7rem; color: var(--muted); margin-top: 4px; overflow-wrap: anywhere; }
+.gal-btn {
+  position: absolute; top: calc(50% - 30px); width: 34px; height: 34px; border-radius: 50%;
+  border: 0; background: rgba(0, 0, 0, .55); color: #fff; cursor: pointer; display: grid; place-items: center; font-size: 1.1rem;
+}
+.gal-btn.prev { left: 8px; } .gal-btn.next { right: 8px; }
+.gal-count { position: absolute; top: 8px; right: 8px; background: rgba(0, 0, 0, .55); color: #fff; font-size: .72rem; padding: 1px 8px; border-radius: 99px; font-family: var(--f-mono); }
+
+.lead { margin: 0; }
+.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; margin: 0; font-size: .9rem; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; }
+.bul { margin: 0; padding-left: 1.1em; display: grid; gap: 3px; font-size: .92rem; }
+.alert { border-radius: 10px; padding: 10px 12px; font-size: .88rem; display: grid; gap: 4px; }
+.alert.warn { background: var(--warn-bg); color: var(--ink); }
+.alert.stop { background: var(--stop-bg); color: var(--ink); }
+.alert.ok { background: var(--ok-bg); color: var(--ink); }
+.alert strong { font-size: .8rem; letter-spacing: .04em; }
+.alert.warn strong { color: var(--warn); } .alert.stop strong { color: var(--stop); } .alert.ok strong { color: var(--ok); }
+.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; font-size: .9rem; }
+.steps li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 10px; position: relative; padding-bottom: 10px; }
+.steps li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--accent); background: var(--surface); margin-top: 6px; z-index: 1; }
+.steps li:not(:last-child)::after { content: ""; position: absolute; left: 6px; top: 18px; bottom: -2px; border-left: 2px dotted var(--accent); }
+.steps .how { display: block; color: var(--accent); font-family: var(--f-mono); font-size: .78rem; }
+
+/* 표 */
+.tbl-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .86rem; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 500; font-size: .78rem; }
+td.num, th.num { text-align: right; font-family: var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.sum td { font-weight: 700; border-bottom: 0; }
+
+/* 모달(총정리) */
+/* 총정리 창: % 크기 순환 계산을 피하려고 화면(vw/vh) 기준으로 직접 위치·크기 지정 */
+.modal { position: fixed; inset: 0; z-index: 2000; background: rgba(10, 14, 18, .55); animation: fade .25s ease; }
+.modal-box {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: min(760px, calc(100vw - 32px)); max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px);
+  background: var(--surface); color: var(--ink); border-radius: 16px; box-shadow: var(--shadow);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.modal-body { flex: 1 1 auto; min-height: 0; }
+.modal-head { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.modal-head h2 { font-family: var(--f-display); margin: 0; font-size: 1.25rem; flex: 1; }
+.modal-head button { border: 1px solid var(--line); background: var(--bg); border-radius: 8px; padding: 5px 12px; cursor: pointer; font-size: .85rem; }
+.modal-body { overflow-y: auto; padding: 16px 18px 24px; }
+.modal-body pre { white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; font-family: var(--f-body); font-size: .92rem; line-height: 1.75; margin: 0; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sheet-up { from { transform: translateY(40%); opacity: .4; } to { transform: none; opacity: 1; } }
+.sheet-bar {
+  display: none; position: sticky; top: 0; z-index: 2; background: var(--bg); align-items: center; justify-content: space-between;
+  padding: 8px max(16px, env(safe-area-inset-right, 0px)) 6px max(16px, env(safe-area-inset-left, 0px));
+}
+.sheet-bar::before { content: ""; position: absolute; top: 6px; left: 50%; width: 40px; height: 4px; margin-left: -20px; border-radius: 4px; background: var(--line); }
+.sheet-bar button { border: 1px solid var(--line); background: var(--bg); border-radius: 8px; padding: 4px 12px; font-size: .82rem; cursor: pointer; margin-top: 8px; }
+.sheet-bar span { font-size: .76rem; color: var(--muted); margin-top: 8px; }
+
+/* ── 지도 마커 (Leaflet divIcon) ── */
+.pin-wrap { pointer-events: none; }
+.pin-wrap.on { pointer-events: auto; }
+.pin {
+  opacity: 0; transform: translateY(6px) scale(.7); transition: opacity .5s ease, transform .5s ease;
+  display: flex; flex-direction: column; align-items: center; cursor: pointer; width: 140px; margin-left: -70px;
+}
+.pin-wrap.on .pin { opacity: 1; transform: none; }
+.pin .dot {
+  width: 30px; height: 30px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+  border: 2px solid var(--surface); box-shadow: 0 2px 6px rgba(0, 0, 0, .3); display: grid; place-items: center;
+}
+.pin .dot span { transform: rotate(45deg); color: #fff; font: 700 .75rem var(--f-mono); }
+.pin .lbl {
+  margin-top: 6px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 6px;
+  padding: 0 7px; font-size: .78rem; font-weight: 700; white-space: nowrap; box-shadow: 0 1px 3px rgba(0, 0, 0, .15);
+}
+.pin .lbl em { font-style: normal; color: var(--warn); margin-left: 3px; }
+.pin.US .dot { background: var(--us); } .pin.MX .dot { background: var(--mx); }
+.pin.sel .lbl { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+
+.cpin { pointer-events: auto; }
+.cpin .c {
+  width: 120px; margin-left: -60px; display: flex; flex-direction: column; align-items: center; cursor: pointer;
+  transition: opacity .4s ease, transform .4s ease;
+}
+.cpin .ring {
+  width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; color: #fff;
+  font: 700 .95rem var(--f-display); border: 3px solid var(--surface); box-shadow: 0 3px 12px rgba(0, 0, 0, .3);
+}
+.cpin .c.US .ring { background: var(--us); } .cpin .c.MX .ring { background: var(--mx); }
+.cpin .name { margin-top: 4px; font: 700 .85rem var(--f-display); background: var(--surface); border-radius: 6px; padding: 0 8px; border: 1px solid var(--line); white-space: nowrap; }
+.cpin .c:hover .ring { transform: scale(1.06); }
+.cpin.dim .c { opacity: .25; transform: scale(.8); }
+
+.spot-wrap { pointer-events: none; }
+.spot-wrap.on { pointer-events: auto; }
+/* 숨겨진 핀은 클릭되지 않게 (Leaflet의 .leaflet-interactive보다 우선) */
+.leaflet-marker-icon.pin-wrap:not(.on), .leaflet-marker-icon.spot-wrap:not(.on) { pointer-events: none !important; }
+.spot { opacity: 0; transform: scale(.7); transform-origin: 8px 50%; transition: opacity .5s ease, transform .5s ease; display: flex; align-items: center; gap: 5px; width: max-content; margin-left: -8px; cursor: pointer; padding: 3px 0; }
+.spot-wrap.on .spot { opacity: 1; transform: none; }
+.spot i { width: 16px; height: 16px; border-radius: 50%; background: var(--accent); border: 2px solid var(--surface); flex: none; box-shadow: 0 1px 3px rgba(0, 0, 0, .35); display: grid; place-items: center; color: #fff; font: 700 .6rem var(--f-mono); font-style: normal; }
+.spot span { font-size: .76rem; font-weight: 500; background: var(--surface); border: 1px solid var(--line); border-radius: 5px; padding: 0 6px; white-space: nowrap; box-shadow: 0 1px 3px rgba(0, 0, 0, .15); }
+.spot:hover span { border-color: var(--accent); }
+.spot.sel i { background: var(--ink); transform: scale(1.25); }
+.spot.sel span { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.spot.goto span::after { content: " ›"; }
+.steps button.linkish { font-weight: 500; text-align: left; }
+.views { font-family: var(--f-mono); }
+.spot span em { font-style: normal; color: var(--stop); }
+
+.rt { transition: opacity .5s ease; }
+.rt-big { stroke: var(--ink); }
+.rt-det { opacity: 0; }
+.rt-det.on { opacity: .9; }
+.rt-walk { opacity: 0; stroke: var(--accent); }
+.rt-walk.on { opacity: 1; }
+.rt-det.US { stroke: var(--us-line); } .rt-det.MX { stroke: var(--mx-line); }
+.country { transition: fill-opacity .4s; }
+
+.leaflet-tooltip.tip {
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 1px 4px rgba(0, 0, 0, .2);
+  font-size: .72rem; line-height: 1.35; padding: 2px 7px; border-radius: 6px; transition: opacity .5s ease; text-align: center;
+}
+.leaflet-tooltip.tip b { font-family: var(--f-mono); font-weight: 500; color: var(--accent); }
+.leaflet-tooltip.tip.big { font-size: .78rem; border-color: var(--ink); }
+.leaflet-tooltip.tip.flight { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.leaflet-tooltip.tip.flight b { color: var(--surface); }
+.tip.hide { opacity: 0 !important; }
+.leaflet-tooltip.country-name { background: none; border: 0; box-shadow: none; color: var(--muted); font: 700 .8rem var(--f-display); letter-spacing: .3em; padding: 0; }
+
+/* ── Leaflet 필수 스타일 (CSP로 외부 스타일시트를 못 쓰므로 인라인) ── */
+.leaflet-pane, .leaflet-marker-icon, .leaflet-marker-shadow, .leaflet-tile-container, .leaflet-pane > svg, .leaflet-pane > canvas, .leaflet-zoom-box, .leaflet-image-layer, .leaflet-layer { position: absolute; left: 0; top: 0; }
+.leaflet-container { overflow: hidden; font-family: var(--f-body); -webkit-tap-highlight-color: transparent; outline-offset: 1px; }
+.leaflet-container .leaflet-overlay-pane svg { max-width: none !important; max-height: none !important; }
+.leaflet-marker-icon, .leaflet-marker-shadow { display: block; user-select: none; }
+.leaflet-pane { z-index: 400; }
+.leaflet-tile-pane { z-index: 200; }
+.leaflet-overlay-pane { z-index: 400; }
+.leaflet-shadow-pane { z-index: 500; }
+.leaflet-marker-pane { z-index: 600; }
+.leaflet-tooltip-pane { z-index: 650; }
+.leaflet-popup-pane { z-index: 700; }
+.leaflet-zoom-box { width: 0; height: 0; z-index: 800; }
+.leaflet-control { position: relative; z-index: 800; pointer-events: auto; float: left; clear: both; }
+.leaflet-top, .leaflet-bottom { position: absolute; z-index: 1000; pointer-events: none; }
+.leaflet-top { top: 0; } .leaflet-right { right: 0; } .leaflet-bottom { bottom: 0; } .leaflet-left { left: 0; }
+.leaflet-right .leaflet-control { float: right; }
+.leaflet-top .leaflet-control { margin-top: 12px; }
+.leaflet-right .leaflet-control { margin-right: 12px; }
+.leaflet-zoom-animated { transform-origin: 0 0; }
+.leaflet-zoom-anim .leaflet-zoom-animated { transition: transform .25s cubic-bezier(0, 0, .25, 1); }
+.leaflet-zoom-anim .leaflet-zoom-hide { visibility: hidden; }
+.leaflet-pan-anim .leaflet-tile, .leaflet-zoom-anim .leaflet-tile { transition: none; }
+.leaflet-interactive { cursor: pointer; }
+.leaflet-grab { cursor: grab; }
+.leaflet-dragging .leaflet-grab { cursor: grabbing; }
+.leaflet-marker-icon.leaflet-interactive, svg path.leaflet-interactive { pointer-events: auto; }
+.leaflet-pane > svg path { pointer-events: none; }
+.leaflet-pane > svg path.leaflet-interactive { pointer-events: auto; }
+.leaflet-touch-zoom { touch-action: pan-x pan-y; }
+.leaflet-touch-drag { touch-action: pinch-zoom; }
+.leaflet-touch-drag.leaflet-touch-zoom { touch-action: none; }
+.leaflet-tooltip { position: absolute; white-space: nowrap; user-select: none; pointer-events: none; }
+.leaflet-bar { box-shadow: var(--shadow); border-radius: 8px; border: 1px solid var(--line); overflow: hidden; }
+.leaflet-bar a { display: block; width: 34px; height: 34px; line-height: 32px; text-align: center; text-decoration: none; background: var(--surface); color: var(--ink); font: 700 18px var(--f-mono); }
+.leaflet-bar a + a { border-top: 1px solid var(--line); }
+.leaflet-bar a.leaflet-disabled { color: var(--line); cursor: default; }
+.leaflet-bar a.leaflet-control-zoom-home { display: grid; place-items: center; }
+.leaflet-bar a:hover { background: var(--bg); }
+.leaflet-control-attribution { font-size: .66rem; color: var(--muted); background: var(--surface); padding: 0 6px; margin: 0 !important; opacity: .85; }
+.leaflet-control-attribution a { color: var(--muted); }
+
+/* 지명 아이콘 파스텔 톤: 연한 배경 + 진한 글자 (라이트·다크 공통, 글자 대비 4.5:1 이상) */
+:root { --pin-fg: #1f2a37; --pin-1: var(--us); --pin-2: var(--mx); --pin-spot: #a6dcc9; }
+.cpin .ring, .pin .dot span, .rail button .dot, .col-items .num, .spot i { color: var(--pin-fg); }
+.cpin .ring { box-shadow: 0 3px 10px rgba(0, 0, 0, .18); }
+.pin .dot { box-shadow: 0 2px 6px rgba(0, 0, 0, .2); }
+.cpin .c.US .ring, .pin.US .dot, .rail button[data-c="US"] .dot, .col-items .num.US { background: var(--pin-1); }
+.cpin .c.MX .ring, .pin.MX .dot, .rail button[data-c="MX"] .dot, .col-items .num.MX { background: var(--pin-2); }
+.spot i { background: var(--pin-spot); }
+.spot.sel i { background: var(--ink); color: var(--surface); }
+
+/* ── 반응형 ── */
+@media (max-width: 1080px) { .app { grid-template-columns: 70px minmax(0, 1fr) 340px; } }
+@media (max-width: 820px) {
+  html, body { height: auto; }
+  body { display: block; }
+  .top { padding-block: 10px; }
+  .top h1 { font-size: 1.2rem; }
+  .app { display: block; height: auto; min-height: 0; }
+  .rail {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 1500; flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--line);
+    padding: 6px max(10px, env(safe-area-inset-right, 0px)) 6px max(10px, env(safe-area-inset-left, 0px)); gap: 2px;
+  }
+  .rail button { flex: 0 0 auto; min-width: 58px; padding: 5px 4px; }
+  .rail hr { width: 1px; height: 32px; border: 0; border-left: 1px solid var(--line); margin: auto 4px; }
+  .map-wrap { height: 58vh; min-height: 340px; }
+  .panel { border-left: 0; padding-right: 0; overflow: visible; }
+  /* 모바일: 국가·관광지·스팟을 고르면 패널이 지도 위로 올라오는 바텀시트가 됨 */
+  /* 반 높이(기본) ↔ 상단 버튼 줄 바로 아래까지(.full). 높이는 드래그 중 JS가 직접 조정 */
+  .panel.sheet {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 1600; height: 52vh; height: 52dvh; overflow-y: auto; overscroll-behavior: contain;
+    border-radius: 18px 18px 0 0; border-top: 1px solid var(--line); box-shadow: 0 -8px 30px rgba(0, 0, 0, .25);
+    padding-bottom: env(safe-area-inset-bottom, 0px); animation: sheet-up .3s ease;
+    transition: height .28s cubic-bezier(.2, .8, .2, 1), border-radius .28s;
+  }
+  .panel.sheet.full { height: var(--sheet-full, 85vh); border-radius: 0; }
+  .panel.sheet.dragging { transition: none; }
+  .panel.sheet .sheet-bar { touch-action: none; cursor: grab; }
+  .panel.sheet .sheet-bar { display: flex; }
+  .panel.sheet .panel-in { padding-top: 4px; }
+  body.sheet-open { padding-bottom: 52vh; }
+  .panel-in { padding: 16px max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px)); }
+  .legend { font-size: .7rem; padding: 6px 8px; }
+  .hint { font-size: .72rem; }
+  .modal-box {
+    left: 0; right: 0; top: auto; bottom: 0; transform: none; width: auto;
+    max-height: 88vh; max-height: 88dvh; border-radius: 16px 16px 0 0; padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .modal-head { padding: 12px 16px; }
+  .modal-body { padding: 14px 16px 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+
+<header class="top">
+  <div class="top-title">
+    <a class="home-link" href="../../index.html">← 신혼여행지 목록</a>
+    <h1>뉴욕 & 칸쿤 허니문 8박 10일</h1>
+    <div class="meta">
+      <span class="mono">2027.03.15 (월) – 03.24 (수)</span>
+      <div class="route-line" aria-label="전체 동선">
+        <b>인천 ✈ 뉴욕</b><span class="arr">→</span>센트럴파크·다운타운<span class="arr">→</span>칸쿤 호텔존<span class="arr">→</span>이슬라 무헤레스·치첸이트사·툴룸·플라야<span class="arr">→</span><b>칸쿤 ✈ 인천</b>
+      </div>
+    </div>
+  </div>
+  <div class="trip-bar" role="img" aria-label="호텔 8박 중 뉴욕 2박, 칸쿤 6박">
+    <div class="trip-bar-head"><span>지역별 숙박</span><b class="mono">8박</b></div>
+    <div class="trip-bar-track" aria-hidden="true"><i class="US"></i><i class="MX"></i></div>
+    <div class="trip-bar-legend" aria-hidden="true"><span class="US">뉴욕 2</span><span class="MX">칸쿤 6</span></div>
+  </div>
+</header>
+
+<div class="app">
+  <nav class="rail" aria-label="보기 선택">
+    <button type="button" id="btn-all" data-view="all" aria-pressed="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>전체 일정</button>
+    <button type="button" id="btn-us" data-c="US" aria-pressed="false"><span class="dot">US</span>뉴욕</button>
+    <button type="button" id="btn-mx" data-c="MX" aria-pressed="false"><span class="dot">MX</span>칸쿤</button>
+    <hr>
+    <button type="button" id="btn-cost" data-view="cost" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.6 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5V8M12 16v1.5"/></svg>경비·동선</button>
+    <button type="button" id="btn-check" data-view="check" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg>3월 확인</button>
+    <button type="button" id="btn-sum" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>총정리</button>
+  </nav>
+
+  <div class="map-wrap">
+    <div id="map" role="region" aria-label="여행 지도"></div>
+    <div class="hint" id="hint">뉴욕·칸쿤 핀을 누르면 관광지 핀이 나타나요</div>
+    <div class="legend" aria-hidden="true">
+      <span><i></i>지역 간 큰 동선 (항공)</span>
+      <span><i class="d"></i>지역 내 이동 (수단·시간)</span>
+      <span><i class="w"></i>관광지 내 도보·대중교통</span>
+    </div>
+  </div>
+
+  <aside class="panel" id="panel" aria-live="polite">
+    <div class="sheet-bar"><span id="sheet-hint">위로 밀면 크게 · 아래로 밀면 닫기</span><button type="button" id="sheet-close">지도 크게 보기</button></div>
+    <div class="panel-in" id="panel-in"></div>
+  </aside>
+</div>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2 id="modal-title">여행 총정리</h2>
+      <button type="button" id="copy-btn">텍스트 복사</button>
+      <button type="button" id="close-btn" aria-label="닫기">닫기</button>
+    </div>
+    <div class="modal-body"><pre id="summary-text"></pre></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script>
+// 지도 경계 데이터 (Natural Earth 1:50m, world-atlas에서 추출)
+const REGION = {"type":"FeatureCollection","features":[{"type":"Feature","properties":{"iso":"US","name":"United States"},"geometry":{"type":"MultiPolygon","coordinates":[[[[-74.71,45.003],[-74.663,45.003],[-74.429,45.005],[-74.015,45.005],[-73.597,45.005],[-73.183,45.005],[-72.766,45.007],[-72.348,45.007],[-71.934,45.007],[-71.517,45.008],[-71.419,45.201],[-71.326,45.289],[-71.203,45.26],[-71.135,45.263],[-71.059,45.309],[-70.998,45.338],[-70.959,45.333],[-70.926,45.291],[-70.897,45.262],[-70.865,45.27],[-70.836,45.31],[-70.836,45.366],[-70.8,45.404],[-70.753,45.411],[-70.71,45.409],[-70.689,45.428],[-70.692,45.456],[-70.707,45.5],[-70.703,45.552],[-70.595,45.644],[-70.465,45.706],[-70.422,45.737],[-70.408,45.802],[-70.332,45.868],[-70.296,45.906],[-70.289,45.939],[-70.307,45.98],[-70.303,46.057],[-70.278,46.151],[-70.249,46.251],[-70.181,46.342],[-70.066,46.44],[-70.037,46.571],[-70.008,46.71],[-69.871,46.843],[-69.716,46.994],[-69.63,47.081],[-69.472,47.239],[-69.36,47.35],[-69.302,47.402],[-69.241,47.463],[-69.148,47.446],[-69.05,47.427],[-69.065,47.338],[-69.047,47.274],[-69.004,47.237],[-68.939,47.211],[-68.888,47.203],[-68.827,47.203],[-68.669,47.253],[-68.482,47.286],[-68.377,47.315],[-68.359,47.345],[-68.312,47.355],[-68.237,47.347],[-68.096,47.275],[-67.934,47.168],[-67.808,47.083],[-67.801,46.935],[-67.801,46.781],[-67.798,46.616],[-67.794,46.498],[-67.794,46.338],[-67.79,46.21],[-67.787,46.043],[-67.783,45.953],[-67.765,45.927],[-67.776,45.892],[-67.783,45.875],[-67.78,45.861],[-67.772,45.843],[-67.776,45.817],[-67.79,45.796],[-67.801,45.77],[-67.801,45.727],[-67.783,45.701],[-67.754,45.687],[-67.729,45.687],[-67.7,45.671],[-67.657,45.644],[-67.596,45.621],[-67.531,45.612],[-67.488,45.618],[-67.434,45.604],[-67.412,45.566],[-67.423,45.531],[-67.456,45.513],[-67.488,45.501],[-67.495,45.474],[-67.477,45.446],[-67.452,45.421],[-67.427,45.378],[-67.438,45.34],[-67.463,45.309],[-67.474,45.276],[-67.452,45.248],[-67.398,45.21],[-67.366,45.173],[-67.315,45.154],[-67.29,45.168],[-67.272,45.187],[-67.25,45.201],[-67.214,45.192],[-67.171,45.182],[-67.124,45.17],[-67.132,45.138],[-67.103,45.088],[-67.081,44.989],[-67.114,44.944],[-67.106,44.885],[-67.013,44.868],[-66.991,44.85],[-66.988,44.828],[-67.193,44.675],[-67.366,44.698],[-67.459,44.656],[-67.556,44.645],[-67.6,44.576],[-67.654,44.562],[-67.726,44.567],[-67.79,44.586],[-67.837,44.576],[-67.906,44.454],[-67.963,44.465],[-67.985,44.42],[-68.014,44.401],[-68.057,44.385],[-68.093,44.439],[-68.118,44.491],[-68.15,44.501],[-68.197,44.515],[-68.244,44.515],[-68.276,44.507],[-68.316,44.474],[-68.374,44.446],[-68.417,44.468],[-68.449,44.508],[-68.478,44.446],[-68.521,44.38],[-68.514,44.303],[-68.532,44.258],[-68.572,44.27],[-68.611,44.31],[-68.723,44.342],[-68.813,44.34],[-68.795,44.382],[-68.708,44.442],[-68.737,44.454],[-68.777,44.446],[-68.795,44.454],[-68.766,44.51],[-68.762,44.571],[-68.798,44.55],[-68.849,44.486],[-68.96,44.434],[-68.957,44.349],[-69.065,44.171],[-69.068,44.097],[-69.137,44.038],[-69.227,43.986],[-69.346,44.001],[-69.436,43.956],[-69.482,43.906],[-69.522,43.897],[-69.54,43.963],[-69.558,43.982],[-69.59,43.887],[-69.623,43.88],[-69.637,43.949],[-69.652,43.994],[-69.698,43.954],[-69.731,43.852],[-69.763,43.861],[-69.77,43.899],[-69.796,43.911],[-69.803,43.868],[-69.792,43.805],[-69.81,43.772],[-69.839,43.79],[-69.871,43.819],[-69.925,43.797],[-69.976,43.788],[-69.976,43.817],[-69.965,43.856],[-70.062,43.835],[-70.177,43.767],[-70.271,43.672],[-70.239,43.656],[-70.203,43.626],[-70.361,43.481],[-70.519,43.349],[-70.642,43.135],[-70.692,43.109],[-70.732,43.071],[-70.779,42.941],[-70.829,42.826],[-70.8,42.774],[-70.782,42.722],[-70.735,42.67],[-70.696,42.665],[-70.656,42.673],[-70.624,42.672],[-70.606,42.649],[-70.613,42.623],[-70.66,42.616],[-70.753,42.571],[-70.833,42.552],[-70.872,42.496],[-70.93,42.432],[-71.045,42.331],[-70.998,42.3],[-70.818,42.265],[-70.739,42.229],[-70.617,42.04],[-70.645,42.022],[-70.656,41.988],[-70.548,41.939],[-70.516,41.804],[-70.426,41.757],[-70.296,41.729],[-70.134,41.771],[-70.001,41.826],[-70.005,41.873],[-70.091,41.979],[-70.109,42.029],[-70.174,42.062],[-70.195,42.034],[-70.235,42.071],[-70.242,42.092],[-70.203,42.1],[-70.159,42.097],[-70.109,42.078],[-69.979,41.962],[-69.943,41.807],[-69.932,41.71],[-69.947,41.677],[-69.986,41.684],[-70.059,41.677],[-70.404,41.627],[-70.48,41.583],[-70.656,41.535],[-70.667,41.559],[-70.656,41.607],[-70.667,41.71],[-70.703,41.715],[-70.973,41.548],[-71.081,41.538],[-71.167,41.489],[-71.189,41.517],[-71.203,41.64],[-71.149,41.746],[-71.178,41.745],[-71.272,41.682],[-71.311,41.72],[-71.329,41.762],[-71.358,41.786],[-71.391,41.795],[-71.365,41.703],[-71.427,41.633],[-71.445,41.453],[-71.524,41.378],[-71.769,41.331],[-71.931,41.342],[-72.075,41.326],[-72.265,41.291],[-72.37,41.312],[-72.478,41.276],[-72.849,41.265],[-72.924,41.285],[-73.025,41.217],[-73.183,41.175],[-73.583,41.022],[-73.673,40.965],[-73.777,40.878],[-73.853,40.831],[-73.911,40.816],[-73.947,40.778],[-73.986,40.752],[-73.95,40.838],[-73.907,40.913],[-73.871,41.055],[-73.882,41.17],[-73.925,41.219],[-73.968,41.25],[-73.918,41.135],[-73.911,40.996],[-73.929,40.915],[-74.026,40.757],[-74.069,40.72],[-74.116,40.687],[-74.152,40.673],[-74.188,40.647],[-74.227,40.607],[-74.263,40.529],[-74.242,40.456],[-74.051,40.43],[-73.997,40.453],[-73.972,40.401],[-73.957,40.328],[-73.972,40.25],[-74.004,40.172],[-74.029,40.073],[-74.047,39.923],[-74.08,39.788],[-74.083,39.83],[-74.065,39.993],[-74.098,39.976],[-74.119,39.937],[-74.177,39.727],[-74.256,39.614],[-74.332,39.536],[-74.407,39.549],[-74.389,39.486],[-74.411,39.455],[-74.429,39.387],[-74.476,39.342],[-74.519,39.347],[-74.58,39.316],[-74.602,39.293],[-74.605,39.248],[-74.645,39.208],[-74.796,39.002],[-74.922,38.941],[-74.955,38.95],[-74.919,39.047],[-74.897,39.146],[-74.976,39.187],[-75.052,39.21],[-75.135,39.208],[-75.232,39.285],[-75.354,39.34],[-75.523,39.489],[-75.52,39.531],[-75.523,39.602],[-75.473,39.712],[-75.423,39.79],[-75.354,39.83],[-75.153,39.87],[-75.102,39.932],[-75.073,39.984],[-75.174,39.894],[-75.322,39.864],[-75.401,39.831],[-75.466,39.781],[-75.502,39.717],[-75.588,39.641],[-75.581,39.59],[-75.567,39.554],[-75.574,39.477],[-75.52,39.403],[-75.412,39.281],[-75.394,39.092],[-75.311,38.967],[-75.185,38.819],[-75.088,38.778],[-75.084,38.722],[-75.127,38.632],[-75.189,38.59],[-75.109,38.599],[-75.073,38.578],[-75.037,38.503],[-75.037,38.427],[-75.052,38.384],[-75.073,38.366],[-75.073,38.41],[-75.091,38.425],[-75.117,38.406],[-75.135,38.384],[-75.142,38.299],[-75.16,38.255],[-75.225,38.243],[-75.293,38.128],[-75.354,38.064],[-75.595,37.632],[-75.588,37.559],[-75.631,37.535],[-75.7,37.516],[-75.768,37.472],[-75.811,37.425],[-75.855,37.297],[-75.934,37.151],[-75.984,37.212],[-75.999,37.264],[-75.973,37.398],[-75.887,37.62],[-75.793,37.757],[-75.718,37.821],[-75.66,37.953],[-75.736,37.974],[-75.851,37.972],[-75.829,38.033],[-75.797,38.087],[-75.855,38.141],[-75.891,38.148],[-75.927,38.168],[-75.883,38.214],[-75.865,38.26],[-75.876,38.319],[-75.858,38.363],[-75.891,38.356],[-75.937,38.309],[-75.966,38.292],[-75.984,38.332],[-76.006,38.323],[-76.02,38.295],[-76.053,38.28],[-76.117,38.318],[-76.211,38.361],[-76.265,38.436],[-76.294,38.495],[-76.265,38.601],[-76.2,38.618],[-76.114,38.602],[-76.002,38.602],[-76.017,38.625],[-76.056,38.621],[-76.175,38.707],[-76.215,38.759],[-76.279,38.773],[-76.308,38.722],[-76.341,38.71],[-76.301,38.818],[-76.247,38.823],[-76.168,38.852],[-76.189,38.915],[-76.24,38.943],[-76.33,38.908],[-76.33,38.953],[-76.312,39.009],[-76.243,39.009],[-76.186,38.991],[-76.135,39.082],[-76.132,39.123],[-76.218,39.064],[-76.236,39.191],[-76.153,39.316],[-76.074,39.37],[-75.977,39.368],[-75.876,39.377],[-75.937,39.399],[-76.002,39.411],[-75.955,39.46],[-75.912,39.469],[-75.873,39.51],[-75.97,39.505],[-75.959,39.585],[-76.006,39.569],[-76.063,39.561],[-76.085,39.528],[-76.081,39.47],[-76.096,39.434],[-76.143,39.403],[-76.215,39.38],[-76.222,39.42],[-76.247,39.439],[-76.258,39.352],[-76.276,39.323],[-76.33,39.404],[-76.348,39.387],[-76.344,39.365],[-76.359,39.325],[-76.405,39.304],[-76.402,39.253],[-76.42,39.226],[-76.571,39.269],[-76.575,39.255],[-76.488,39.158],[-76.427,39.127],[-76.42,39.075],[-76.474,39.031],[-76.546,39.068],[-76.56,39.066],[-76.521,39.002],[-76.495,38.944],[-76.521,38.898],[-76.517,38.84],[-76.521,38.788],[-76.539,38.743],[-76.503,38.533],[-76.459,38.476],[-76.416,38.42],[-76.395,38.37],[-76.438,38.361],[-76.51,38.404],[-76.571,38.436],[-76.647,38.538],[-76.661,38.58],[-76.679,38.613],[-76.668,38.538],[-76.643,38.455],[-76.409,38.269],[-76.366,38.196],[-76.333,38.141],[-76.341,38.087],[-76.402,38.125],[-76.456,38.174],[-76.593,38.229],[-76.769,38.262],[-76.87,38.391],[-76.866,38.337],[-76.891,38.292],[-76.949,38.347],[-76.989,38.394],[-77.003,38.444],[-77.075,38.441],[-77.154,38.398],[-77.233,38.408],[-77.241,38.495],[-77.223,38.542],[-77.136,38.649],[-77.053,38.707],[-77.017,38.778],[-77.032,38.889],[-77.046,38.776],[-77.093,38.719],[-77.165,38.677],[-77.262,38.601],[-77.284,38.529],[-77.313,38.396],[-77.273,38.352],[-77.233,38.34],[-77.111,38.37],[-77.046,38.356],[-76.906,38.198],[-76.647,38.134],[-76.549,38.094],[-76.47,38.01],[-76.355,37.964],[-76.265,37.894],[-76.261,37.847],[-76.294,37.795],[-76.305,37.722],[-76.344,37.675],[-76.438,37.67],[-76.492,37.682],[-76.794,37.938],[-76.83,37.962],[-76.942,38.095],[-77.071,38.167],[-77.111,38.165],[-76.924,38.033],[-76.848,37.941],[-76.715,37.811],[-76.621,37.755],[-76.549,37.668],[-76.485,37.629],[-76.305,37.571],[-76.369,37.53],[-76.269,37.495],[-76.254,37.431],[-76.265,37.358],[-76.402,37.385],[-76.405,37.332],[-76.395,37.3],[-76.452,37.274],[-76.539,37.309],[-76.758,37.505],[-76.755,37.479],[-76.737,37.448],[-76.611,37.323],[-76.499,37.247],[-76.402,37.212],[-76.326,37.149],[-76.301,37.111],[-76.283,37.052],[-76.337,37.014],[-76.402,36.991],[-76.463,37.031],[-76.506,37.073],[-76.603,37.142],[-76.632,37.222],[-76.704,37.217],[-77.007,37.318],[-77.251,37.33],[-77.226,37.309],[-77.197,37.295],[-77.003,37.271],[-76.924,37.226],[-76.765,37.184],[-76.672,37.174],[-76.632,37.047],[-76.506,36.962],[-76.488,36.898],[-76.398,36.891],[-76.243,36.953],[-76.143,36.931],[-75.999,36.913],[-75.966,36.861],[-75.941,36.766],[-75.891,36.656],[-75.757,36.229],[-75.559,35.879],[-75.534,35.82],[-75.581,35.872],[-75.729,36.104],[-75.811,36.271],[-75.894,36.566],[-75.919,36.632],[-75.948,36.66],[-75.966,36.637],[-75.973,36.601],[-75.959,36.571],[-75.991,36.474],[-75.977,36.429],[-75.927,36.384],[-75.865,36.267],[-75.819,36.113],[-75.883,36.175],[-75.952,36.208],[-76.056,36.234],[-76.146,36.28],[-76.143,36.215],[-76.15,36.146],[-76.222,36.167],[-76.272,36.189],[-76.229,36.116],[-76.323,36.139],[-76.384,36.134],[-76.423,36.068],[-76.477,36.028],[-76.56,36.016],[-76.679,36.075],[-76.719,36.148],[-76.733,36.229],[-76.74,36.134],[-76.719,36.033],[-76.726,35.958],[-76.611,35.943],[-76.503,35.957],[-76.359,35.953],[-76.265,35.967],[-76.207,35.991],[-76.071,35.971],[-76.06,35.879],[-76.074,35.788],[-76.085,35.691],[-76.045,35.691],[-76.002,35.722],[-75.981,35.896],[-75.855,35.96],[-75.811,35.955],[-75.772,35.899],[-75.757,35.844],[-75.743,35.766],[-75.775,35.648],[-75.966,35.509],[-76.103,35.38],[-76.175,35.354],[-76.276,35.368],[-76.391,35.401],[-76.445,35.408],[-76.488,35.398],[-76.517,35.436],[-76.531,35.509],[-76.578,35.533],[-76.611,35.53],[-76.636,35.453],[-76.74,35.431],[-76.888,35.464],[-77.039,35.528],[-76.974,35.458],[-76.596,35.33],[-76.553,35.306],[-76.513,35.271],[-76.567,35.215],[-76.607,35.153],[-76.614,35.104],[-76.629,35.073],[-76.78,34.99],[-76.863,35.005],[-77.071,35.155],[-76.974,35.024],[-76.899,34.971],[-76.744,34.941],[-76.456,34.99],[-76.362,34.936],[-76.441,34.842],[-76.517,34.778],[-76.618,34.769],[-76.708,34.752],[-76.733,34.707],[-76.798,34.703],[-76.895,34.702],[-77.05,34.698],[-77.133,34.709],[-77.251,34.615],[-77.295,34.603],[-77.359,34.62],[-77.385,34.695],[-77.413,34.731],[-77.413,34.592],[-77.403,34.554],[-77.381,34.526],[-77.518,34.452],[-77.651,34.358],[-77.698,34.332],[-77.752,34.285],[-77.86,34.15],[-77.889,34.051],[-77.928,33.939],[-77.932,33.99],[-77.925,34.073],[-77.953,34.169],[-77.971,33.993],[-78.015,33.912],[-78.407,33.917],[-78.576,33.874],[-78.843,33.724],[-78.922,33.658],[-79.138,33.407],[-79.195,33.243],[-79.239,33.313],[-79.228,33.363],[-79.228,33.405],[-79.282,33.316],[-79.228,33.184],[-79.275,33.136],[-79.419,33.042],[-79.498,33.028],[-79.588,33],[-79.617,32.91],[-79.735,32.825],[-79.804,32.787],[-79.933,32.809],[-79.894,32.73],[-79.941,32.667],[-80.023,32.62],[-80.124,32.589],[-80.182,32.592],[-80.229,32.577],[-80.268,32.537],[-80.362,32.5],[-80.463,32.521],[-80.571,32.533],[-80.635,32.512],[-80.531,32.476],[-80.473,32.422],[-80.484,32.351],[-80.513,32.325],[-80.578,32.287],[-80.607,32.292],[-80.625,32.327],[-80.646,32.396],[-80.679,32.381],[-80.682,32.349],[-80.711,32.337],[-80.801,32.448],[-80.797,32.363],[-80.765,32.299],[-80.733,32.266],[-80.704,32.245],[-80.693,32.216],[-80.758,32.143],[-80.79,32.125],[-80.848,32.113],[-80.884,32.068],[-80.873,32.03],[-80.923,31.945],[-81.046,31.893],[-81.082,31.894],[-81.114,31.879],[-81.096,31.841],[-81.064,31.813],[-81.067,31.789],[-81.1,31.754],[-81.161,31.743],[-81.197,31.704],[-81.186,31.667],[-81.165,31.646],[-81.168,31.61],[-81.244,31.575],[-81.258,31.539],[-81.222,31.528],[-81.197,31.539],[-81.175,31.532],[-81.219,31.473],[-81.258,31.436],[-81.294,31.372],[-81.381,31.353],[-81.377,31.332],[-81.33,31.313],[-81.287,31.264],[-81.366,31.172],[-81.413,31.179],[-81.442,31.2],[-81.46,31.127],[-81.453,31.089],[-81.471,31.009],[-81.499,30.914],[-81.521,30.875],[-81.517,30.803],[-81.503,30.731],[-81.456,30.641],[-81.384,30.27],[-81.337,30.141],[-81.251,29.794],[-81.103,29.457],[-80.898,29.049],[-80.563,28.556],[-80.524,28.487],[-80.567,28.426],[-80.581,28.365],[-80.585,28.271],[-80.574,28.181],[-80.535,28.07],[-80.455,27.9],[-80.499,27.935],[-80.61,28.178],[-80.625,28.32],[-80.607,28.523],[-80.632,28.518],[-80.653,28.452],[-80.664,28.376],[-80.693,28.344],[-80.733,28.462],[-80.729,28.516],[-80.689,28.579],[-80.7,28.601],[-80.765,28.633],[-80.779,28.683],[-80.772,28.733],[-80.808,28.759],[-80.837,28.758],[-80.819,28.636],[-80.787,28.561],[-80.747,28.381],[-80.686,28.271],[-80.65,28.181],[-80.225,27.207],[-80.124,27.082],[-80.088,26.994],[-80.049,26.808],[-80.041,26.568],[-80.11,26.131],[-80.128,25.834],[-80.135,25.843],[-80.142,25.874],[-80.16,25.877],[-80.218,25.742],[-80.301,25.619],[-80.329,25.428],[-80.365,25.331],[-80.484,25.23],[-80.556,25.232],[-80.736,25.157],[-80.862,25.176],[-81.013,25.133],[-81.111,25.138],[-81.168,25.228],[-81.157,25.268],[-81.136,25.31],[-81.096,25.319],[-80.967,25.225],[-80.941,25.265],[-80.981,25.312],[-81.057,25.338],[-81.114,25.367],[-81.226,25.584],[-81.345,25.732],[-81.366,25.831],[-81.568,25.891],[-81.715,25.983],[-81.813,26.147],[-81.867,26.435],[-81.931,26.468],[-81.96,26.49],[-81.895,26.598],[-81.827,26.686],[-81.881,26.664],[-81.921,26.631],[-81.971,26.553],[-82.007,26.541],[-82.039,26.553],[-82.079,26.704],[-82.068,26.891],[-82.014,26.961],[-82.097,26.964],[-82.18,26.936],[-82.169,26.874],[-82.18,26.839],[-82.245,26.85],[-82.291,26.87],[-82.353,26.936],[-82.443,27.06],[-82.619,27.402],[-82.655,27.449],[-82.716,27.499],[-82.687,27.515],[-82.637,27.525],[-82.522,27.678],[-82.432,27.771],[-82.399,27.836],[-82.407,27.863],[-82.446,27.903],[-82.497,27.869],[-82.522,27.877],[-82.579,27.959],[-82.637,27.982],[-82.677,27.964],[-82.633,27.898],[-82.597,27.874],[-82.612,27.777],[-82.626,27.745],[-82.662,27.718],[-82.716,27.733],[-82.741,27.709],[-82.774,27.735],[-82.806,27.777],[-82.842,27.846],[-82.749,28.237],[-82.662,28.487],[-82.651,28.77],[-82.644,28.811],[-82.651,28.888],[-82.77,29.051],[-83.292,29.452],[-83.695,29.926],[-84.045,30.105],[-84.311,30.065],[-84.354,30.028],[-84.376,29.983],[-84.358,29.929],[-84.383,29.907],[-84.455,29.91],[-84.549,29.898],[-84.801,29.773],[-84.891,29.778],[-84.97,29.745],[-85.031,29.721],[-85.186,29.707],[-85.319,29.681],[-85.377,29.695],[-85.413,29.768],[-85.413,29.843],[-85.384,29.785],[-85.337,29.74],[-85.315,29.757],[-85.308,29.797],[-85.355,29.876],[-85.503,29.976],[-85.675,30.122],[-85.625,30.117],[-85.611,30.148],[-85.665,30.19],[-85.639,30.237],[-85.603,30.287],[-85.675,30.28],[-85.74,30.244],[-85.744,30.202],[-85.755,30.167],[-85.791,30.172],[-85.855,30.214],[-86.176,30.332],[-86.453,30.4],[-86.241,30.429],[-86.125,30.405],[-86.136,30.441],[-86.165,30.464],[-86.259,30.494],[-86.374,30.481],[-86.449,30.495],[-86.525,30.467],[-86.604,30.424],[-86.68,30.403],[-86.968,30.372],[-87.202,30.339],[-87.162,30.374],[-87.123,30.396],[-86.986,30.431],[-86.964,30.502],[-86.997,30.57],[-87.033,30.554],[-87.072,30.5],[-87.119,30.539],[-87.169,30.539],[-87.184,30.454],[-87.252,30.396],[-87.281,30.339],[-87.475,30.294],[-87.501,30.31],[-87.443,30.363],[-87.447,30.395],[-87.515,30.369],[-87.623,30.264],[-88.005,30.231],[-87.987,30.254],[-87.904,30.259],[-87.789,30.292],[-87.814,30.348],[-87.857,30.407],[-87.897,30.414],[-87.925,30.45],[-87.922,30.561],[-87.947,30.627],[-88.012,30.695],[-88.033,30.681],[-88.077,30.566],[-88.116,30.415],[-88.134,30.367],[-88.249,30.363],[-88.35,30.374],[-88.692,30.355],[-88.818,30.407],[-88.872,30.417],[-88.905,30.415],[-89.052,30.369],[-89.225,30.332],[-89.265,30.344],[-89.322,30.346],[-89.445,30.223],[-89.589,30.165],[-89.956,30.27],[-90.046,30.351],[-90.125,30.369],[-90.226,30.379],[-90.33,30.278],[-90.413,30.141],[-90.284,30.065],[-90.176,30.028],[-89.995,30.06],[-89.895,30.125],[-89.812,30.124],[-89.772,30.138],[-89.736,30.172],[-89.668,30.145],[-89.664,30.117],[-89.715,30.079],[-89.776,30.046],[-89.815,30.007],[-89.743,29.929],[-89.632,29.903],[-89.589,29.915],[-89.563,30.002],[-89.495,30.058],[-89.401,30.046],[-89.412,30.011],[-89.401,29.978],[-89.358,29.921],[-89.362,29.839],[-89.355,29.82],[-89.455,29.785],[-89.531,29.771],[-89.592,29.724],[-89.56,29.698],[-89.621,29.674],[-89.661,29.685],[-89.682,29.674],[-89.689,29.646],[-89.722,29.619],[-89.675,29.539],[-89.581,29.487],[-89.513,29.421],[-89.247,29.334],[-89.182,29.336],[-89.117,29.249],[-89.067,29.218],[-89.016,29.204],[-89.02,29.143],[-89.11,29.1],[-89.135,29.046],[-89.157,29.016],[-89.196,29.054],[-89.236,29.08],[-89.329,28.999],[-89.376,28.981],[-89.355,29.07],[-89.391,29.105],[-89.445,29.195],[-89.52,29.249],[-89.578,29.268],[-89.621,29.303],[-89.671,29.317],[-89.718,29.313],[-89.794,29.334],[-89.797,29.381],[-89.819,29.415],[-89.877,29.459],[-90.158,29.537],[-90.161,29.504],[-90.14,29.48],[-90.1,29.464],[-90.053,29.431],[-90.053,29.337],[-90.075,29.297],[-90.082,29.24],[-90.1,29.181],[-90.136,29.136],[-90.212,29.105],[-90.248,29.131],[-90.302,29.256],[-90.381,29.296],[-90.503,29.299],[-90.586,29.271],[-90.676,29.15],[-90.752,29.131],[-91.004,29.193],[-91.292,29.289],[-91.284,29.32],[-91.238,29.33],[-91.151,29.318],[-91.155,29.351],[-91.245,29.457],[-91.259,29.506],[-91.248,29.565],[-91.277,29.563],[-91.331,29.514],[-91.515,29.556],[-91.565,29.605],[-91.673,29.745],[-91.824,29.751],[-91.893,29.836],[-92.019,29.801],[-92.08,29.761],[-92.134,29.7],[-92.112,29.667],[-92.058,29.617],[-92.084,29.593],[-92.26,29.556],[-92.67,29.598],[-92.793,29.634],[-92.951,29.714],[-93.174,29.778],[-93.282,29.789],[-93.387,29.777],[-93.696,29.77],[-93.765,29.752],[-93.826,29.724],[-93.866,29.756],[-93.884,29.81],[-93.848,29.818],[-93.808,29.851],[-93.772,29.914],[-93.768,29.952],[-93.794,29.978],[-93.84,29.98],[-93.945,29.815],[-93.887,29.723],[-93.891,29.69],[-94.1,29.671],[-94.575,29.485],[-94.758,29.384],[-94.751,29.417],[-94.528,29.547],[-94.604,29.568],[-94.733,29.535],[-94.78,29.547],[-94.726,29.655],[-94.74,29.751],[-94.834,29.752],[-94.892,29.678],[-94.931,29.679],[-94.982,29.712],[-95.021,29.702],[-94.992,29.532],[-94.935,29.461],[-94.888,29.37],[-95.018,29.259],[-95.14,29.167],[-95.151,29.079],[-95.273,28.964],[-95.388,28.898],[-95.655,28.745],[-95.734,28.712],[-95.853,28.639],[-96.022,28.587],[-96.18,28.502],[-96.234,28.488],[-96.134,28.561],[-96.011,28.633],[-96.116,28.622],[-96.274,28.655],[-96.375,28.657],[-96.375,28.631],[-96.45,28.594],[-96.526,28.648],[-96.558,28.685],[-96.576,28.716],[-96.609,28.723],[-96.641,28.709],[-96.526,28.488],[-96.476,28.48],[-96.422,28.457],[-96.49,28.407],[-96.562,28.367],[-96.677,28.341],[-96.774,28.422],[-96.796,28.32],[-96.807,28.219],[-96.839,28.195],[-96.893,28.157],[-96.918,28.185],[-96.933,28.225],[-96.965,28.19],[-97.016,28.164],[-97.095,28.159],[-97.156,28.145],[-97.156,28.103],[-97.142,28.061],[-97.034,28.094],[-97.073,27.987],[-97.17,27.879],[-97.253,27.855],[-97.376,27.87],[-97.404,27.86],[-97.433,27.837],[-97.289,27.671],[-97.379,27.419],[-97.44,27.329],[-97.48,27.317],[-97.523,27.313],[-97.682,27.395],[-97.768,27.457],[-97.692,27.287],[-97.484,27.237],[-97.473,27.173],[-97.476,27.119],[-97.516,27.053],[-97.556,26.968],[-97.527,26.907],[-97.494,26.759],[-97.466,26.692],[-97.437,26.485],[-97.401,26.397],[-97.214,26.068],[-97.149,26.065],[-97.142,26.03],[-97.145,25.961],[-97.282,25.942],[-97.34,25.91],[-97.35,25.884],[-97.358,25.871],[-97.376,25.872],[-97.44,25.891],[-97.588,25.983],[-97.8,26.042],[-98.081,26.065],[-98.276,26.112],[-98.376,26.183],[-98.484,26.225],[-98.6,26.239],[-98.693,26.277],[-98.765,26.341],[-98.873,26.381],[-99.014,26.398],[-99.107,26.447],[-99.172,26.565],[-99.172,26.567],[-99.23,26.761],[-99.302,26.884],[-99.442,27.037],[-99.456,27.056],[-99.456,27.082],[-99.442,27.171],[-99.456,27.233],[-99.5,27.285],[-99.51,27.341],[-99.485,27.398],[-99.485,27.468],[-99.507,27.548],[-99.597,27.636],[-99.755,27.73],[-99.888,27.867],[-100,28.047],[-100.112,28.172],[-100.22,28.242],[-100.295,28.327],[-100.335,28.428],[-100.349,28.487],[-100.331,28.502],[-100.4,28.613],[-100.551,28.822],[-100.637,28.973],[-100.659,29.068],[-100.756,29.183],[-100.925,29.315],[-101.015,29.4],[-101.04,29.461],[-101.303,29.634],[-101.379,29.742],[-101.44,29.777],[-101.508,29.773],[-101.544,29.784],[-101.548,29.808],[-101.57,29.81],[-101.613,29.787],[-101.753,29.782],[-101.991,29.796],[-102.164,29.825],[-102.268,29.872],[-102.344,29.865],[-102.387,29.806],[-102.477,29.77],[-102.614,29.752],[-102.732,29.645],[-102.833,29.443],[-102.876,29.315],[-102.866,29.257],[-102.891,29.216],[-102.956,29.19],[-103.024,29.133],[-103.089,29.042],[-103.168,28.999],[-103.258,29.001],[-103.424,29.07],[-103.665,29.207],[-103.852,29.29],[-103.989,29.323],[-104.111,29.386],[-104.216,29.48],[-104.313,29.542],[-104.399,29.573],[-104.504,29.678],[-104.622,29.855],[-104.68,29.99],[-104.68,30.134],[-104.835,30.448],[-104.918,30.584],[-104.979,30.646],[-105.098,30.721],[-105.274,30.808],[-105.515,30.981],[-105.814,31.242],[-106.023,31.398],[-106.149,31.45],[-106.257,31.544],[-106.347,31.679],[-106.437,31.764],[-106.444,31.768],[-106.455,31.769],[-106.674,31.771],[-106.894,31.773],[-107.114,31.773],[-107.333,31.775],[-107.553,31.776],[-107.772,31.776],[-107.992,31.778],[-108.212,31.78],[-108.212,31.667],[-108.212,31.554],[-108.215,31.441],[-108.215,31.33],[-108.568,31.329],[-108.921,31.329],[-109.274,31.327],[-109.626,31.327],[-109.983,31.327],[-110.336,31.325],[-110.689,31.325],[-111.041,31.325],[-111.517,31.473],[-111.992,31.62],[-112.463,31.768],[-112.939,31.917],[-113.414,32.065],[-113.889,32.212],[-114.361,32.36],[-114.836,32.509],[-114.789,32.565],[-114.724,32.716],[-114.839,32.705],[-115.124,32.683],[-115.412,32.662],[-115.696,32.641],[-115.984,32.618],[-116.269,32.598],[-116.557,32.577],[-116.841,32.554],[-117.129,32.533],[-117.129,32.54],[-117.136,32.65],[-117.183,32.688],[-117.244,32.664],[-117.269,32.806],[-117.255,32.874],[-117.262,32.94],[-117.32,33.099],[-117.467,33.295],[-117.788,33.538],[-117.953,33.62],[-118.079,33.722],[-118.162,33.75],[-118.263,33.759],[-118.295,33.712],[-118.411,33.743],[-118.393,33.858],[-118.508,34.018],[-118.598,34.035],[-118.832,34.025],[-119.145,34.111],[-119.235,34.163],[-119.267,34.257],[-119.415,34.339],[-119.606,34.419],[-119.714,34.4],[-119.854,34.412],[-120.052,34.469],[-120.171,34.476],[-120.398,34.46],[-120.481,34.472],[-120.56,34.544],[-120.646,34.58],[-120.628,34.669],[-120.639,34.75],[-120.625,34.813],[-120.664,34.95],[-120.632,35.077],[-120.661,35.122],[-120.707,35.158],[-120.859,35.21],[-120.884,35.274],[-120.859,35.365],[-120.898,35.426],[-121.024,35.481],[-121.139,35.608],[-121.283,35.675],[-121.345,35.792],[-121.435,35.865],[-121.463,35.927],[-121.665,36.155],[-121.877,36.332],[-121.91,36.432],[-121.917,36.573],[-121.834,36.658],[-121.791,36.733],[-121.795,36.8],[-121.809,36.851],[-121.881,36.939],[-122.165,36.991],[-122.396,37.207],[-122.41,37.373],[-122.5,37.543],[-122.5,37.653],[-122.515,37.773],[-122.446,37.799],[-122.385,37.788],[-122.389,37.741],[-122.371,37.656],[-122.299,37.592],[-122.23,37.564],[-122.165,37.502],[-122.119,37.483],[-122.072,37.477],[-122.097,37.517],[-122.126,37.543],[-122.158,37.627],[-122.223,37.733],[-122.295,37.79],[-122.335,37.896],[-122.367,37.922],[-122.385,37.96],[-122.313,38.007],[-122.216,38.04],[-122.086,38.05],[-121.715,38.035],[-121.64,38.061],[-121.571,38.052],[-121.525,38.056],[-121.625,38.083],[-121.683,38.075],[-121.748,38.08],[-121.881,38.075],[-121.935,38.087],[-121.993,38.12],[-122.032,38.123],[-122.155,38.066],[-122.209,38.073],[-122.338,38.135],[-122.392,38.144],[-122.482,38.109],[-122.497,37.953],[-122.468,37.839],[-122.522,37.826],[-122.583,37.873],[-122.68,37.903],[-122.759,37.946],[-122.875,38.026],[-122.932,38.056],[-122.997,37.988],[-123.001,38.019],[-122.968,38.097],[-122.979,38.227],[-122.878,38.123],[-122.907,38.196],[-122.986,38.278],[-123.047,38.306],[-123.119,38.45],[-123.289,38.536],[-123.425,38.675],[-123.703,38.908],[-123.721,39.111],[-123.821,39.368],[-123.778,39.516],[-123.782,39.618],[-123.832,39.776],[-123.886,39.861],[-124.109,40.095],[-124.325,40.252],[-124.358,40.371],[-124.372,40.491],[-124.325,40.599],[-124.282,40.71],[-124.253,40.739],[-124.243,40.727],[-124.25,40.705],[-124.221,40.696],[-124.21,40.746],[-124.189,40.772],[-124.221,40.776],[-124.217,40.792],[-124.199,40.823],[-124.135,40.97],[-124.138,41.156],[-124.07,41.383],[-124.073,41.46],[-124.117,41.621],[-124.163,41.719],[-124.246,41.788],[-124.21,41.889],[-124.21,41.984],[-124.354,42.123],[-124.408,42.304],[-124.419,42.382],[-124.405,42.583],[-124.444,42.67],[-124.541,42.812],[-124.498,42.937],[-124.455,43.012],[-124.347,43.342],[-124.322,43.368],[-124.275,43.368],[-124.196,43.423],[-124.232,43.437],[-124.289,43.409],[-124.239,43.54],[-124.185,43.651],[-124.149,43.692],[-124.131,44.055],[-124.099,44.333],[-124.048,44.425],[-124.066,44.52],[-124.045,44.649],[-124.059,44.777],[-123.947,45.401],[-123.962,45.475],[-123.929,45.578],[-123.962,45.843],[-123.947,46.14],[-123.976,46.178],[-123.991,46.22],[-123.962,46.225],[-123.911,46.182],[-123.674,46.182],[-123.523,46.223],[-123.465,46.21],[-123.404,46.156],[-123.321,46.144],[-123.22,46.154],[-123.253,46.168],[-123.299,46.171],[-123.404,46.222],[-123.465,46.27],[-123.649,46.269],[-123.688,46.3],[-123.897,46.269],[-123.958,46.302],[-124.073,46.279],[-124.045,46.373],[-124.052,46.491],[-124.045,46.605],[-124.016,46.522],[-123.947,46.432],[-123.911,46.534],[-123.89,46.659],[-123.958,46.71],[-124.073,46.744],[-124.113,46.862],[-123.843,46.963],[-123.987,46.984],[-124.041,47.029],[-124.113,47.036],[-124.117,47.001],[-124.138,46.954],[-124.163,47.015],[-124.171,47.086],[-124.199,47.208],[-124.311,47.404],[-124.376,47.659],[-124.459,47.784],[-124.621,47.904],[-124.664,47.973],[-124.703,48.152],[-124.678,48.286],[-124.711,48.38],[-124.631,48.374],[-124.43,48.301],[-124.174,48.242],[-124.099,48.201],[-123.976,48.168],[-123.296,48.119],[-123.249,48.124],[-123.163,48.154],[-123.123,48.15],[-123.026,48.081],[-122.975,48.074],[-122.911,48.078],[-122.86,48.09],[-122.777,48.138],[-122.767,48.119],[-122.77,48.076],[-122.741,48.013],[-122.68,47.932],[-122.655,47.881],[-122.777,47.739],[-122.803,47.736],[-122.806,47.784],[-122.821,47.793],[-123.051,47.551],[-123.13,47.437],[-123.137,47.387],[-123.137,47.355],[-123.105,47.348],[-123.029,47.361],[-122.921,47.407],[-122.918,47.418],[-123.019,47.4],[-123.065,47.4],[-123.062,47.454],[-123.047,47.479],[-122.983,47.56],[-122.914,47.607],[-122.813,47.659],[-122.756,47.701],[-122.716,47.762],[-122.608,47.836],[-122.587,47.855],[-122.594,47.916],[-122.587,47.928],[-122.533,47.92],[-122.511,47.815],[-122.525,47.768],[-122.619,47.713],[-122.63,47.692],[-122.612,47.616],[-122.63,47.609],[-122.666,47.617],[-122.677,47.612],[-122.587,47.529],[-122.558,47.463],[-122.554,47.406],[-122.579,47.293],[-122.605,47.275],[-122.648,47.281],[-122.709,47.317],[-122.72,47.305],[-122.767,47.218],[-122.785,47.225],[-122.813,47.329],[-122.828,47.336],[-122.918,47.289],[-122.957,47.244],[-122.986,47.173],[-123.026,47.138],[-122.914,47.131],[-122.813,47.145],[-122.731,47.112],[-122.702,47.111],[-122.626,47.144],[-122.605,47.168],[-122.543,47.275],[-122.511,47.295],[-122.464,47.296],[-122.421,47.312],[-122.353,47.371],[-122.353,47.395],[-122.374,47.529],[-122.367,47.604],[-122.381,47.628],[-122.41,47.652],[-122.407,47.676],[-122.385,47.716],[-122.381,47.753],[-122.403,47.784],[-122.392,47.821],[-122.331,47.899],[-122.32,47.933],[-122.241,48.012],[-122.263,48.043],[-122.317,48.081],[-122.353,48.114],[-122.389,48.166],[-122.417,48.183],[-122.425,48.176],[-122.385,48.09],[-122.396,48.084],[-122.493,48.131],[-122.518,48.159],[-122.529,48.199],[-122.522,48.229],[-122.468,48.258],[-122.403,48.268],[-122.41,48.295],[-122.489,48.374],[-122.543,48.411],[-122.583,48.428],[-122.637,48.433],[-122.662,48.446],[-122.669,48.465],[-122.659,48.491],[-122.626,48.498],[-122.543,48.487],[-122.497,48.506],[-122.5,48.538],[-122.515,48.555],[-122.511,48.669],[-122.543,48.761],[-122.561,48.777],[-122.579,48.779],[-122.601,48.767],[-122.651,48.763],[-122.687,48.794],[-122.723,48.854],[-122.788,48.992],[-122.687,48.992],[-122.259,48.992],[-121.834,48.992],[-121.406,48.992],[-120.981,48.992],[-120.556,48.992],[-120.128,48.992],[-119.703,48.992],[-119.275,48.992],[-118.85,48.992],[-118.421,48.992],[-117.997,48.992],[-117.568,48.992],[-117.143,48.992],[-116.719,48.992],[-116.29,48.992],[-115.865,48.992],[-115.437,48.992],[-115.012,48.992],[-114.584,48.992],[-114.159,48.992],[-113.734,48.992],[-113.306,48.992],[-112.881,48.992],[-112.453,48.992],[-112.028,48.992],[-111.599,48.992],[-111.175,48.992],[-110.746,48.992],[-110.321,48.992],[-109.896,48.992],[-109.468,48.992],[-109.043,48.992],[-108.615,48.992],[-108.19,48.992],[-107.762,48.992],[-107.337,48.992],[-106.908,48.992],[-106.484,48.992],[-106.059,48.992],[-105.63,48.992],[-105.206,48.992],[-104.777,48.992],[-104.352,48.992],[-103.924,48.992],[-103.499,48.992],[-103.074,48.992],[-102.646,48.992],[-102.221,48.992],[-101.793,48.992],[-101.368,48.992],[-100.94,48.992],[-100.515,48.992],[-100.086,48.992],[-99.662,48.992],[-99.237,48.992],[-98.808,48.992],[-98.384,48.992],[-97.955,48.992],[-97.53,48.992],[-97.102,48.992],[-96.677,48.992],[-96.252,48.992],[-95.824,48.992],[-95.399,48.992],[-95.162,48.992],[-95.158,49.202],[-95.154,49.369],[-94.938,49.35],[-94.874,49.319],[-94.856,49.305],[-94.859,49.258],[-94.841,49.119],[-94.805,49.003],[-94.712,48.864],[-94.712,48.862],[-94.704,48.808],[-94.676,48.774],[-94.622,48.742],[-94.413,48.704],[-94.056,48.659],[-93.851,48.607],[-93.804,48.55],[-93.707,48.525],[-93.563,48.538],[-93.462,48.562],[-93.38,48.617],[-93.257,48.63],[-93.156,48.626],[-93.052,48.619],[-92.998,48.612],[-92.836,48.567],[-92.732,48.532],[-92.584,48.465],[-92.501,48.435],[-92.462,48.366],[-92.415,48.277],[-92.35,48.277],[-92.3,48.329],[-92.174,48.338],[-92.004,48.301],[-91.857,48.197],[-91.648,48.105],[-91.518,48.058],[-91.389,48.058],[-91.22,48.105],[-91.043,48.194],[-90.917,48.209],[-90.842,48.201],[-90.798,48.131],[-90.744,48.105],[-90.608,48.112],[-90.32,48.098],[-90.093,48.117],[-90.039,48.078],[-89.992,48.015],[-89.902,47.996],[-89.776,48.015],[-89.549,47.999],[-89.455,47.996],[-89.272,48.02],[-89.185,48.048],[-89.063,48.093],[-88.897,48.156],[-88.613,48.263],[-88.379,48.303],[-88.159,48.225],[-87.987,48.157],[-87.922,48.13],[-87.745,48.06],[-87.493,47.961],[-87.209,47.848],[-86.921,47.736],[-86.673,47.637],[-86.496,47.567],[-86.428,47.539],[-86.233,47.459],[-86.039,47.38],[-85.845,47.3],[-85.654,47.22],[-85.459,47.14],[-85.265,47.06],[-85.071,46.98],[-84.876,46.9],[-84.826,46.767],[-84.779,46.637],[-84.667,46.543],[-84.563,46.458],[-84.502,46.461],[-84.441,46.498],[-84.401,46.515],[-84.336,46.519],[-84.192,46.55],[-84.149,46.543],[-84.124,46.527],[-84.124,46.503],[-84.127,46.484],[-84.149,46.444],[-84.117,46.371],[-84.109,46.289],[-84.088,46.227],[-84.03,46.147],[-83.976,46.085],[-83.911,46.072],[-83.764,46.109],[-83.67,46.123],[-83.616,46.118],[-83.526,46.059],[-83.479,46.024],[-83.469,45.994],[-83.591,45.817],[-83.397,45.729],[-83.181,45.633],[-82.918,45.519],[-82.759,45.447],[-82.551,45.347],[-82.515,45.204],[-82.486,45.083],[-82.446,44.916],[-82.407,44.744],[-82.367,44.573],[-82.327,44.392],[-82.281,44.192],[-82.241,44.015],[-82.198,43.823],[-82.137,43.571],[-82.191,43.474],[-82.306,43.264],[-82.407,43.073],[-82.417,43.017],[-82.489,42.739],[-82.547,42.625],[-82.644,42.559],[-82.745,42.493],[-82.867,42.385],[-83.004,42.331],[-83.073,42.3],[-83.109,42.251],[-83.148,42.142],[-83.141,41.975],[-83.029,41.833],[-82.867,41.753],[-82.691,41.675],[-82.439,41.675],[-82.212,41.779],[-81.975,41.889],[-81.762,41.988],[-81.507,42.104],[-81.276,42.21],[-81.028,42.248],[-80.682,42.3],[-80.247,42.366],[-80.034,42.441],[-79.761,42.54],[-79.447,42.651],[-79.174,42.748],[-79.037,42.802],[-78.94,42.864],[-78.915,42.909],[-78.922,42.935],[-78.947,42.962],[-78.979,42.981],[-79.012,42.996],[-79.026,43.017],[-79.03,43.062],[-79.048,43.086],[-79.066,43.106],[-79.059,43.277],[-79.084,43.331],[-79.17,43.467],[-79.001,43.527],[-78.846,43.583],[-78.72,43.625],[-78.457,43.632],[-78.216,43.63],[-77.878,43.63],[-77.597,43.628],[-77.266,43.628],[-77.075,43.626],[-76.819,43.628],[-76.697,43.784],[-76.585,43.925],[-76.463,44.057],[-76.247,44.215],[-76.186,44.243],[-76.15,44.303],[-76.02,44.362],[-75.876,44.416],[-75.819,44.468],[-75.793,44.498],[-75.401,44.772],[-75.178,44.899],[-74.998,44.97],[-74.857,45.003],[-74.764,45],[-74.71,45.003]]],[[[-72.51,40.986],[-72.582,40.922],[-72.517,40.915],[-72.46,40.934],[-72.409,40.972],[-72.287,41.024],[-72.183,41.047],[-72.15,41.052],[-72.103,41.015],[-72.003,41.045],[-71.902,41.061],[-72.337,40.894],[-72.427,40.875],[-72.557,40.826],[-72.676,40.79],[-72.762,40.778],[-73.194,40.654],[-73.23,40.651],[-73.266,40.663],[-73.623,40.601],[-73.767,40.592],[-73.9,40.571],[-73.803,40.621],[-73.799,40.64],[-73.824,40.656],[-73.875,40.651],[-73.929,40.599],[-74.015,40.581],[-74.033,40.639],[-74.004,40.684],[-73.965,40.726],[-73.878,40.792],[-73.756,40.833],[-73.695,40.87],[-73.651,40.838],[-73.644,40.882],[-73.608,40.906],[-73.572,40.92],[-73.486,40.92],[-73.443,40.927],[-73.407,40.941],[-73.374,40.944],[-73.277,40.923],[-73.187,40.93],[-73.111,40.956],[-73.032,40.965],[-72.831,40.972],[-72.625,40.991],[-72.543,41.028],[-72.373,41.125],[-72.273,41.153],[-72.427,41.038],[-72.51,40.986]]],[[[-68.186,44.333],[-68.244,44.314],[-68.309,44.321],[-68.309,44.269],[-68.316,44.25],[-68.384,44.277],[-68.413,44.295],[-68.41,44.364],[-68.348,44.43],[-68.298,44.456],[-68.237,44.439],[-68.19,44.364],[-68.186,44.333]]],[[[-74.188,40.522],[-74.235,40.519],[-74.188,40.614],[-74.101,40.658],[-74.069,40.649],[-74.069,40.616],[-74.08,40.587],[-74.137,40.542],[-74.188,40.522]]],[[[-70.509,41.377],[-70.786,41.328],[-70.829,41.359],[-70.761,41.373],[-70.674,41.448],[-70.617,41.456],[-70.527,41.415],[-70.509,41.377]]],[[[-71.243,41.491],[-71.29,41.465],[-71.347,41.469],[-71.319,41.507],[-71.308,41.561],[-71.279,41.62],[-71.265,41.639],[-71.232,41.654],[-71.243,41.491]]],[[[-69.979,41.265],[-70.055,41.25],[-70.231,41.286],[-70.087,41.318],[-70.062,41.328],[-70.044,41.375],[-70.041,41.397],[-69.986,41.298],[-69.979,41.265]]],[[[-75.635,35.856],[-75.649,35.835],[-75.718,35.946],[-75.649,35.91],[-75.635,35.88],[-75.635,35.856]]],[[[-75.545,35.24],[-75.678,35.212],[-75.689,35.222],[-75.538,35.278],[-75.487,35.479],[-75.48,35.571],[-75.505,35.736],[-75.502,35.769],[-75.48,35.717],[-75.455,35.564],[-75.466,35.448],[-75.509,35.28],[-75.545,35.24]]],[[[-75.783,35.189],[-75.963,35.118],[-75.984,35.123],[-75.865,35.174],[-75.783,35.189]]],[[[-76.503,34.643],[-76.528,34.632],[-76.438,34.757],[-76.258,34.915],[-76.207,34.939],[-76.359,34.804],[-76.503,34.643]]],[[[-82.036,26.454],[-82.072,26.428],[-82.144,26.447],[-82.183,26.482],[-82.201,26.548],[-82.14,26.476],[-82.115,26.461],[-82.036,26.454]]],[[[-82.083,26.553],[-82.086,26.494],[-82.137,26.593],[-82.169,26.7],[-82.122,26.666],[-82.083,26.553]]],[[[-80.383,25.141],[-80.581,24.954],[-80.56,25.001],[-80.481,25.102],[-80.455,25.15],[-80.405,25.18],[-80.355,25.233],[-80.351,25.298],[-80.279,25.341],[-80.257,25.348],[-80.383,25.141]]],[[[-91.792,29.501],[-91.832,29.487],[-91.997,29.573],[-92.008,29.61],[-91.925,29.645],[-91.875,29.641],[-91.796,29.598],[-91.767,29.584],[-91.756,29.567],[-91.763,29.539],[-91.792,29.501]]],[[[-97.016,27.902],[-97.037,27.9],[-96.987,27.982],[-96.98,28.015],[-96.9,28.117],[-96.857,28.133],[-96.839,28.089],[-96.922,28.016],[-97.016,27.902]]],[[[-96.764,28.153],[-96.8,28.148],[-96.756,28.202],[-96.681,28.23],[-96.519,28.334],[-96.454,28.341],[-96.418,28.376],[-96.404,28.381],[-96.414,28.337],[-96.544,28.275],[-96.764,28.153]]],[[[-97.354,27.299],[-97.386,27.242],[-97.376,27.329],[-97.296,27.523],[-97.131,27.778],[-97.059,27.822],[-97.25,27.541],[-97.354,27.299]]],[[[-95.039,29.146],[-95.09,29.136],[-94.87,29.29],[-94.827,29.341],[-94.769,29.339],[-94.866,29.252],[-95.039,29.146]]],[[[-97.17,26.159],[-97.185,26.114],[-97.268,26.331],[-97.401,26.82],[-97.408,27.1],[-97.386,27.197],[-97.35,26.801],[-97.203,26.299],[-97.17,26.159]]],[[[-71.365,41.486],[-71.394,41.467],[-71.405,41.515],[-71.383,41.571],[-71.365,41.571],[-71.355,41.541],[-71.365,41.486]]],[[[-74.134,39.68],[-74.249,39.529],[-74.253,39.559],[-74.105,39.746],[-74.134,39.68]]],[[[-75.333,37.889],[-75.379,37.872],[-75.225,38.073],[-75.138,38.24],[-75.099,38.299],[-75.135,38.181],[-75.203,38.073],[-75.333,37.889]]],[[[-76.546,34.655],[-76.567,34.653],[-76.607,34.663],[-76.661,34.684],[-76.675,34.7],[-76.621,34.695],[-76.546,34.655]]],[[[-81.334,24.65],[-81.366,24.629],[-81.381,24.636],[-81.381,24.666],[-81.42,24.733],[-81.42,24.751],[-81.323,24.685],[-81.319,24.668],[-81.334,24.65]]],[[[-80.83,24.803],[-80.848,24.803],[-80.841,24.819],[-80.801,24.846],[-80.787,24.836],[-80.787,24.82],[-80.83,24.803]]],[[[-80.639,24.904],[-80.664,24.898],[-80.625,24.942],[-80.614,24.938],[-80.639,24.904]]],[[[-81.046,24.716],[-81.089,24.694],[-81.136,24.711],[-81.085,24.733],[-80.931,24.76],[-80.988,24.728],[-81.046,24.716]]],[[[-81.42,30.971],[-81.463,30.728],[-81.481,30.815],[-81.485,30.898],[-81.453,30.947],[-81.42,30.971]]],[[[-81.568,24.6],[-81.633,24.589],[-81.579,24.629],[-81.561,24.688],[-81.532,24.643],[-81.532,24.614],[-81.568,24.6]]],[[[-80.185,27.278],[-80.171,27.206],[-80.261,27.376],[-80.376,27.643],[-80.437,27.851],[-80.394,27.794],[-80.355,27.679],[-80.185,27.278]]],[[[-81.784,24.544],[-81.809,24.543],[-81.813,24.558],[-81.769,24.577],[-81.737,24.575],[-81.741,24.555],[-81.784,24.544]]],[[[-88.89,29.712],[-88.944,29.66],[-88.941,29.681],[-88.901,29.733],[-88.872,29.752],[-88.89,29.712]]],[[[-88.559,30.216],[-88.57,30.205],[-88.66,30.226],[-88.714,30.245],[-88.721,30.264],[-88.573,30.23],[-88.559,30.216]]],[[[-88.073,30.252],[-88.159,30.231],[-88.289,30.233],[-88.318,30.24],[-88.264,30.254],[-88.109,30.273],[-88.073,30.252]]],[[[-89.225,30.084],[-89.221,30.037],[-89.268,30.061],[-89.34,30.063],[-89.311,30.079],[-89.286,30.094],[-89.275,30.112],[-89.185,30.169],[-89.211,30.125],[-89.225,30.084]]],[[[-88.829,29.808],[-88.854,29.777],[-88.829,29.928],[-88.869,30.056],[-88.825,30.001],[-88.811,29.933],[-88.829,29.808]]],[[[-84.909,29.643],[-85.009,29.606],[-85.117,29.632],[-85.049,29.638],[-85.002,29.627],[-84.876,29.679],[-84.811,29.718],[-84.736,29.733],[-84.909,29.643]]],[[[-68.622,44.196],[-68.662,44.177],[-68.701,44.182],[-68.701,44.232],[-68.69,44.248],[-68.676,44.257],[-68.654,44.243],[-68.622,44.196]]]]}},{"type":"Feature","properties":{"iso":"MX","name":"Mexico"},"geometry":{"type":"MultiPolygon","coordinates":[[[[-117.129,32.533],[-116.841,32.554],[-116.557,32.577],[-116.269,32.598],[-115.984,32.618],[-115.696,32.641],[-115.412,32.662],[-115.124,32.683],[-114.839,32.705],[-114.724,32.716],[-114.789,32.565],[-114.836,32.509],[-114.361,32.36],[-113.889,32.212],[-113.414,32.065],[-112.939,31.917],[-112.463,31.768],[-111.992,31.62],[-111.517,31.473],[-111.041,31.325],[-110.689,31.325],[-110.336,31.325],[-109.983,31.327],[-109.626,31.327],[-109.274,31.327],[-108.921,31.329],[-108.568,31.329],[-108.215,31.33],[-108.215,31.441],[-108.212,31.554],[-108.212,31.667],[-108.212,31.78],[-107.992,31.778],[-107.772,31.776],[-107.553,31.776],[-107.333,31.775],[-107.114,31.773],[-106.894,31.773],[-106.674,31.771],[-106.455,31.769],[-106.444,31.768],[-106.437,31.764],[-106.347,31.679],[-106.257,31.544],[-106.149,31.45],[-106.023,31.398],[-105.814,31.242],[-105.515,30.981],[-105.274,30.808],[-105.098,30.721],[-104.979,30.646],[-104.918,30.584],[-104.835,30.448],[-104.68,30.134],[-104.68,29.99],[-104.622,29.855],[-104.504,29.678],[-104.399,29.573],[-104.313,29.542],[-104.216,29.48],[-104.111,29.386],[-103.989,29.323],[-103.852,29.29],[-103.665,29.207],[-103.424,29.07],[-103.258,29.001],[-103.168,28.999],[-103.089,29.042],[-103.024,29.133],[-102.956,29.19],[-102.891,29.216],[-102.866,29.257],[-102.876,29.315],[-102.833,29.443],[-102.732,29.645],[-102.614,29.752],[-102.477,29.77],[-102.387,29.806],[-102.344,29.865],[-102.268,29.872],[-102.164,29.825],[-101.991,29.796],[-101.753,29.782],[-101.613,29.787],[-101.57,29.81],[-101.548,29.808],[-101.544,29.784],[-101.508,29.773],[-101.44,29.777],[-101.379,29.742],[-101.303,29.634],[-101.04,29.461],[-101.015,29.4],[-100.925,29.315],[-100.756,29.183],[-100.659,29.068],[-100.637,28.973],[-100.551,28.822],[-100.4,28.613],[-100.331,28.502],[-100.349,28.487],[-100.335,28.428],[-100.295,28.327],[-100.22,28.242],[-100.112,28.172],[-100,28.047],[-99.888,27.867],[-99.755,27.73],[-99.597,27.636],[-99.507,27.548],[-99.485,27.468],[-99.485,27.398],[-99.51,27.341],[-99.5,27.285],[-99.456,27.233],[-99.442,27.171],[-99.456,27.082],[-99.456,27.056],[-99.442,27.037],[-99.302,26.884],[-99.23,26.761],[-99.172,26.567],[-99.172,26.565],[-99.107,26.447],[-99.014,26.398],[-98.873,26.381],[-98.765,26.341],[-98.693,26.277],[-98.6,26.239],[-98.484,26.225],[-98.376,26.183],[-98.276,26.112],[-98.081,26.065],[-97.8,26.042],[-97.588,25.983],[-97.44,25.891],[-97.376,25.872],[-97.358,25.871],[-97.35,25.884],[-97.34,25.91],[-97.282,25.942],[-97.145,25.961],[-97.163,25.754],[-97.224,25.586],[-97.422,25.233],[-97.509,25.015],[-97.667,24.39],[-97.718,23.98],[-97.728,23.787],[-97.743,23.761],[-97.728,23.732],[-97.764,23.306],[-97.746,22.942],[-97.757,22.886],[-97.818,22.777],[-97.858,22.624],[-97.84,22.557],[-97.844,22.51],[-97.782,22.279],[-97.764,22.105],[-97.584,21.808],[-97.484,21.704],[-97.361,21.616],[-97.314,21.564],[-97.336,21.439],[-97.386,21.374],[-97.408,21.272],[-97.433,21.357],[-97.426,21.465],[-97.386,21.524],[-97.383,21.567],[-97.458,21.612],[-97.592,21.761],[-97.754,22.027],[-97.638,21.603],[-97.599,21.536],[-97.566,21.508],[-97.516,21.478],[-97.502,21.432],[-97.502,21.399],[-97.358,21.103],[-97.196,20.8],[-97.185,20.716],[-97.12,20.616],[-96.71,20.189],[-96.458,19.869],[-96.368,19.567],[-96.314,19.473],[-96.288,19.343],[-96.123,19.199],[-96.072,19.105],[-95.986,19.053],[-95.914,18.897],[-95.777,18.805],[-95.81,18.803],[-95.928,18.85],[-95.921,18.819],[-95.82,18.755],[-95.626,18.69],[-95.579,18.69],[-95.655,18.723],[-95.72,18.769],[-95.698,18.776],[-95.561,18.72],[-95.183,18.701],[-95.014,18.571],[-94.798,18.515],[-94.683,18.348],[-94.546,18.175],[-94.46,18.166],[-94.391,18.166],[-94.19,18.196],[-93.873,18.305],[-93.765,18.357],[-93.552,18.43],[-93.228,18.444],[-93.128,18.423],[-92.886,18.468],[-92.768,18.524],[-92.728,18.574],[-92.71,18.612],[-92.487,18.664],[-92.44,18.675],[-92.213,18.685],[-92.102,18.704],[-91.976,18.716],[-91.882,18.638],[-91.882,18.6],[-91.943,18.564],[-91.914,18.529],[-91.803,18.47],[-91.601,18.447],[-91.533,18.456],[-91.439,18.541],[-91.274,18.624],[-91.277,18.72],[-91.31,18.774],[-91.356,18.777],[-91.367,18.807],[-91.335,18.876],[-91.342,18.9],[-91.446,18.833],[-91.468,18.833],[-91.457,18.864],[-91.436,18.89],[-91.137,19.038],[-91.058,19.098],[-90.957,19.152],[-90.741,19.352],[-90.694,19.73],[-90.651,19.796],[-90.507,19.913],[-90.492,19.947],[-90.482,20.025],[-90.485,20.223],[-90.478,20.38],[-90.485,20.557],[-90.46,20.713],[-90.435,20.758],[-90.352,21.01],[-90.183,21.121],[-89.887,21.253],[-89.819,21.275],[-88.879,21.414],[-88.746,21.449],[-88.584,21.539],[-88.465,21.569],[-88.249,21.567],[-88.185,21.579],[-88.17,21.591],[-88.17,21.603],[-88.131,21.616],[-88.008,21.603],[-87.774,21.55],[-87.688,21.536],[-87.479,21.473],[-87.252,21.447],[-87.216,21.458],[-87.187,21.477],[-87.166,21.515],[-87.187,21.546],[-87.209,21.544],[-87.249,21.527],[-87.295,21.525],[-87.385,21.551],[-87.367,21.574],[-87.277,21.572],[-87.216,21.583],[-87.13,21.621],[-87.036,21.593],[-86.91,21.463],[-86.824,21.421],[-86.817,21.234],[-86.802,21.201],[-86.773,21.15],[-86.817,21.005],[-86.863,20.885],[-86.925,20.786],[-87.058,20.631],[-87.22,20.508],[-87.421,20.232],[-87.468,20.102],[-87.465,19.999],[-87.432,19.899],[-87.443,19.862],[-87.465,19.824],[-87.508,19.828],[-87.587,19.779],[-87.688,19.637],[-87.691,19.593],[-87.645,19.553],[-87.587,19.572],[-87.511,19.574],[-87.468,19.586],[-87.425,19.583],[-87.436,19.501],[-87.483,19.444],[-87.511,19.425],[-87.565,19.416],[-87.627,19.383],[-87.659,19.352],[-87.655,19.258],[-87.623,19.251],[-87.551,19.321],[-87.508,19.317],[-87.501,19.288],[-87.594,19.046],[-87.652,18.798],[-87.735,18.656],[-87.763,18.446],[-87.803,18.357],[-87.853,18.269],[-87.882,18.274],[-87.958,18.44],[-88.041,18.484],[-88.055,18.524],[-88.012,18.727],[-88.033,18.84],[-88.073,18.835],[-88.127,18.774],[-88.195,18.72],[-88.195,18.642],[-88.275,18.515],[-88.296,18.472],[-88.372,18.482],[-88.462,18.477],[-88.523,18.446],[-88.588,18.291],[-88.743,18.072],[-88.807,17.965],[-88.858,17.928],[-88.897,17.914],[-88.944,17.94],[-89.049,18],[-89.135,17.97],[-89.164,17.902],[-89.16,17.815],[-89.373,17.815],[-89.729,17.815],[-90.183,17.815],[-90.622,17.815],[-90.989,17.817],[-90.989,17.621],[-90.993,17.447],[-90.993,17.253],[-91.194,17.255],[-91.41,17.257],[-91.392,17.236],[-91.32,17.199],[-91.223,17.112],[-91.112,16.977],[-90.975,16.868],[-90.816,16.788],[-90.712,16.708],[-90.662,16.632],[-90.633,16.566],[-90.633,16.51],[-90.575,16.468],[-90.471,16.439],[-90.417,16.39],[-90.417,16.352],[-90.449,16.262],[-90.46,16.163],[-90.446,16.073],[-90.521,16.071],[-90.705,16.071],[-90.978,16.071],[-91.234,16.071],[-91.436,16.071],[-91.738,16.071],[-91.821,15.932],[-91.958,15.703],[-92.084,15.496],[-92.188,15.321],[-92.206,15.276],[-92.206,15.238],[-92.076,15.074],[-92.098,15.027],[-92.145,15.001],[-92.159,14.963],[-92.156,14.901],[-92.188,14.819],[-92.177,14.762],[-92.159,14.691],[-92.188,14.63],[-92.21,14.571],[-92.235,14.545],[-92.264,14.567],[-92.53,14.84],[-92.811,15.139],[-92.919,15.236],[-93.023,15.31],[-93.167,15.448],[-93.542,15.75],[-93.736,15.889],[-93.916,16.053],[-94.078,16.145],[-94.24,16.204],[-94.312,16.239],[-94.373,16.284],[-94.409,16.288],[-94.427,16.227],[-94.37,16.196],[-94.301,16.17],[-94.251,16.168],[-94.193,16.145],[-94.028,16.062],[-94.002,16.019],[-94.47,16.187],[-94.661,16.203],[-94.683,16.229],[-94.586,16.316],[-94.618,16.347],[-94.65,16.352],[-94.751,16.291],[-94.791,16.288],[-94.798,16.328],[-94.794,16.364],[-94.859,16.42],[-94.899,16.418],[-94.935,16.38],[-95.025,16.307],[-95.021,16.277],[-94.845,16.246],[-94.787,16.229],[-94.798,16.21],[-94.949,16.21],[-95.133,16.177],[-95.464,15.975],[-95.774,15.889],[-96.213,15.692],[-96.407,15.684],[-96.512,15.652],[-96.807,15.727],[-97.185,15.909],[-97.754,15.967],[-98.139,16.206],[-98.52,16.305],[-98.762,16.534],[-98.909,16.545],[-99.003,16.581],[-99.348,16.665],[-99.69,16.72],[-100.025,16.92],[-100.245,16.984],[-100.432,17.064],[-100.846,17.201],[-101.001,17.276],[-101.148,17.394],[-101.386,17.513],[-101.487,17.616],[-101.602,17.652],[-101.764,17.842],[-101.847,17.923],[-101.919,17.96],[-101.994,17.973],[-102.218,17.958],[-102.545,18.041],[-102.7,18.062],[-103.017,18.187],[-103.442,18.326],[-103.582,18.484],[-103.697,18.633],[-103.913,18.829],[-104.046,18.913],[-104.277,19.012],[-104.406,19.091],[-104.604,19.152],[-104.939,19.31],[-105.044,19.444],[-105.108,19.562],[-105.285,19.706],[-105.483,19.977],[-105.533,20.076],[-105.569,20.229],[-105.616,20.317],[-105.67,20.385],[-105.641,20.435],[-105.544,20.498],[-105.378,20.512],[-105.26,20.579],[-105.245,20.635],[-105.252,20.668],[-105.328,20.753],[-105.422,20.775],[-105.494,20.777],[-105.512,20.808],[-105.458,20.843],[-105.393,20.926],[-105.303,21.027],[-105.238,21.119],[-105.224,21.249],[-105.234,21.381],[-105.209,21.491],[-105.432,21.619],[-105.458,21.673],[-105.526,21.819],[-105.648,21.989],[-105.645,22.327],[-105.792,22.628],[-105.944,22.777],[-106.023,22.829],[-106.235,23.062],[-106.401,23.195],[-106.566,23.449],[-106.728,23.61],[-106.937,23.881],[-107.085,24.016],[-107.765,24.471],[-107.726,24.471],[-107.528,24.36],[-107.495,24.369],[-107.488,24.424],[-107.513,24.489],[-107.549,24.504],[-107.603,24.49],[-107.675,24.504],[-107.711,24.525],[-107.816,24.539],[-107.952,24.615],[-108.01,24.694],[-108.014,24.784],[-108.208,24.975],[-108.28,25.082],[-108.244,25.074],[-108.194,25.03],[-108.14,25.018],[-108.078,25.018],[-108.035,25.036],[-108.05,25.067],[-108.093,25.093],[-108.374,25.194],[-108.467,25.265],[-108.698,25.383],[-108.752,25.424],[-108.788,25.537],[-108.845,25.542],[-108.892,25.511],[-109.029,25.48],[-109.065,25.516],[-109.068,25.551],[-108.971,25.589],[-108.885,25.695],[-108.885,25.733],[-108.935,25.69],[-109.007,25.641],[-109.083,25.615],[-109.198,25.593],[-109.256,25.608],[-109.306,25.633],[-109.385,25.726],[-109.425,26.032],[-109.353,26.138],[-109.27,26.244],[-109.198,26.305],[-109.158,26.258],[-109.115,26.252],[-109.148,26.306],[-109.216,26.355],[-109.241,26.405],[-109.245,26.45],[-109.277,26.534],[-109.482,26.711],[-109.677,26.697],[-109.756,26.702],[-109.828,26.77],[-109.889,26.883],[-109.922,26.978],[-109.925,27.028],[-109.943,27.079],[-110.278,27.162],[-110.379,27.233],[-110.476,27.322],[-110.519,27.395],[-110.559,27.45],[-110.591,27.544],[-110.617,27.653],[-110.577,27.796],[-110.53,27.863],[-110.761,27.916],[-110.847,27.917],[-110.923,27.89],[-110.987,27.926],[-111.121,27.968],[-111.283,28.115],[-111.473,28.384],[-111.679,28.471],[-111.747,28.565],[-111.833,28.648],[-111.905,28.752],[-111.92,28.797],[-111.941,28.823],[-112.046,28.896],[-112.161,29.02],[-112.193,29.119],[-112.222,29.27],[-112.301,29.323],[-112.377,29.348],[-112.395,29.419],[-112.388,29.461],[-112.413,29.537],[-112.571,29.719],[-112.654,29.87],[-112.697,29.917],[-112.737,29.985],[-112.759,30.125],[-112.823,30.301],[-112.953,30.509],[-113.057,30.652],[-113.111,30.794],[-113.086,30.938],[-113.104,31.026],[-113.119,31.047],[-113.108,31.077],[-113.072,31.061],[-113.043,31.087],[-113.047,31.179],[-113.083,31.207],[-113.187,31.237],[-113.23,31.256],[-113.482,31.294],[-113.623,31.346],[-113.633,31.467],[-113.702,31.523],[-113.759,31.558],[-113.947,31.629],[-113.979,31.592],[-114.004,31.525],[-114.08,31.511],[-114.148,31.507],[-114.263,31.554],[-114.548,31.733],[-114.609,31.763],[-114.699,31.778],[-114.742,31.806],[-114.933,31.901],[-114.893,31.851],[-114.839,31.799],[-114.789,31.648],[-114.847,31.539],[-114.883,31.157],[-114.843,31.08],[-114.76,30.959],[-114.703,30.764],[-114.685,30.622],[-114.634,30.507],[-114.649,30.238],[-114.631,30.157],[-114.551,30.023],[-114.404,29.896],[-114.371,29.83],[-114.181,29.735],[-114.062,29.61],[-113.828,29.44],[-113.756,29.367],[-113.547,29.103],[-113.54,29.023],[-113.5,28.926],[-113.381,28.947],[-113.327,28.874],[-113.335,28.839],[-113.32,28.813],[-113.259,28.818],[-113.205,28.799],[-113.093,28.511],[-113.032,28.473],[-112.957,28.455],[-112.87,28.424],[-112.867,28.351],[-112.87,28.292],[-112.795,28.207],[-112.809,28.093],[-112.748,27.995],[-112.759,27.9],[-112.733,27.825],[-112.553,27.657],[-112.33,27.523],[-112.283,27.348],[-112.19,27.186],[-112.1,27.147],[-112.003,27.079],[-112.017,27.009],[-112.01,26.968],[-111.884,26.841],[-111.862,26.678],[-111.754,26.572],[-111.722,26.565],[-111.7,26.581],[-111.779,26.686],[-111.815,26.756],[-111.823,26.865],[-111.794,26.879],[-111.571,26.707],[-111.545,26.579],[-111.47,26.506],[-111.466,26.409],[-111.419,26.35],[-111.405,26.265],[-111.333,26.126],[-111.329,25.931],[-111.293,25.789],[-111.149,25.572],[-111.034,25.527],[-111.013,25.421],[-110.894,25.145],[-110.757,24.994],[-110.689,24.867],[-110.678,24.789],[-110.728,24.671],[-110.735,24.589],[-110.66,24.341],[-110.548,24.214],[-110.422,24.183],[-110.401,24.166],[-110.411,24.131],[-110.368,24.1],[-110.321,24.14],[-110.296,24.195],[-110.321,24.26],[-110.325,24.306],[-110.303,24.339],[-110.264,24.345],[-110.023,24.174],[-109.983,24.109],[-109.893,24.034],[-109.81,23.938],[-109.778,23.865],[-109.709,23.803],[-109.677,23.662],[-109.511,23.598],[-109.421,23.48],[-109.414,23.405],[-109.457,23.214],[-109.497,23.161],[-109.63,23.079],[-109.727,22.982],[-109.824,22.923],[-109.922,22.886],[-110.005,22.893],[-110.087,23.006],[-110.181,23.341],[-110.246,23.412],[-110.289,23.518],[-110.361,23.605],[-110.631,23.737],[-110.764,23.878],[-110.897,23.97],[-111.038,24.105],[-111.419,24.329],[-111.578,24.444],[-111.682,24.556],[-111.751,24.555],[-111.801,24.543],[-111.823,24.574],[-111.826,24.631],[-111.848,24.669],[-112.071,24.839],[-112.118,24.935],[-112.129,25.042],[-112.078,25.324],[-112.057,25.489],[-112.071,25.574],[-112.093,25.584],[-112.114,25.631],[-112.121,25.766],[-112.175,25.912],[-112.377,26.214],[-112.525,26.273],[-112.658,26.317],[-113.021,26.584],[-113.119,26.716],[-113.144,26.792],[-113.155,26.947],[-113.205,26.857],[-113.273,26.791],[-113.425,26.796],[-113.597,26.721],[-113.702,26.791],[-113.756,26.87],[-113.842,26.966],[-113.936,26.985],[-113.997,26.989],[-114.109,27.107],[-114.202,27.143],[-114.332,27.159],[-114.447,27.218],[-114.479,27.284],[-114.497,27.376],[-114.541,27.431],[-114.717,27.539],[-114.857,27.659],[-114.994,27.737],[-115.034,27.799],[-115.037,27.843],[-114.825,27.83],[-114.569,27.784],[-114.447,27.798],[-114.371,27.841],[-114.299,27.872],[-114.289,27.839],[-114.303,27.775],[-114.231,27.718],[-114.137,27.671],[-114.069,27.676],[-114.134,27.726],[-114.177,27.83],[-114.159,27.869],[-114.159,27.919],[-114.253,27.909],[-114.267,27.935],[-114.184,28.013],[-114.094,28.221],[-114.047,28.426],[-114.145,28.605],[-114.31,28.73],[-114.663,29.094],[-114.875,29.282],[-114.937,29.351],[-114.994,29.384],[-115.167,29.428],[-115.311,29.532],[-115.567,29.679],[-115.675,29.756],[-115.75,29.936],[-115.808,29.961],[-115.79,30.084],[-115.815,30.304],[-115.858,30.36],[-115.995,30.414],[-116.027,30.563],[-116.035,30.705],[-116.063,30.804],[-116.297,30.971],[-116.308,31.051],[-116.308,31.127],[-116.333,31.204],[-116.459,31.362],[-116.611,31.499],[-116.661,31.565],[-116.668,31.698],[-116.722,31.735],[-116.701,31.743],[-116.654,31.74],[-116.625,31.757],[-116.621,31.851],[-116.848,31.997],[-116.913,32.198],[-117.035,32.304],[-117.064,32.344],[-117.129,32.533]]],[[[-86.939,20.303],[-86.993,20.272],[-87.018,20.383],[-86.979,20.489],[-86.928,20.551],[-86.827,20.558],[-86.763,20.579],[-86.755,20.551],[-86.809,20.468],[-86.939,20.303]]],[[[-86.712,21.239],[-86.698,21.19],[-86.712,21.197],[-86.737,21.234],[-86.752,21.279],[-86.737,21.281],[-86.727,21.265],[-86.712,21.239]]],[[[-91.684,18.677],[-91.796,18.654],[-91.817,18.677],[-91.59,18.777],[-91.551,18.774],[-91.536,18.76],[-91.655,18.711],[-91.684,18.677]]]]}}]};
+// 스팟별 사진: Wikimedia Commons 커뮤니티 평가(추천·우수 사진) → 검색 순위 순 (조회수 API는 요청 제한으로 받지 못해 0)
+const SPOT_PHOTOS = {"midtown":[[{"file":"img/spots/midtown-0-1.jpg","title":"Times Square Ball from above.jpg","artist":"Anthony Quintano","license":"CC BY 2.0","page":"https://commons.wikimedia.org/wiki/File:Times_Square_Ball_from_above.jpg","views":0,"likes":3,"tags":["featured"]},{"file":"img/spots/midtown-0-2.jpg","title":"New York City (New York, USA), Times Square-Duffy Square -- 2012 -- 6380.jpg","artist":"Dietmar Rabich","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:New_York_City_(New_York,_USA),_Times_Square-Duffy_Square_--_2012_--_6380.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/midtown-0-5.jpg","title":"New york times square-terabass.jpg","artist":"Terabass","license":"CC BY-SA 3.0","page":"https://commons.wikimedia.org/wiki/File:New_york_times_square-terabass.jpg","views":0}],[{"file":"img/spots/midtown-1-2.jpg","title":"Bryant Park frozen fountain (61377).jpg","artist":"Rhododendrites","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Bryant_Park_frozen_fountain_(61377).jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/midtown-1-3.jpg","title":"Dancers in Bryant Park (91755).jpg","artist":"Rhododendrites","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Dancers_in_Bryant_Park_(91755).jpg","views":0,"likes":1,"tags":["quality"]}],[{"file":"img/spots/midtown-2-1.jpg","title":"Grand Central Station Main Concourse Rectilinear projection Jan 2006.jpg","artist":"Diliff","license":"CC BY 2.5","page":"https://commons.wikimedia.org/wiki/File:Grand_Central_Station_Main_Concourse_Rectilinear_projection_Jan_2006.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/midtown-2-2.jpg","title":"Grand Central Terminal Main Concourse 2019-10-03 20-02.jpg","artist":"Axel Tschentscher","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Grand_Central_Terminal_Main_Concourse_2019-10-03_20-02.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/midtown-2-3.jpg","title":"At New York City 2023 008.jpg","artist":"Photograph by Mike Peel (www.mikepeel.net).","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:At_New_York_City_2023_008.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/midtown-2-4.jpg","title":"At New York City 2023 010.jpg","artist":"Photograph by Mike Peel (www.mikepeel.net).","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:At_New_York_City_2023_010.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/midtown-2-5.jpg","title":"Grand Central Station Main Concourse Jan 2006.jpg","artist":"Original photography &amp; stitching by Diliff, horizontal correction by Janke","license":"CC BY 2.5","page":"https://commons.wikimedia.org/wiki/File:Grand_Central_Station_Main_Concourse_Jan_2006.jpg","views":0}],[{"file":"img/spots/midtown-3-1.jpg","title":"Manhattan at night north of Rockefeller Center (11226).jpg","artist":"Rhododendrites","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Manhattan_at_night_north_of_Rockefeller_Center_(11226).jpg","views":0,"likes":4,"tags":["featured","quality"]},{"file":"img/spots/midtown-3-2.jpg","title":"View of Empire State Building from Rockefeller Center New York City dllu.jpg","artist":"Dllu","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:View_of_Empire_State_Building_from_Rockefeller_Center_New_York_City_dllu.jpg","views":0,"likes":4,"tags":["featured","quality"]},{"file":"img/spots/midtown-3-3.jpg","title":"NYC Top of the Rock Pano.jpg","artist":"Daniel Schwen","license":"CC BY-SA 3.0","page":"https://commons.wikimedia.org/wiki/File:NYC_Top_of_the_Rock_Pano.jpg","views":0,"likes":3,"tags":["featured"]},{"file":"img/spots/midtown-3-4.jpg","title":"Manhattan at night south of Rockefeller Center (11215)a.jpg","artist":"Rhododendrites","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Manhattan_at_night_south_of_Rockefeller_Center_(11215)a.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/midtown-3-5.jpg","title":"Top of the Rock Observation Deck Rockefeller Center 1 MAM 2010 (31).JPG","artist":"Maria Azzurra Mugnai","license":"CC BY 3.0","page":"https://commons.wikimedia.org/wiki/File:Top_of_the_Rock_Observation_Deck_Rockefeller_Center_1_MAM_2010_(31).JPG","views":0}],[{"file":"img/spots/midtown-4-1.jpg","title":"Manhattan from Weehawken, NJ.jpg","artist":"Dmitry Avdeev","license":"CC BY-SA 3.0","page":"https://commons.wikimedia.org/wiki/File:Manhattan_from_Weehawken,_NJ.jpg","views":0,"likes":3,"tags":["featured"]},{"file":"img/spots/midtown-4-2.jpg","title":"New York City (New York, USA), Empire State Building -- 2012 -- 6436.jpg","artist":"Dietmar Rabich","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:New_York_City_(New_York,_USA),_Empire_State_Building_--_2012_--_6436.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/midtown-4-3.jpg","title":"New York City (New York, USA), Empire State Building -- 2012 -- 6440.jpg","artist":"Dietmar Rabich","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:New_York_City_(New_York,_USA),_Empire_State_Building_--_2012_--_6440.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/midtown-4-4.jpg","title":"At New York City 2023 031 - Empire State Building seen from the High Line.jpg","artist":"Photograph by Mike Peel (www.mikepeel.net).","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:At_New_York_City_2023_031_-_Empire_State_Building_seen_from_the_High_Line.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/midtown-4-5.jpg","title":"Alexandria Center and Empire State Building, New York City, 20231001 1100 0997.jpg","artist":"Jakub Hałun","license":"CC BY 4.0","page":"https://commons.wikimedia.org/wiki/File:Alexandria_Center_and_Empire_State_Building,_New_York_City,_20231001_1100_0997.jpg","views":0,"likes":1,"tags":["quality"]}]],"central":[[{"file":"img/spots/central-0-2.jpg","title":"Columbus Circle.jpg","artist":"Matt &amp; Janet Dustin from Greeley, CO, USA","license":"CC BY 2.0","page":"https://commons.wikimedia.org/wiki/File:Columbus_Circle.jpg","views":0},{"file":"img/spots/central-0-3.jpg","title":"New York 11 - 28 - Columbus Circle from the Time Warner Centre (6598351025).jpg","artist":"McKay Savage from London, UK","license":"CC BY 2.0","page":"https://commons.wikimedia.org/wiki/File:New_York_11_-_28_-_Columbus_Circle_from_the_Time_Warner_Centre_(6598351025).jpg","views":0},{"file":"img/spots/central-0-4.jpg","title":"Columbus Circle traffic 24 Mar 2015.jpg","artist":"Doorknob747","license":"CC0","page":"https://commons.wikimedia.org/wiki/File:Columbus_Circle_traffic_24_Mar_2015.jpg","views":0},{"file":"img/spots/central-0-5.jpg","title":"Columbus Circle 2015.JPG","artist":"Steven Lek","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Columbus_Circle_2015.JPG","views":0}],[{"file":"img/spots/central-1-1.jpg","title":"Bow Bridge panorama Central Park (86746p).jpg","artist":"Rhododendrites","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Bow_Bridge_panorama_Central_Park_(86746p).jpg","views":0,"likes":4,"tags":["featured","quality"]},{"file":"img/spots/central-1-2.jpg","title":"Central Park New York May 2015 002.jpg","artist":"King of Hearts","license":"CC BY-SA 3.0","page":"https://commons.wikimedia.org/wiki/File:Central_Park_New_York_May_2015_002.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/central-1-3.jpg","title":"2024-11-19-Bow Bridge (Central Park)-0644.jpg","artist":"Superbass","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:2024-11-19-Bow_Bridge_(Central_Park)-0644.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/central-1-4.jpg","title":"Bow Bridge over the Lake, Central Park, Manhattan, New York.jpg","artist":"Christian David","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Bow_Bridge_over_the_Lake,_Central_Park,_Manhattan,_New_York.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/central-1-5.jpg","title":"Bow Bridge with the Central Park South skyline, Central Park, Manhattan, New York.jpg","artist":"Christian David","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Bow_Bridge_with_the_Central_Park_South_skyline,_Central_Park,_Manhattan,_New_York.jpg","views":0,"likes":1,"tags":["quality"]}],[{"file":"img/spots/central-2-1.jpg","title":"Bethesda Fountain (81527).jpg","artist":"Rhododendrites","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Bethesda_Fountain_(81527).jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/central-2-2.jpg","title":"Bethesda terrace (11143p).jpg","artist":"Rhododendrites","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Bethesda_terrace_(11143p).jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/central-2-3.jpg","title":"Bethesda Fountain and the Lake, Central Park, Manhattan, New York.jpg","artist":"Christian David","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Bethesda_Fountain_and_the_Lake,_Central_Park,_Manhattan,_New_York.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/central-2-4.jpg","title":"Bethesda Terrace and 432 Park Avenue from the Lake, Central Park, Manhattan, New York.jpg","artist":"Christian David","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Bethesda_Terrace_and_432_Park_Avenue_from_the_Lake,_Central_Park,_Manhattan,_New_York.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/central-2-5.jpg","title":"Angel of the Waters Fountain and Bethesda Terrace, Central Park, NYC.jpg","artist":"Ahodges7","license":"CC BY-SA 3.0","page":"https://commons.wikimedia.org/wiki/File:Angel_of_the_Waters_Fountain_and_Bethesda_Terrace,_Central_Park,_NYC.jpg","views":0}],[{"file":"img/spots/central-3-1.jpg","title":"Turtle Pond, Central Park, New York City, 20231004 1640 2116.jpg","artist":"Jakub Hałun","license":"CC BY 4.0","page":"https://commons.wikimedia.org/wiki/File:Turtle_Pond,_Central_Park,_New_York_City,_20231004_1640_2116.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/central-3-2.jpg","title":"Turtle Pond, Central Park, New York City, 20231004 1642 2117.jpg","artist":"Jakub Hałun","license":"CC BY 4.0","page":"https://commons.wikimedia.org/wiki/File:Turtle_Pond,_Central_Park,_New_York_City,_20231004_1642_2117.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/central-3-3.jpg","title":"Turtle Pond, Central Park, New York City, 20231004 1646 2119.jpg","artist":"Jakub Hałun","license":"CC BY 4.0","page":"https://commons.wikimedia.org/wiki/File:Turtle_Pond,_Central_Park,_New_York_City,_20231004_1646_2119.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/central-3-4.jpg","title":"Belvedere Castle and Turtle Pond, Central Park, Manhattan, New York.jpg","artist":"Christian David","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Belvedere_Castle_and_Turtle_Pond,_Central_Park,_Manhattan,_New_York.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/central-3-5.jpg","title":"Belvedere Castle, Central Park.jpg","artist":"Stig Nygaard from Copenhagen, Denmark","license":"CC BY 2.0","page":"https://commons.wikimedia.org/wiki/File:Belvedere_Castle,_Central_Park.jpg","views":0}],[{"file":"img/spots/central-4-3.jpg","title":"Metropolitan Museum of Art, New York City NY, entrance.jpg","artist":"Arad","license":"CC BY-SA 3.0","page":"https://commons.wikimedia.org/wiki/File:Metropolitan_Museum_of_Art,_New_York_City_NY,_entrance.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/central-4-4.jpg","title":"Paul Cézanne - Mont Sainte-Victoire and the Viaduct of the Arc River Valley (Metropolitan Museum of Art).jpg","artist":"Paul Cézanne","license":"Public domain","page":"https://commons.wikimedia.org/wiki/File:Paul_C%C3%A9zanne_-_Mont_Sainte-Victoire_and_the_Viaduct_of_the_Arc_River_Valley_(Metropolitan_Museum_of_Art).jpg","views":0},{"file":"img/spots/central-4-5.jpg","title":"Winslow Homer - The Gulf Stream - Metropolitan Museum of Art.jpg","artist":"Winslow Homer","license":"Public domain","page":"https://commons.wikimedia.org/wiki/File:Winslow_Homer_-_The_Gulf_Stream_-_Metropolitan_Museum_of_Art.jpg","views":0}]],"downtown":[[{"file":"img/spots/downtown-0-1.jpg","title":"Battery Park City New York January 2018 002.jpg","artist":"King of Hearts","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Battery_Park_City_New_York_January_2018_002.jpg","views":0,"likes":4,"tags":["featured","quality"]},{"file":"img/spots/downtown-0-2.jpg","title":"Battery Park City New York January 2018 001.jpg","artist":"King of Hearts","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Battery_Park_City_New_York_January_2018_001.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/downtown-0-4.jpg","title":"Battery Park.JPG","artist":"Gryffindor","license":"CC BY-SA 3.0","page":"https://commons.wikimedia.org/wiki/File:Battery_Park.JPG","views":0},{"file":"img/spots/downtown-0-5.jpg","title":"Battery Park City.jpg","artist":"Battery_Park_City_8952.JPG: Gryffindor Battery_Park_City_8953.JPG: Gryffindor Battery_Park_City_8954.JPG: Gryffindor derivative work: →AzaToth","license":"CC BY-SA 3.0","page":"https://commons.wikimedia.org/wiki/File:Battery_Park_City.jpg","views":0}],[{"file":"img/spots/downtown-1-3.jpg","title":"Shooting Charging Bull.jpg","artist":"Beyond My Ken","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Shooting_Charging_Bull.jpg","views":0},{"file":"img/spots/downtown-1-4.jpg","title":"New York City Mai 2009 PD 034.JPG","artist":"Bin im Garten","license":"CC BY-SA 3.0","page":"https://commons.wikimedia.org/wiki/File:New_York_City_Mai_2009_PD_034.JPG","views":0},{"file":"img/spots/downtown-1-5.jpg","title":"USA-99-Wall Street.jpg","artist":"Art Palmer","license":"CC BY-SA 3.0","page":"https://commons.wikimedia.org/wiki/File:USA-99-Wall_Street.jpg","views":0}],[{"file":"img/spots/downtown-2-1.jpg","title":"New York - National September 11 Memorial South Pool - April 2012 - 9693C.jpg","artist":"NormanB","license":"CC BY-SA 3.0","page":"https://commons.wikimedia.org/wiki/File:New_York_-_National_September_11_Memorial_South_Pool_-_April_2012_-_9693C.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/downtown-2-2.jpg","title":"National September 11 Memorial, World Trade Center, Manhattan, New York.jpg","artist":"Christian David","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:National_September_11_Memorial,_World_Trade_Center,_Manhattan,_New_York.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/downtown-2-3.jpg","title":"North reflecting pool of the National September 11 Memorial, New York City.jpg","artist":"Christian David","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:North_reflecting_pool_of_the_National_September_11_Memorial,_New_York_City.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/downtown-2-4.jpg","title":"North reflecting pool of the National September 11 Memorial from south, New York City.jpg","artist":"Christian David","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:North_reflecting_pool_of_the_National_September_11_Memorial_from_south,_New_York_City.jpg","views":0,"likes":1,"tags":["quality"]},{"file":"img/spots/downtown-2-5.jpg","title":"10.2012 South Pool National September 11 Memorial 02.JPG","artist":"Farragutful","license":"CC BY-SA 3.0","page":"https://commons.wikimedia.org/wiki/File:10.2012_South_Pool_National_September_11_Memorial_02.JPG","views":0}],[{"file":"img/spots/downtown-3-2.jpg","title":"Lower Manhattan from Brooklyn May 2015 panorama.jpg","artist":"King of Hearts","license":"CC BY-SA 3.0","page":"https://commons.wikimedia.org/wiki/File:Lower_Manhattan_from_Brooklyn_May_2015_panorama.jpg","views":0,"likes":4,"tags":["featured","quality"]},{"file":"img/spots/downtown-3-3.jpg","title":"Brooklyn Bridge August 2017.jpg","artist":"Arild Vågen","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Brooklyn_Bridge_August_2017.jpg","views":0,"likes":4,"tags":["featured","quality"]},{"file":"img/spots/downtown-3-4.jpg","title":"Pont de Brooklyn de nuit - Octobre 2008 edit.jpg","artist":"Martin St-Amant (S23678)","license":"CC BY 3.0","page":"https://commons.wikimedia.org/wiki/File:Pont_de_Brooklyn_de_nuit_-_Octobre_2008_edit.jpg","views":0,"likes":3,"tags":["featured"]},{"file":"img/spots/downtown-3-5.jpg","title":"New York City (New York, USA), Brooklyn Bridge -- 2012 -- 6630.jpg","artist":"Dietmar Rabich","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:New_York_City_(New_York,_USA),_Brooklyn_Bridge_--_2012_--_6630.jpg","views":0,"likes":1,"tags":["quality"]}],[{"file":"img/spots/downtown-4-1.jpg","title":"Dumbo street, NYC.jpg","artist":"valor kopeny","license":"CC0","page":"https://commons.wikimedia.org/wiki/File:Dumbo_street,_NYC.jpg","views":0},{"file":"img/spots/downtown-4-2.jpg","title":"Manhattan through Dumbo (Unsplash).jpg","artist":"Redd Angelo reddangelo16","license":"CC0","page":"https://commons.wikimedia.org/wiki/File:Manhattan_through_Dumbo_(Unsplash).jpg","views":0},{"file":"img/spots/downtown-4-5.jpg","title":"55 Washington Street, Brooklyn NY.jpg","artist":"(User:Wgreaves)","license":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:55_Washington_Street,_Brooklyn_NY.jpg","views":0}]],"hotelzone":[[]]};
+</script>
+<script>
+/* ───────────────── 데이터 ───────────────── */
+// 원화 환산 환율 (원 / 1단위): 은행 고시 환율을 확인하지 못해 2026년 말 시세를 반올림한 개략값 — 예약 전에 다시 확인할 것
+// USD 약 1,340원, MXN은 달러 환산(1달러 ≈ 18.3페소)으로 계산
+const FX_KRW = { USD: 1340.00, MXN: 73.00 };
+const FX_NOTE = '2026.12 개략 환율(은행 고시 미확인, 출발 전 재확인)';
+// 항공편 (비어 있으면 항공편 카드를 숨김). plus: 도착이 다음 날이면 1, stop: 경유편이면 true
+const FLIGHT_PLAN = [
+  { date: '3/15 (월)', kind: 'IN', from: '인천 ICN', to: '뉴욕 JFK', dep: '미정', arr: '미정', dur: '약 14시간', carrier: '대한항공', note: '날짜변경선을 넘어 같은 날 도착 · 시각은 예약 전 확인 · 미국은 3/14부터 서머타임' },
+  { date: '3/17 (수)', from: '뉴욕 JFK·EWR', to: '칸쿤 CUN', dep: '미정', arr: '미정', dur: '약 4시간 30분', carrier: '제트블루·델타·아메리칸 등', note: '칸쿤은 서머타임이 없어 뉴욕보다 1시간 늦음 · 호텔 체크아웃 후 3시간 전 공항' },
+  { date: '3/23 (화)', kind: 'OUT', from: '칸쿤 CUN', to: '인천 ICN', dep: '미정', arr: '미정', plus: 1, stop: true, dur: '약 22시간 (경유 포함)', carrier: '미국 허브(댈러스 등) 경유', note: '인천행 직항 없음 · 미국 경유라 ESTA 필요 · 3/24 (수) 도착 예정' },
+];
+const FLIGHT_NOTE = '다구간 검색 전 예상 (예약 전)';
+// 여행 기본 정보 (헤더 밖에서 쓰는 문구·지도 범위)
+const TRIP = {
+  title: '뉴욕 & 칸쿤 허니문 8박 10일',
+  dates: '2027.03.15 (월) – 03.24 (수)',
+  route: '인천 ✈ 뉴욕(센트럴파크·다운타운) ✈ 칸쿤(이슬라 무헤레스·치첸이트사·툴룸·플라야 델 카르멘) ✈ 인천',
+  inout: '뉴욕 IN · 칸쿤 OUT 다구간 항공권 (되돌아가는 이동 없음)',
+  stay: '뉴욕 호텔 2 · 칸쿤 올인클루시브 리조트 6 (시크릿 더 바인 · 중간 등급 성인 전용) = 8박 (+ 귀국편 기내 1박)',
+  overview: [[18.6, -91.5], [42.6, -69.5]],
+  maxBounds: [[8, -108], [52, -58]],
+  minZoom: 3,
+};
+
+// 국가·지역 (뉴욕=미국, 칸쿤=멕시코)
+const COUNTRIES = {
+  US: { name: '뉴욕', en: 'NEW YORK · USA', pin: [41.9, -76.3], bounds: [[40.68, -74.05], [40.82, -73.92]], money: '미국 달러(USD) · US$1 ≈ 1,340원', nights: '2박 (맨해튼)' },
+  MX: { name: '칸쿤', en: 'CANCÚN · MEXICO', pin: [20.35, -88.9], bounds: [[20.0, -88.8], [21.35, -86.6]], money: '멕시코 페소(MXN) · MX$1 ≈ 73원 (달러도 널리 통용)', nights: '6박 (호텔존 올인클루시브)' },
+};
+
+// 관광지 = 상세 핀
+const PLACES = [
+  {
+    id: 'midtown', c: 'US', n: 1, name: '미드타운 맨해튼', en: 'Midtown Manhattan', ll: [40.7566, -73.984], days: 'Day 1 · 도착일 저녁', zoom: 15,
+    desc: '타임스퀘어와 록펠러 센터, 엠파이어 스테이트 빌딩이 반경 1km 안에 모인 뉴욕의 중심. 밤에도 환해 도착한 날 저녁에 걷기 좋습니다.',
+    famous: ['타임스퀘어의 전광판 거리', '록펠러 센터와 탑 오브 더 락 전망대', '엠파이어 스테이트 빌딩', '그랜드 센트럴 터미널의 별자리 천장'],
+    enjoy: ['탑 오브 더 락에서 일몰~야경 (엠파이어 스테이트가 정면에 보임)', '브로드웨이 뮤지컬 관람', '브라이언트 파크 잔디밭 휴식', '그랜드 센트럴 마켓 간식'],
+    cost: [['탑 오브 더 락 전망대', '약 US$40–50 (시간대별 변동)'], ['브로드웨이 뮤지컬 (선택)', '약 US$100–250'], ['지하철 1회 (OMNY)', '약 US$3'], ['숙박 (2인 1실)', 'US$250–450 / 박'], ['식사 1인', 'US$30–70']],
+    spots: [
+      { name: '타임스퀘어', ll: [40.758, -73.9855], desc: '전광판이 밤새 켜진 교차로. 극장가인 브로드웨이가 바로 옆입니다.' },
+      { name: '브라이언트 파크', ll: [40.7536, -73.9832], how: '도보 8분', desc: '도서관 뒤 잔디 공원. 3월엔 아직 쌀쌀하지만 야외 카페 거리가 열립니다.' },
+      { name: '그랜드 센트럴 터미널', ll: [40.7527, -73.9772], how: '도보 8분', desc: '1913년 개장한 기차역. 중앙홀 천장의 별자리 그림이 유명합니다.' },
+      { name: '록펠러 센터 (탑 오브 더 락)', ll: [40.7587, -73.9787], how: '도보 10분', desc: '전망대에서 센트럴파크와 엠파이어 스테이트가 한 번에 보입니다. 일몰 시간대 예약을 추천합니다.' },
+      { name: '엠파이어 스테이트 빌딩', ll: [40.7484, -73.9857], how: '도보 20분 · 지하철 1정거장', desc: '1931년에 지은 102층 빌딩. 밤에는 색이 바뀌는 조명이 켜집니다.' },
+    ],
+    warn: { lv: 'warn', t: '3월은 쌀쌀 · 인기 전망대 사전 예약', d: '3월 뉴욕은 낮 최고 약 8–10°C, 밤에는 0°C 안팎이고 눈·비가 올 수 있습니다. 탑 오브 더 락 등은 일몰 시간대가 먼저 매진되니 미리 예약하세요.' },
+  },
+  {
+    id: 'central', c: 'US', n: 2, name: '센트럴파크 · 어퍼 맨해튼', en: 'Central Park & Upper Side', ll: [40.7735, -73.9712], days: 'Day 2 오전', zoom: 15,
+    desc: '맨해튼 한가운데 약 340만㎡ 크기의 도시 공원. 영화에 자주 나오는 베데스다 분수와 보우 브리지, 공원 동쪽 끝의 메트로폴리탄 미술관이 걸어서 이어집니다.',
+    famous: ['베데스다 분수와 테라스', '영화 속 단골 보우 브리지', '벨베데레 성 전망대', '메트로폴리탄 미술관 (메트)'],
+    enjoy: ['공원 남쪽에서 북쪽으로 산책 (약 2시간)', '메트 정원과 지붕 전망 (개방 시)', '호수 보트·자전거 (날씨 좋을 때)', '5번가 쇼핑 거리'],
+    cost: [['센트럴파크 입장', '무료'], ['메트로폴리탄 미술관 (외국인 일반)', '약 US$30'], ['지하철 1회', '약 US$3'], ['식사 1인', 'US$25–60']],
+    spots: [
+      { name: '컬럼버스 서클', ll: [40.7681, -73.9819], desc: '센트럴파크 남서쪽 입구 광장. 지하철 A·B·C·D·1호선이 모입니다.' },
+      { name: '보우 브리지', ll: [40.7757, -73.9718], how: '도보 20분', desc: '호수 위로 걸린 주철 다리. 〈나 홀로 집에 2〉 등 영화에 자주 나옵니다.' },
+      { name: '베데스다 분수', ll: [40.774, -73.9714], how: '도보 3분', desc: '아케이드 아래 천사상이 서 있는 분수. 이른 아침에는 한산합니다.' },
+      { name: '벨베데레 성', ll: [40.7794, -73.9692], how: '도보 10분', desc: '공원에서 가장 높은 바위 위 작은 성. 공원과 도시가 내려다보입니다.' },
+      { name: '메트로폴리탄 미술관', ll: [40.7794, -73.9632], how: '도보 8분', desc: '이집트 신전부터 인상파까지 소장한 세계 3대 미술관. 하루로는 부족해 관심 전시만 고르는 편이 좋습니다.' },
+    ],
+    warn: { lv: 'ok', t: '연중 개방', d: '공원은 연중 열려 있습니다. 메트는 수요일 휴관인 경우가 있어 방문일(3/16 화)은 괜찮지만 개관 시간을 확인하세요. 3월 초에는 아직 나뭇잎이 없는 겨울 풍경입니다.' },
+  },
+  {
+    id: 'downtown', c: 'US', n: 3, name: '다운타운 · 브루클린 브리지', en: 'Lower Manhattan & Brooklyn', ll: [40.71, -74.0], days: 'Day 2 오후', zoom: 14,
+    desc: '월가와 9/11 추모 공원, 자유의 여신상 페리 선착장, 브루클린 브리지가 이어지는 맨해튼 남쪽 끝. 일몰에는 다리를 건너 덤보에서 맨해튼 스카이라인을 봅니다.',
+    famous: ['자유의 여신상 (페리로 접근)', '9/11 메모리얼 풀', '월가의 황소상', '브루클린 브리지와 덤보 포토 스폿'],
+    enjoy: ['배터리 파크에서 페리로 자유의 여신상 (약 3시간)', '9/11 메모리얼과 박물관', '브루클린 브리지 도보 횡단 (약 30분)', '덤보 워싱턴 스트리트에서 다리 사진'],
+    cost: [['자유의 여신상 페리 (리버티·엘리스 섬)', '약 US$25–30 (왕복)'], ['9/11 박물관', '약 US$35'], ['브루클린 브리지 도보', '무료'], ['지하철 1회', '약 US$3']],
+    spots: [
+      { name: '배터리 파크', ll: [40.7033, -74.017], desc: '맨해튼 남쪽 끝 공원. 자유의 여신상·엘리스 섬 페리가 여기서 출발합니다.' },
+      { name: '월가 황소상', ll: [40.7056, -74.0134], how: '도보 8분', desc: '증권가의 상징 청동 황소. 아침 일찍 가야 줄이 짧습니다.' },
+      { name: '9/11 메모리얼', ll: [40.7115, -74.0134], how: '도보 5분', desc: '쌍둥이 빌딩 자리에 만든 두 개의 추모 풀. 이름이 새겨진 난간을 둘러볼 수 있습니다.' },
+      { name: '브루클린 브리지 (맨해튼 쪽)', ll: [40.7061, -73.9969], how: '지하철 5분 + 도보', desc: '1883년 완공된 석조 현수교. 보행자 길이 위층에 있습니다.' },
+      { name: '덤보 워싱턴 스트리트', ll: [40.7033, -73.9893], how: '다리 도보 30분', desc: '건물 사이로 맨해튼 다리가 액자처럼 보이는 유명 포토 스폿.' },
+    ],
+    warn: { lv: 'warn', t: '자유의 여신상 페리 사전 예약 · 강풍 시 결항', d: '페리는 공식 판매처에서 미리 예약해야 하고, 강풍·한파 때 결항되거나 지연될 수 있습니다. 왕관 입장은 별도 예약이 필요합니다.' },
+  },
+  {
+    id: 'hotelzone', c: 'MX', n: 4, name: '칸쿤 호텔존 · 올인클루시브', en: 'Cancún Hotel Zone · All-inclusive', ll: [21.115, -86.765], days: 'Day 3 · Day 7–9 · 6박 숙소', zoom: 12,
+    desc: '칸쿤 본토와 이어진 길이 약 22km의 L자 모양 모래섬. 한쪽은 카리브해, 한쪽은 니춥테 석호이고 그 사이에 리조트가 줄지어 있습니다. 식사·음료가 포함된 성인 전용 올인클루시브 리조트에서 6박을 머물며, 당일치기 3번 사이사이 리조트에서 쉬는 일정입니다.',
+    famous: ['에메랄드빛 카리브해 해변', '성인 전용 올인클루시브 리조트', '플라야 델피네스의 "CANCÚN" 사인', '엘 레이 마야 유적'],
+    enjoy: ['리조트 해변 카바나에서 하루 종일 휴식', '리조트 스파 커플 트리트먼트', '리조트 안 레스토랑 돌며 저녁 (일부는 예약·복장 규정)', '플라야 델피네스 일몰 사진'],
+    cost: [['숙소 · 시크릿 더 바인 (중간 등급)', 'US$450–600 / 박 (2인, 식음료·세금 포함)'], ['리조트 스파 (별도)', '1인 약 US$150–250'], ['엘 레이 유적 입장', '약 MX$100'], ['호텔존 버스 (R1·R2)', '약 MX$12–15']],
+    spots: [
+      { name: '플라야 투르투가스', ll: [21.1827, -86.8], desc: '호텔존 북쪽의 잔잔한 해변. 파도가 약해 수영하기 좋고 이슬라 무헤레스행 페리 선착장과 가깝습니다.' },
+      { name: '라 이슬라 쇼핑 빌리지', ll: [21.1124, -86.7573], how: '버스 R1 약 25분', desc: '호텔존 중심의 야외 쇼핑 단지. 석호가 보이는 식당가와 작은 수족관이 있습니다.' },
+      { name: '시크릿 더 바인 (숙소)', ll: [21.0995, -86.765], how: '버스 약 5분', desc: '호텔존 km 14.5의 성인 전용 올인클루시브. 바다 전망 객실과 루프톱 레스토랑, 스파가 있고 식음료가 포함됩니다. 성인 전용이라 봄방학 성수기에도 비교적 조용합니다. 3월 2인 1박 약 US$450–600.' },
+      { name: '엘 레이 유적', ll: [21.0773, -86.777], how: '버스 약 10분', desc: '호텔존 남쪽의 작은 마야 유적. 이구아나가 곳곳에 있어 가볍게 둘러보기 좋습니다.' },
+      { name: '플라야 델피네스', ll: [21.0575, -86.7794], how: '버스 약 5분', desc: '호텔존에서 리조트에 막히지 않은 공공 해변. 일몰 무렵 "CANCÚN" 사인이 붐빕니다.' },
+    ],
+    warn: { lv: 'warn', t: '3월 중순은 미국 봄방학 성수기', d: '3월 중순 칸쿤은 미국 대학생 봄방학으로 붐비고 요금이 연중 가장 높은 편입니다. 조용히 쉬려면 성인 전용 리조트를 고르고 일찍 예약하세요. 해변은 깃발 색(녹색 안전·노랑 주의·빨강 수영 금지)을 따르고, 해초(사르가소)는 4–8월에 많고 3월은 적은 편입니다.' },
+  },
+  {
+    id: 'mujeres', c: 'MX', n: 5, name: '이슬라 무헤레스', en: 'Isla Mujeres', ll: [21.231, -86.731], days: 'Day 4 오전 · 반나절', zoom: 12,
+    desc: '칸쿤 앞바다 약 8km 거리의 작은 섬. 골프 카트로 돌아볼 수 있을 만큼 작고, 북쪽 플라야 노르테는 얕고 맑은 바다로 유명합니다.',
+    famous: ['플라야 노르테의 얕은 청록빛 바다', '골프 카트로 도는 섬 일주', '푼타 수르 절벽과 조각 공원', '카리브해 해산물'],
+    enjoy: ['페리 20분으로 이동해 골프 카트 대여', '플라야 노르테에서 해수욕', '푼타 수르 절벽 전망', '마을에서 해산물 점심'],
+    cost: [['페리 왕복 (푸에르토 후아레스)', '약 US$20–25'], ['골프 카트 대여 (하루)', '약 US$50–70'], ['푼타 수르 입장', '약 US$5'], ['식사 1인', 'US$15–35']],
+    spots: [
+      { name: '푸에르토 후아레스 선착장', ll: [21.192, -86.81], desc: '칸쿤 시내 북쪽의 페리 터미널. 호텔존에서 버스·택시로 약 20분입니다.' },
+      { name: '이슬라 무헤레스 마을', ll: [21.2315, -86.7311], how: '페리 약 20분', desc: '작은 광장과 식당 거리가 모인 섬의 중심. 여기서 골프 카트를 빌립니다.' },
+      { name: '플라야 노르테', ll: [21.2587, -86.742], how: '카트 약 10분', desc: '수심이 얕고 물결이 잔잔한 하얀 모래 해변. 섬에서 가장 인기 있는 곳입니다.' },
+      { name: '푼타 수르', ll: [21.2035, -86.745], how: '카트 약 25분', desc: '섬 남쪽 끝 절벽 공원. 카리브해와 마야 유적 터가 내려다보입니다.' },
+    ],
+    warn: { lv: 'ok', t: '연중 운영 · 강풍 시 결항 가능', d: '페리는 연중 운행하지만 북풍(노르테)이 강한 날엔 운항이 줄어들 수 있습니다. 돌아오는 막배 시간을 꼭 확인하세요.' },
+  },
+  {
+    id: 'chichen', c: 'MX', n: 6, name: '치첸이트사', en: 'Chichén Itzá', ll: [20.6843, -88.5678], days: 'Day 5 · 칸쿤 당일치기', zoom: 9,
+    desc: '마야 문명이 남긴 유카탄 반도 최대의 유적. 높이 약 30m의 엘 카스티요(쿠쿨칸 피라미드)는 춘분·추분에 계단 난간에 뱀 모양 그림자가 생기도록 설계됐습니다. 1988년 세계유산, 2007년 신 세계 7대 불가사의로 꼽혔습니다.',
+    famous: ['엘 카스티요(쿠쿨칸 피라미드)', '메소아메리카 최대 규모 구기장', '천문대 엘 카라콜', '이킬 세노테 (천연 싱크홀 수영장)'],
+    enjoy: ['개장(약 08:00) 직후 입장해 한낮 더위와 단체 관광객 피하기', '구기장 끝에서 박수 치면 울리는 메아리', '이킬 세노테에서 수영', '바야돌리드 마을 점심'],
+    cost: [['칸쿤 출발 투어 (이킬 세노테·점심 포함)', 'US$80–130'], ['입장료 (투어에 보통 포함)', '약 MX$650–700'], ['렌터카 자유 방문 (선택)', '하루 약 US$50–80 + 연료·통행료'], ['식사 1인', 'US$10–25']],
+    spots: [
+      { name: '엘 카스티요', ll: [20.6843, -88.5678], desc: '네 면의 계단이 365개의 달력을 이루는 피라미드. 지금은 올라갈 수 없고 아래에서만 볼 수 있습니다.' },
+      { name: '대 구기장', ll: [20.6858, -88.569], how: '도보 5분', desc: '길이 약 150m의 경기장. 한쪽 끝에서 속삭이면 반대편에서 들릴 만큼 음향이 뛰어납니다.' },
+      { name: '엘 카라콜 (천문대)', ll: [20.683, -88.567], how: '도보 8분', desc: '둥근 탑 모양의 천문대. 금성의 움직임을 관측한 곳으로 알려져 있습니다.' },
+      { name: '이킬 세노테', ll: [20.6606, -88.5507], how: '차 약 10분', desc: '지하수가 고인 천연 싱크홀. 덩굴이 드리운 약 26m 깊이의 못에서 수영할 수 있습니다.' },
+      { name: '바야돌리드', ll: [20.6897, -88.2022], how: '차 약 40분', desc: '파스텔색 건물이 늘어선 식민지풍 마을. 투어 점심 장소로 자주 들릅니다.' },
+    ],
+    warn: { lv: 'warn', t: '춘분(3/20–21) 전후 대혼잡 · 피라미드 등반 금지', d: '2027년 춘분은 3/20(토)으로, 그날과 다음 날은 "뱀 그림자"를 보려는 인파가 몰립니다. 이 일정은 3/19(금)로 앞당겼지만 가장 이른 입장 시간대를 예약하세요. 칸쿤에서 편도 약 2시간 30분이라 당일치기는 약 12시간입니다.' },
+  },
+  {
+    id: 'tulum', c: 'MX', n: 7, name: '툴룸 · 그란 세노테', en: 'Tulum & Gran Cenote', ll: [20.2114, -87.4654], days: 'Day 6 · 칸쿤 당일치기 (플라야 경유)', zoom: 11,
+    desc: '카리브해 절벽 위에 서 있는 유일한 해안 마야 유적. 유적 앞 에메랄드빛 해변과 근처 그란 세노테의 투명한 담수 동굴 수영을 하루에 묶을 수 있습니다.',
+    famous: ['바다 위 절벽 위의 엘 카스티요', '유적 아래 파라이소 해변', '그란 세노테의 동굴 수영', '툴룸 마을의 식당·카페 거리'],
+    enjoy: ['오전 일찍 그란 세노테 수영 (거북이가 보이기도 함)', '오후 유적 관람 후 파라이소 해변', '툴룸 마을 타코·해산물 점심', '해변 일몰'],
+    cost: [['칸쿤 출발 툴룸+세노테+플라야 투어', 'US$90–130'], ['툴룸 유적 입장', '약 MX$100–150'], ['그란 세노테 입장', '약 US$25'], ['콜렉티보 칸쿤 ↔ 툴룸', '약 US$10–15 / 편도']],
+    spots: [
+      { name: '그란 세노테', ll: [20.2453, -87.465], desc: '동굴 천장 아래 맑은 물이 고인 세노테. 오전 일찍 가야 사람이 적습니다.' },
+      { name: '툴룸 유적', ll: [20.2147, -87.4291], how: '차 약 20분', desc: '13~15세기 해상 무역 도시의 성벽 유적. 바다를 내려다보는 엘 카스티요가 대표 사진 장소입니다.' },
+      { name: '파라이소 해변', ll: [20.2, -87.43], how: '도보 15분', desc: '유적 남쪽으로 이어지는 하얀 모래 해변. 수영하기 좋습니다.' },
+      { name: '툴룸 마을', ll: [20.2114, -87.4654], how: '차 10분', desc: '식당·카페·상점이 모인 마을. 저녁에 칸쿤으로 돌아가는 콜렉티보를 탑니다.' },
+    ],
+    warn: { lv: 'warn', t: '유적 입장 시간 제한 · 한낮 더위', d: '유적은 혼잡을 줄이려 입장 시간대와 시간 제한을 둘 수 있으니 투어사에 확인하세요. 3월 한낮은 약 30°C로 덥고 자외선이 강하니 모자·선크림·물을 챙기세요. 유적 안에서는 해변에 내려갈 수 있는 구역이 제한됩니다.' },
+  },
+  {
+    id: 'playa', c: 'MX', n: 8, name: '플라야 델 카르멘', en: 'Playa del Carmen', ll: [20.6296, -87.0739], days: 'Day 6 오후 · 툴룸 귀갓길', zoom: 15,
+    desc: '칸쿤과 툴룸 사이 해안의 휴양 도시. 해변과 나란히 이어지는 보행자 거리 5번가에 카페·식당·상점이 모여 있어, 툴룸에서 돌아오는 길에 들러 저녁 무렵 산책하기 좋습니다.',
+    famous: ['보행자 전용 5번가(킨타 아베니다)', '도심 해변', '코즈멜 섬행 페리 터미널', '5번가 라이브 음악 식당'],
+    enjoy: ['5번가 카페와 기념품 쇼핑', '해변 산책과 일몰', '타코·해산물 이른 저녁 (리조트 저녁 대신 선택)', '시간이 남으면 코즈멜 페리 터미널 구경'],
+    cost: [['툴룸 투어에 포함된 경우', '추가 교통비 없음 (투어 조건 확인)'], ['ADO 버스 플라야 → 칸쿤 (개별 이동 시)', '약 MX$200–250'], ['식사 1인', 'US$15–40']],
+    spots: [
+      { name: '5번가 (킨타 아베니다)', ll: [20.631, -87.071], desc: '해변과 평행한 차 없는 거리. 낮에는 기념품점과 카페, 밤에는 식당과 바로 붐빕니다.' },
+      { name: '플라야 델 카르멘 해변', ll: [20.6285, -87.0725], how: '도보 5분', desc: '5번가 끝에서 이어지는 도시 해변. 페리 터미널 옆 광장에서 일몰을 봅니다.' },
+    ],
+    warn: { lv: 'ok', t: '연중 개방', d: '5번가와 해변은 연중 열려 있습니다. 해변 호객꾼은 가볍게 거절하면 되고, 밤늦게 칸쿤으로 돌아갈 때는 투어 차량이나 ADO 버스를 이용하세요.' },
+  },
+];
+const P = Object.fromEntries(PLACES.map(p => [p.id, p]));
+
+// 지역 내·지역 간 이동 구간
+const LEGS = [
+  { from: 'midtown', to: 'central', c: ['US'], mode: '지하철 N·Q·R선 또는 도보', time: '약 15분 (도보 25분)', cost: '지하철 1회 약 US$3', day: 'Day 2 오전' },
+  { from: 'midtown', to: 'downtown', c: ['US'], mode: '지하철 1·2·3호선 (월가 방면)', time: '약 25분', cost: '지하철 1회 약 US$3', day: 'Day 2 오후', dash: '2 6' },
+  { from: 'midtown', to: 'hotelzone', c: ['US', 'MX'], mode: '직항 항공 3/17 (수) 뉴욕 → 칸쿤 + 리조트 픽업', time: '약 4시간 30분 + 차 30분', cost: '항공은 다구간 항공권에 포함 · 픽업 US$40–80 (편도, 차량당)', day: 'Day 3', big: true },
+  { from: 'hotelzone', to: 'mujeres', c: ['MX'], mode: '택시 → 푸에르토 후아레스 → 페리 (반나절)', time: '약 30분 + 페리 20분', cost: '왕복 약 US$20–25', day: 'Day 4 오전', via: [[21.192, -86.81]], dash: '2 6' },
+  { from: 'hotelzone', to: 'chichen', c: ['MX'], mode: '호텔 픽업 투어 버스 (바야돌리드 경유)', time: '편도 약 2시간 30분', cost: 'US$80–130 (왕복 투어)', day: 'Day 5 당일치기', via: [[20.9, -87.9]], dash: '2 6' },
+  { from: 'hotelzone', to: 'tulum', c: ['MX'], mode: '호텔 픽업 투어 (툴룸·세노테·플라야)', time: '약 1시간 45분', cost: 'US$90–130 (왕복 투어)', day: 'Day 6 당일치기', via: [[20.65, -87.08]], dash: '2 6' },
+  { from: 'tulum', to: 'playa', c: ['MX'], mode: '투어 차량 (칸쿤으로 돌아가는 길)', time: '약 1시간', cost: '투어에 포함', day: 'Day 6 오후', dash: '2 6' },
+];
+// 지역 간 큰 동선 (전체 보기). 문자열은 관광지 id, 배열은 경유 좌표
+const BIG_ROUTE = ['midtown', 'hotelzone'];
+const BIG = [
+  { label: '<b>뉴욕 → 칸쿤</b><br>3/17 (수) 직항 약 4시간 30분', at: [30.2, -80.4] },
+];
+// 국제선 IN/OUT 표시
+const FLIGHTS = [
+  { at: 'midtown', dir: 'top', offset: [0, -26], text: '✈ IN · 인천 → 뉴욕 <b>3/15 같은 날 도착</b>' },
+  { at: 'hotelzone', dir: 'right', offset: [20, 6], text: '✈ OUT · 칸쿤 → 인천 <b>3/23 출발 · 경유</b>' },
+];
+
+// 칸쿤 올인클루시브 리조트 (요금은 2026년 말 예약 사이트 공개 요금 기준 3월 성수기 예상치, 2인 1박·세금 포함)
+const RESORTS = [
+  {
+    tier: '중간 등급', name: '시크릿 더 바인 칸쿤', en: 'Secrets The Vine Cancún', spot: 2, area: '호텔존 km 14.5 · 성인 전용 18세+',
+    night: 'US$450–600 / 박 (2인)', perNight: 520,
+    pros: ['성인 전용 올인클루시브 중 가격 대비 만족도가 높은 편', '바다 전망 객실 비율이 높고 루프톱 레스토랑이 있음', '라 이슬라 쇼핑 빌리지와 가까워 저녁 산책이 쉬움'],
+    cons: ['고층 대형 리조트라 소규모 고급 리조트보다는 붐빔', '프리미엄 객실·버틀러는 추가 요금'],
+  },
+];
+
+const DAYS = [
+  { d: 1, date: '3/15', w: '월', title: '인천 출발 · 뉴욕 도착', place: 'midtown', body: '인천에서 뉴욕 직항(약 14시간)으로 같은 날 도착. 입국 심사(ESTA)와 공항 이동(약 1시간) 후 호텔 체크인. 저녁에 타임스퀘어 → 브라이언트 파크 → 록펠러 센터 야경.', move: '✈ ICN → JFK (같은 날 도착)' },
+  { d: 2, date: '3/16', w: '화', title: '센트럴파크 · 다운타운', place: 'central', body: '오전 컬럼버스 서클에서 베데스다 분수·벨베데레 성을 거쳐 메트로폴리탄 미술관까지. 오후 지하철로 월가·9/11 메모리얼 → 브루클린 브리지를 걸어 덤보에서 일몰, 저녁에 맨해튼 스카이라인.', move: '🚇 지하철 · 도보' },
+  { d: 3, date: '3/17', w: '수', title: '뉴욕 → 칸쿤 · 리조트 체크인', place: 'hotelzone', body: '호텔 체크아웃 후 3시간 전 공항 도착. 직항(약 4시간 30분)으로 칸쿤 도착, 미리 예약한 픽업으로 리조트까지 약 30분. 체크인 후 해변 일몰과 리조트 첫 저녁.', move: '✈ 3/17 (수) JFK·EWR → CUN · 🚐 픽업 30분' },
+  { d: 4, date: '3/18', w: '목', title: '이슬라 무헤레스 반나절 · 리조트', place: 'mujeres', body: '아침 일찍 페리(약 20분)로 섬에 건너가 골프 카트로 플라야 노르테·푼타 수르를 둘러보고 점심 → 오후 2시 무렵 리조트 복귀, 수영장·해변에서 휴식 → 리조트 저녁.', move: '🚕 30분 + ⛴ 페리 20분' },
+  { d: 5, date: '3/19', w: '금', title: '치첸이트사 당일치기', place: 'chichen', body: '리조트 픽업 투어로 이른 아침 출발(약 2시간 30분) → 개장 직후 엘 카스티요·구기장·카라콜 관람 → 이킬 세노테 수영 → 바야돌리드 점심(투어 포함) → 저녁 리조트 복귀. 춘분(3/20) 혼잡을 피해 금요일로 잡았습니다.', move: '🚌 투어 버스 왕복 약 12시간' },
+  { d: 6, date: '3/20', w: '토', title: '툴룸 · 그란 세노테 · 플라야 델 카르멘', place: 'tulum', body: '리조트 픽업 투어로 오전 그란 세노테 수영 → 툴룸 유적과 파라이소 해변 → 돌아오는 길에 플라야 델 카르멘 5번가 산책 → 저녁 리조트 복귀. 이 날은 치첸이트사가 가장 붐비는 춘분입니다.', move: '🚐 투어 차량 (칸쿤 → 툴룸 1시간 45분 → 플라야 1시간 → 칸쿤 1시간)' },
+  { d: 7, date: '3/21', w: '일', title: '리조트 휴식 · 스파', place: 'hotelzone', body: '이동 없는 하루. 늦은 아침 → 해변 카바나 → 오후 커플 스파 → 리조트 레스토랑 저녁(예약 필요한 곳은 체크인 때 미리 예약).', move: '이동 없음' },
+  { d: 8, date: '3/22', w: '월', title: '호텔존 산책 · 마지막 일몰', place: 'hotelzone', body: '오전 리조트 해변 → 오후 엘 레이 유적과 라 이슬라 쇼핑 빌리지 → 일몰에 플라야 델피네스 "CANCÚN" 사인 → 리조트 마지막 만찬.', move: '🚌 호텔존 버스 R1' },
+  { d: 9, date: '3/23', w: '화', title: '칸쿤 → 인천 (경유)', place: null, body: '리조트 체크아웃 후 공항으로(약 30분), 3시간 전 도착. 미국 허브 공항(댈러스 등)에서 입국 심사·짐 재위탁 후 인천행 환승. 기내 1박.', move: '✈ CUN → 미국 경유 → ICN' },
+  { d: 10, date: '3/24', w: '수', title: '인천 도착', place: null, body: '인천 도착(날짜변경선을 넘어 3/24). 직항 귀국 편이 없어 예약 전 환승 시간(최소 2시간 이상)을 꼭 확인하세요.', move: '✈ ICN 도착' },
+];
+
+// 3월 15–24일 확인 사항 (작성일 2026-12-03, 일반 공개 정보 기준 — 출발 전 공식 사이트 재확인 필요)
+const CHECKS = [
+  { lv: 'stop', place: 'chichen', t: '엘 카스티요 등반 금지', d: '2006년 사고 이후 피라미드 계단·내부 출입이 금지돼 있고, 유적 안에서도 대부분 구역은 밖에서만 볼 수 있습니다.' },
+  { lv: 'warn', place: 'hotelzone', t: '3월 중순 봄방학 성수기', d: '미국 봄방학으로 칸쿤 요금이 가장 높고 일찍 매진됩니다. 성인 전용 리조트를 3–4개월 전에 예약하고, 무료 취소 기한을 확인하세요.' },
+  { lv: 'warn', place: 'hotelzone', t: '올인클루시브 포함 범위', d: '스파 트리트먼트·일부 프리미엄 주류·공항 픽업·로맨틱 디너는 보통 별도 요금입니다. 레스토랑 예약 방법과 저녁 복장 규정(긴바지·구두)을 예약 전에 확인하세요.' },
+  { lv: 'warn', place: 'chichen', t: '춘분(3/20–21) 대혼잡', d: '2027년 춘분은 3/20(토). 뱀 그림자 현상을 보려는 인파가 몰립니다. 일정을 3/19(금)로 잡았으니 개장 시간대에 예약.' },
+  { lv: 'warn', place: 'midtown', t: '3월 뉴욕 추위·눈', d: '낮 최고 약 8–10°C, 밤 0°C 안팎. 눈·비 예보에 따라 야외 일정 순서 조정 필요. 방한 외투·장갑 필수.' },
+  { lv: 'warn', place: 'downtown', t: '자유의 여신상 페리 예약', d: '공식 판매처에서만 예매. 왕관 입장은 별도 예약. 강풍·한파 시 결항 가능.' },
+  { lv: 'warn', place: 'midtown', t: '인기 전망대·공연 예약', d: '탑 오브 더 락·엠파이어 스테이트·브로드웨이는 일몰·저녁 시간대가 먼저 매진.' },
+  { lv: 'warn', place: 'mujeres', t: '이슬라 무헤레스 페리', d: '북풍이 강한 날 운항 축소. 돌아오는 배 시간 확인.' },
+  { lv: 'warn', place: null, t: '입국 서류: 미국 ESTA', d: '한국 여권은 ESTA로 90일 무비자 입국(수수료 US$40, 2025.9 인상). 신청 항목은 바뀔 수 있으니 출발 2–3주 전에 공식 사이트(esta.cbp.dhs.gov)에서 신청하세요. 귀국 경유지에서도 필요합니다.' },
+  { lv: 'warn', place: null, t: '멕시코 입국', d: '한국 여권은 관광 180일 무비자. 입국 신고서(FMM)는 도착 시 또는 온라인으로 작성. 퀸타나로주 방문세(VISITAX)·숙박세가 리조트 요금에 포함되는지 확인.' },
+  { lv: 'warn', place: null, t: '귀국 경유 환승', d: '칸쿤–인천 직항은 없습니다. 미국 공항에서 입국 심사를 받고 짐을 다시 부치는 구조라 환승 시간 2–3시간 이상 권장.' },
+  { lv: 'warn', place: null, t: '식수·음식', d: '리조트 밖에서는 수돗물을 마시지 말고 생수 사용. 얼음·길거리 음식은 위생이 좋은 곳에서.' },
+  { lv: 'ok', place: 'central', t: '센트럴파크·브루클린 브리지', d: '연중 개방.' },
+  { lv: 'ok', place: 'tulum', t: '툴룸 유적·그란 세노테', d: '연중 운영 (입장 시간대 제한 확인).' },
+  { lv: 'ok', place: null, t: '서머타임·시차', d: '미국은 3/14(일)에 서머타임 시작 → 한국보다 13시간 느림(그 전엔 14시간). 칸쿤은 서머타임 없음(UTC−5) → 한국보다 14시간 느리고 3/14 이후 뉴욕보다 1시간 늦음.' },
+];
+const SOURCES = [
+  ['시크릿 더 바인 칸쿤 (hyattinclusivecollection.com)', 'https://www.hyattinclusivecollection.com/en/resorts-hotels/secrets/mexico/the-vine-cancun/'],
+  ['미국 ESTA 신청 (esta.cbp.dhs.gov)', 'https://esta.cbp.dhs.gov/'],
+  ['멕시코 입국 안내 (inm.gob.mx)', 'https://www.inm.gob.mx/'],
+  ['치첸이트사 · 멕시코 INAH (inah.gob.mx)', 'https://www.inah.gob.mx/'],
+  ['탑 오브 더 락 (rockefellercenter.com)', 'https://www.rockefellercenter.com/attractions/top-of-the-rock-observation-deck/'],
+  ['자유의 여신상 페리 (cityexperiences.com)', 'https://www.cityexperiences.com/new-york/city-cruises/statue/'],
+  ['메트로폴리탄 미술관 (metmuseum.org)', 'https://www.metmuseum.org/visit/plan-your-visit'],
+  ['9/11 메모리얼 & 박물관 (911memorial.org)', 'https://www.911memorial.org/visit'],
+  ['뉴욕 대중교통 요금 (mta.info)', 'https://www.mta.info/fares-tolls'],
+  ['이슬라 무헤레스 페리 (ultramarferry.com)', 'https://www.ultramarferry.com/'],
+  ['ADO 버스 (ado.com.mx)', 'https://www.ado.com.mx/'],
+];
+
+// 국제선 IN/OUT 비교표
+const INOUT = [
+  ['<b>뉴욕 IN · 칸쿤 OUT</b><br>(다구간 항공권)', '없음', '추천. 추운 도시를 먼저 보고 따뜻한 리조트에서 마무리하며 마지막 날까지 쉬다 귀국'],
+  ['뉴욕 왕복', '칸쿤 → 뉴욕 직항 약 4시간 30분 + 반나절', '하루 가까이 손실 + 추가 항공권'],
+  ['칸쿤 IN · 뉴욕 OUT', '없음', '가능. 순서만 바꾸면 됨. 다만 귀국 직전을 3월 추운 날씨 도시에서 보냄'],
+  ['칸쿤 왕복', '인천 직항 없음 (경유 필수)', '경유가 어느 쪽이든 필요해 효율 같음'],
+];
+
+// 1인 예상 경비 (2인 여행, 숙박은 1인분). 세 번째 값은 합계용 만 원 단위. 칸쿤 리조트 숙박은 RESORTS 등급별로 따로 더함
+const COSTS = [
+  ['항공권 3구간 다구간 (ICN→JFK · JFK→CUN · CUN→ICN 경유, 예상)', '250–330만 원', null],
+  ['뉴욕 호텔 2박 (2인 1실 US$350 / 박, 1인분)', 'US$350 ≈ 47만 원', 47],
+  ['투어·입장료 (탑 오브 더 락·자유의 여신상·9/11 박물관·메트·브로드웨이·치첸이트사·툴룸 투어·이슬라 무헤레스 페리·골프 카트)', 'US$500 ≈ 67만 원', 67],
+  ['현지 교통 (뉴욕 공항·지하철·택시, 칸쿤 공항 픽업 왕복·택시)', 'US$170 ≈ 23만 원', 23],
+  ['식비 (뉴욕 3일 × 12만 원 + 칸쿤 리조트 밖 식사·간식 6일 × 3만 원)', '54만 원', 54],
+  ['리조트 스파·팁 (선택)', 'US$250 ≈ 34만 원', 34],
+];
+// 칸쿤 6박 리조트 1인분: 2인 1박 요금 × 6 ÷ 2
+const STAY_TIERS = RESORTS.map(r => {
+  const usd = r.perNight * 6 / 2;
+  return { label: `칸쿤 올인클루시브 6박 · ${r.tier} ${r.name} (2인 US$${r.perNight.toLocaleString()} / 박, 1인분)`, text: `US$${usd.toLocaleString()} ≈ ${Math.round(usd * FX_KRW.USD / 1e4)}만 원`, man: Math.round(usd * FX_KRW.USD / 1e4), tier: r.tier };
+});
+const AIR_KRW = [250, 330]; // 3구간 다구간 항공권 만 원 범위 (운임 미확인: 인천–뉴욕 왕복 150–220 + 뉴욕–칸쿤 30–50 + 귀국 경유 70–110 예상)
+
+/* ───────────────── 유틸 ───────────────── */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const LV = { stop: '휴무·제한', warn: '확인 필요', ok: '정상 운영' };
+
+// 경비 문자열의 첫 금액(범위 포함)을 원화로 환산해 작게 병기. 이미 원화로 적힌 값은 건너뜀
+const CUR_RE = /(US\$|MX\$)\s?(\d[\d,]*)(?:\s?[–-]\s?(?:US\$|MX\$)?(\d[\d,]*))?/;
+const CUR_CODE = { 'US$': 'USD', 'MX$': 'MXN' };
+function toKrw(text) {
+  const s = String(text);
+  if (s.includes('원')) return null;
+  const m = s.match(CUR_RE);
+  if (!m) return null;
+  const cur = CUR_CODE[m[1]];
+  const num = x => Number(String(x).replace(/,/g, ''));
+  const hi = m[3];
+  return [num(m[2]), ...(hi ? [num(hi)] : [])].map(v => v * FX_KRW[cur]);
+}
+const fmtWon = v => v >= 1e4
+  ? { n: (v / 1e4).toFixed(v >= 1e5 ? 0 : 1).replace(/\.0$/, ''), u: '만 원' }
+  : { n: (Math.round(v / 100) * 100).toLocaleString('ko-KR'), u: '원' };
+function wonText(text) {
+  const r = toKrw(text);
+  if (!r) return '';
+  const [a, b] = r.map(fmtWon);
+  if (!b) return `≈ ${a.n}${a.u}`;
+  return a.u === b.u ? `≈ ${a.n}–${b.n}${a.u}` : `≈ ${a.n}${a.u}–${b.n}${b.u}`;
+}
+// HTML용(작은 회색 글씨) · 텍스트용(괄호) 두 가지
+const krwTag = (text, newLine) => { const w = wonText(text); return w ? `${newLine ? '<br>' : ''}<span class="krw">${w}</span>` : ''; };
+const krwText = text => { const w = wonText(text); return w ? ` (${w})` : ''; };
+
+/* ───────────────── 지도 ───────────────── */
+const map = L.map('map', { zoomControl: false, minZoom: TRIP.minZoom, maxZoom: 16, zoomSnap: .25, attributionControl: true, maxBounds: TRIP.maxBounds });
+const zoomCtl = L.control.zoom({ position: 'topright', zoomInTitle: '확대', zoomOutTitle: '축소' }).addTo(map);
+// +/- 버튼 바로 아래에 "전체 지도" 버튼 (같은 버튼 묶음 안)
+const homeBtn = L.DomUtil.create('a', 'leaflet-control-zoom-home', zoomCtl.getContainer());
+homeBtn.href = '#';
+homeBtn.title = '전체 지도로 돌아가기';
+homeBtn.setAttribute('role', 'button');
+homeBtn.setAttribute('aria-label', '전체 지도로 돌아가기');
+homeBtn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>';
+L.DomEvent.on(homeBtn, 'click', e => { L.DomEvent.preventDefault(e); showView('all'); });
+map.attributionControl.setPrefix(false).addAttribution('경계 © Natural Earth · 사진 © Wikimedia Commons');
+const OVERVIEW = TRIP.overview;
+map.fitBounds(OVERVIEW, { padding: [20, 20] });
+
+const css = getComputedStyle(document.documentElement);
+const tok = n => css.getPropertyValue(n).trim();
+let countryLayer;
+if (REGION) {
+  countryLayer = L.geoJSON(REGION, {
+    interactive: false,
+    style: f => {
+      const on = COUNTRIES[f.properties.iso];
+      return { className: 'country', color: tok('--land-line'), weight: 1, fillColor: on ? tok('--' + f.properties.iso.toLowerCase()) : tok('--land'), fillOpacity: on ? .38 : 1 };
+    },
+  }).addTo(map);
+}
+// 테마(시스템 설정 또는 data-theme)가 바뀌면 지도 색 재적용
+function restyleCountries() {
+  const c = getComputedStyle(document.documentElement);
+  countryLayer && countryLayer.setStyle(f => {
+    const on = COUNTRIES[f.properties.iso];
+    return { color: c.getPropertyValue('--land-line').trim(), fillColor: on ? c.getPropertyValue('--' + f.properties.iso.toLowerCase()).trim() : c.getPropertyValue('--land').trim() };
+  });
+}
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', restyleCountries);
+new MutationObserver(restyleCountries).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+// 국가 간 큰 동선
+const bigRoute = L.polyline(BIG_ROUTE.map(x => typeof x === 'string' ? P[x].ll : x), { className: 'rt rt-big', weight: 3, dashArray: '8 8', interactive: false }).addTo(map);
+const bigLabels = BIG.map(b => L.tooltip({ permanent: true, direction: 'center', className: 'tip big', interactive: false }).setLatLng(b.at).setContent(b.label).addTo(map));
+const flightLabels = FLIGHTS.map(f => L.tooltip({ permanent: true, direction: f.dir, offset: f.offset, className: 'tip flight' }).setLatLng(P[f.at].ll).setContent(f.text).addTo(map));
+
+// 국가 내 세부 동선 (국가 선택 시 표시)
+const legLayers = LEGS.map(leg => {
+  const pts = [P[leg.from].ll, ...(leg.via || []), P[leg.to].ll];
+  const line = L.polyline(pts, { className: 'rt rt-det ' + leg.c[0], weight: 4, dashArray: leg.dash || null, interactive: false }).addTo(map);
+  const mid = pts.length > 2 ? pts[Math.floor(pts.length / 2)] : [(pts[0][0] + pts[1][0]) / 2, (pts[0][1] + pts[1][1]) / 2];
+  const tip = L.tooltip({ permanent: true, direction: 'center', className: 'tip hide' }).setLatLng(mid)
+    .setContent(`${esc(leg.mode)}<br><b>${esc(leg.time)} · ${esc(leg.cost)}</b>${krwTag(leg.cost, true)}`).addTo(map);
+  return { leg, line, tip };
+});
+
+// 국가 핀
+const countryMarkers = {};
+Object.entries(COUNTRIES).forEach(([code, c]) => {
+  const icon = L.divIcon({ className: 'cpin', iconSize: [0, 0], html: `<div class="c ${code}" role="button" aria-label="${c.name} 관광지 보기"><div class="ring">${code}</div><div class="name">${c.name}</div></div>` });
+  countryMarkers[code] = L.marker(c.pin, { icon, keyboard: true, title: c.name, zIndexOffset: 1000 }).addTo(map).on('click', () => selectCountry(code));
+});
+
+// 관광지 핀 (국가 선택 시 fade-in)
+const placeMarkers = {};
+PLACES.forEach(p => {
+  const flag = p.warn.lv === 'stop' ? '<em>●</em>' : '';
+  const icon = L.divIcon({ className: 'pin-wrap', iconSize: [0, 0], iconAnchor: [0, 36], html: `<div class="pin ${p.c}" data-id="${p.id}"><div class="dot"><span>${p.n}</span></div><div class="lbl">${p.name}${flag}</div></div>` });
+  placeMarkers[p.id] = L.marker(p.ll, { icon, title: p.name, keyboard: true, zIndexOffset: 500 }).addTo(map).on('click', () => selectPlace(p.id));
+});
+
+// 관광지 내 세부 스팟·도보 동선 (관광지 선택 시)
+const spotLayers = {};
+PLACES.forEach(p => {
+  const markers = p.spots.map((s, i) => L.marker(s.ll, { title: s.name, keyboard: true, zIndexOffset: 800, icon: L.divIcon({ className: 'spot-wrap', iconSize: [0, 0], iconAnchor: [0, 11], html: `<div class="spot${s.goto ? ' goto' : ''}"><i>${i + 1}</i><span>${esc(s.name)}${s.closed ? ' <em>휴무</em>' : ''}</span></div>` }) })
+    .addTo(map).on('click', () => s.goto ? selectPlace(s.goto) : selectSpot(p.id, i)));
+  const line = L.polyline(p.spots.map(s => s.ll), { className: 'rt rt-walk', weight: 3, dashArray: '2 7', lineCap: 'round', interactive: false }).addTo(map);
+  const tips = p.spots.slice(1).map((s, i) => {
+    const a = p.spots[i].ll, b = s.ll;
+    return L.tooltip({ permanent: true, direction: 'center', className: 'tip hide' }).setLatLng([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]).setContent(`<b>${esc(s.how)}</b>`).addTo(map);
+  });
+  spotLayers[p.id] = { markers, line, tips };
+});
+
+const setCls = (layer, cls, on) => { const el = layer.getElement ? layer.getElement() : layer._path; el && el.classList.toggle(cls, on); };
+
+/* ───────────────── 상태 전환 ───────────────── */
+let state = { country: null, place: null, spot: null, view: 'all' };
+
+function applyMap() {
+  const { country, place, spot } = state;
+  Object.entries(countryMarkers).forEach(([code, m]) => setCls(m, 'dim', !!country && country !== code));
+  PLACES.forEach(p => {
+    // 관광지를 고르면 관광지 핀은 숨기고 세부 스팟 핀이 대신함
+    const show = country === p.c && !place;
+    setCls(placeMarkers[p.id], 'on', show);
+    const pin = placeMarkers[p.id].getElement()?.querySelector('.pin');
+    pin && pin.classList.toggle('sel', place === p.id);
+  });
+  const activeC = country || (place && P[place].c);
+  legLayers.forEach(({ leg, line, tip }) => {
+    const on = !!activeC && leg.c.includes(activeC);
+    setCls(line, 'on', on);
+    setCls(tip, 'hide', !on || !!place);
+  });
+  bigLabels.forEach(t => setCls(t, 'hide', !!activeC));
+  flightLabels.forEach(t => setCls(t, 'hide', !!place));
+  Object.entries(spotLayers).forEach(([id, s]) => {
+    const on = place === id;
+    s.markers.forEach((m, i) => {
+      setCls(m, 'on', on);
+      const el = m.getElement()?.querySelector('.spot');
+      el && el.classList.toggle('sel', on && spot === i);
+    });
+    setCls(s.line, 'on', on);
+    s.tips.forEach(t => setCls(t, 'hide', !on));
+  });
+  if (countryLayer) countryLayer.eachLayer(l => {
+    const iso = l.feature.properties.iso;
+    if (COUNTRIES[iso]) l.setStyle({ fillOpacity: activeC ? (iso === activeC ? .55 : .15) : .38 });
+  });
+  $('#hint').style.opacity = activeC ? 0 : 1;
+  document.querySelectorAll('.rail button').forEach(b => {
+    const pressed = (b.dataset.c && b.dataset.c === activeC && !place) || (b.dataset.view && !activeC && b.dataset.view === state.view);
+    b.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+  });
+}
+
+/* 모바일 바텀시트: 지도에서 고른 내용이 바로 보이도록 패널을 지도 위로 띄움 */
+const mobileMQ = matchMedia('(max-width: 820px)');
+const isMobile = () => mobileMQ.matches;
+function openSheet() {
+  if (!isMobile()) return;
+  const wasOpen = $('#panel').classList.contains('sheet');
+  $('#panel').classList.add('sheet');
+  document.body.classList.add('sheet-open');
+  if (!wasOpen) {
+    // 지도가 화면 맨 위(버튼 줄 아래)에 오도록 스크롤
+    const railH = $('.rail').offsetHeight;
+    scrollTo({ top: $('.map-wrap').getBoundingClientRect().top + scrollY - railH, behavior: 'smooth' });
+  }
+}
+function closeSheet() {
+  const el = $('#panel');
+  el.classList.remove('sheet', 'full', 'dragging');
+  el.style.height = '';
+  document.body.classList.remove('sheet-open');
+  updateSheetHint();
+}
+
+/* ── 바텀시트 스와이프 ──
+   반 높이에서 위로 → 상단 버튼 줄 바로 아래까지 확장
+   확장 상태에서 아래로 → 반 높이로 복귀 / 반 높이에서 아래로 → 닫힘(누르기 전 상태) */
+const sheetEl = $('#panel');
+// 버튼 줄이 화면 맨 위에 붙은(sticky) 상태 기준: 화면 높이 - (상단 안전영역 + 버튼 줄 높이)
+const railStuckBottom = () => (parseFloat(getComputedStyle($('.rail')).top) || 0) + $('.rail').offsetHeight;
+const sheetFullPx = () => innerHeight - railStuckBottom();
+const sheetHalfPx = () => innerHeight * .52;
+function updateSheetHint() {
+  const h = $('#sheet-hint');
+  if (h) h.textContent = sheetEl.classList.contains('full') ? '아래로 밀면 작게' : '위로 밀면 크게 · 아래로 밀면 닫기';
+}
+function setSheetFull(full) {
+  if (full) {
+    // 헤더가 보이는 위치라면 버튼 줄이 맨 위에 붙도록 스크롤 (시트 윗변 = 버튼 줄 바로 아래)
+    const target = $('.map-wrap').getBoundingClientRect().top + scrollY - $('.rail').offsetHeight;
+    if (scrollY < target - 1) scrollTo({ top: target, behavior: 'smooth' });
+  }
+  sheetEl.style.setProperty('--sheet-full', sheetFullPx() + 'px');
+  sheetEl.classList.toggle('full', full);
+  sheetEl.style.height = '';
+  updateSheetHint();
+}
+let drag = null;
+sheetEl.addEventListener('touchstart', e => {
+  if (!sheetEl.classList.contains('sheet') || e.touches.length !== 1) return;
+  const onBar = !!e.target.closest('.sheet-bar') && !e.target.closest('button');
+  drag = { y0: e.touches[0].clientY, x0: e.touches[0].clientX, h0: sheetEl.getBoundingClientRect().height, onBar, axis: null, dy: 0, t0: Date.now(), scrollTop: sheetEl.scrollTop };
+}, { passive: true });
+sheetEl.addEventListener('touchmove', e => {
+  if (!drag) return;
+  const dx = e.touches[0].clientX - drag.x0, dy = e.touches[0].clientY - drag.y0;
+  if (!drag.axis) {
+    if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+    drag.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+    const full = sheetEl.classList.contains('full');
+    // 시트를 움직일지, 내용을 스크롤할지 결정
+    drag.active = drag.axis === 'y' && (drag.onBar || (!full && dy < 0) || (drag.scrollTop <= 0 && dy > 0));
+    if (drag.active) sheetEl.classList.add('dragging');
+  }
+  if (!drag.active) return;
+  e.preventDefault();
+  drag.dy = dy;
+  const h = Math.max(0, Math.min(sheetFullPx(), drag.h0 - dy));
+  sheetEl.style.height = h + 'px';
+}, { passive: false });
+function endDrag() {
+  if (!drag) return;
+  const d = drag; drag = null;
+  if (!d.active) return;
+  sheetEl.classList.remove('dragging');
+  const fast = Math.abs(d.dy) / Math.max(1, Date.now() - d.t0) > .5; // 빠르게 튕긴 경우
+  const far = Math.abs(d.dy) > 60;
+  const wasFull = sheetEl.classList.contains('full');
+  if ((far || fast) && d.dy < 0) setSheetFull(true);
+  else if ((far || fast) && d.dy > 0) {
+    if (wasFull && d.h0 - d.dy > sheetHalfPx() * .6) setSheetFull(false);
+    else { sheetEl.style.height = '0px'; setTimeout(closeSheet, 280); } // 아래로 내려가며 닫힘
+  } else { sheetEl.style.height = ''; }
+}
+sheetEl.addEventListener('touchend', endDrag);
+sheetEl.addEventListener('touchcancel', endDrag);
+addEventListener('resize', () => { if (sheetEl.classList.contains('full')) sheetEl.style.setProperty('--sheet-full', sheetFullPx() + 'px'); });
+mobileMQ.addEventListener('change', e => { if (!e.matches) closeSheet(); });
+// 시트에 가려지는 지도 아랫부분만큼 여백을 줘서 핀이 보이는 영역에 오게 함
+function fitOpts(base) {
+  if (!isMobile()) return { padding: [base, base] };
+  const railH = $('.rail').offsetHeight, mapH = $('.map-wrap').offsetHeight;
+  const hidden = railH + mapH - innerHeight * .48;
+  return { paddingTopLeft: [24, 24], paddingBottomRight: [24, Math.max(24, hidden + 16)] };
+}
+
+function selectCountry(code) {
+  state = { country: code, place: null, spot: null, view: 'country' };
+  openSheet();
+  map.flyToBounds(COUNTRIES[code].bounds, { ...fitOpts(40), duration: .8 });
+  renderCountry(code);
+  applyMap();
+}
+function selectPlace(id) {
+  const p = P[id];
+  const samePlace = state.place === id;
+  state = { country: p.c, place: id, spot: null, view: 'place' };
+  openSheet();
+  const b = L.latLngBounds(p.spots.map(s => s.ll));
+  if (!samePlace) map.flyToBounds(b, { ...fitOpts(60), maxZoom: p.zoom, duration: .8 });
+  renderPlace(id);
+  applyMap();
+}
+function selectSpot(id, i) {
+  const p = P[id];
+  const sameView = state.place === id;
+  state = { country: p.c, place: id, spot: i, view: 'spot' };
+  openSheet();
+  if (!sameView) map.flyToBounds(L.latLngBounds(p.spots.map(s => s.ll)), { ...fitOpts(60), maxZoom: p.zoom, duration: .8 });
+  else {
+    // 같은 관광지 안에서는 줌을 다시 하지 않음(떨림 방지). 가려진 경우에만 필요한 만큼 이동
+    const o = fitOpts(60);
+    map.panInside(p.spots[i].ll, { paddingTopLeft: o.paddingTopLeft || o.padding, paddingBottomRight: o.paddingBottomRight || o.padding });
+  }
+  renderSpot(id, i);
+  applyMap();
+}
+function showView(view) {
+  state = { country: null, place: null, spot: null, view };
+  closeSheet();
+  map.flyToBounds(OVERVIEW, { padding: [20, 20], duration: .8 });
+  ({ all: renderAll, cost: renderCost, check: renderCheck })[view]();
+  applyMap();
+}
+
+/* ───────────────── 패널 렌더링 ───────────────── */
+const panel = $('#panel-in');
+const setPanel = html => { panel.innerHTML = html; $('#panel').scrollTop = 0; };
+$('#sheet-close').addEventListener('click', closeSheet);
+
+function dayList(filter) {
+  return `<ol class="days">${DAYS.filter(filter || (() => true)).map(d => {
+    const p = d.place && P[d.place];
+    return `<li${p ? ` class="${p.c}"` : ''}><div class="d">Day<b>${d.d}</b>${d.date} ${d.w}</div><div>
+      <div class="t">${p ? `<button class="linkish" data-place="${p.id}">${esc(d.title)}</button>` : esc(d.title)}${p ? `<span class="chip ${p.c}">${COUNTRIES[p.c].name}</span>` : ''}</div>
+      ${d.move ? `<div class="mv">${esc(d.move)}</div>` : ''}
+      <div class="s">${esc(d.body)}</div></div></li>`;
+  }).join('')}</ol>`;
+}
+
+// 국가별 루트 보드: 국가 카드(컬러 상단 띠 · 일차 배지) 안에 관광지를 묶어 한눈에 보여줌
+function routeBoard() {
+  return `<div class="board">${Object.entries(COUNTRIES).map(([code, c]) => {
+    const places = PLACES.filter(p => p.c === code);
+    const days = DAYS.filter(d => d.place && P[d.place].c === code).map(d => d.d);
+    return `<section class="col ${code}" aria-label="${c.name} 관광지">
+      <div class="col-head"><div><button class="linkish col-title" data-country="${code}">${c.name}</button><div class="col-sub">${esc(c.nights.split(' (')[0])} · 관광지 ${places.length}곳</div></div>
+      <span class="chip ${code}">Day ${Math.min(...days)}–${Math.max(...days)}</span></div>
+      <ul class="col-items">${places.map(p => `<li><button type="button" data-place="${p.id}"><span class="num ${p.c}">${p.n}</span>${p.name}${p.warn.lv === 'stop' ? '<em>제한</em>' : ''}<span class="dd">${esc(p.days.split(' · ')[0])}</span></button></li>`).join('')}</ul>
+    </section>`;
+  }).join('')}</div>`;
+}
+
+// 항공편 카드 (FLIGHT_PLAN이 비면 표시 안 함)
+function flightCard() {
+  if (!FLIGHT_PLAN.length) return '';
+  return `<div><h3>항공편${FLIGHT_NOTE ? ` · ${esc(FLIGHT_NOTE)}` : ''}</h3><ol class="flights">${FLIGHT_PLAN.map(f => `
+    <li><div class="fl-date">${esc(f.date)}${f.kind ? `<span class="chip">${esc(f.kind)}</span>` : ''}</div>
+      <div class="fl-route">
+        <div class="fl-pt"><b class="mono">${esc(f.dep)}</b><span>${esc(f.from)}</span></div>
+        <div class="fl-mid"><span class="mono">${esc(f.dur)}</span><i aria-hidden="true"></i><span>${esc(f.carrier)} · ${f.stop ? '경유' : '직항'}</span></div>
+        <div class="fl-pt end"><b class="mono">${esc(f.arr)}${f.plus ? `<sup>+${f.plus}일</sup>` : ''}</b><span>${esc(f.to)}</span></div>
+      </div>${f.note ? `<div class="fl-note">${esc(f.note)}</div>` : ''}</li>`).join('')}</ol></div>`;
+}
+
+// 관광지 화면 아래 이전·다음 관광지 버튼 (번호 순)
+function placeNav(id) {
+  const i = PLACES.findIndex(p => p.id === id), prev = PLACES[i - 1], next = PLACES[i + 1];
+  if (!prev && !next) return '';
+  return `<div class="place-nav">${prev ? `<button class="back" data-place="${prev.id}">‹ ${prev.n}. ${esc(prev.name)}</button>` : ''}${next ? `<button class="back" data-place="${next.id}">${next.n}. ${esc(next.name)} ›</button>` : ''}</div>`;
+}
+
+function renderAll() {
+  setPanel(`
+    <div class="eyebrow">2027년 3월 · 8박 10일 · 2개국 2개 지역 8곳</div>
+    <h2>뉴욕으로 들어가 칸쿤에서 나오는 한 방향 동선</h2>
+    <p class="lead">되돌아가는 구간 없이 뉴욕(미국) → 칸쿤(멕시코)으로 이동합니다. 3월 뉴욕은 아직 쌀쌀하고 칸쿤은 건기라 맑고 따뜻합니다. 칸쿤에서는 중간 등급 성인 전용 올인클루시브 리조트 시크릿 더 바인에 6박 머물며 이슬라 무헤레스 반나절, 치첸이트사, 툴룸·플라야 델 카르멘을 다녀오고, 하루는 이동 없이 리조트에서 쉽니다.</p>
+    ${routeBoard()}
+    ${flightCard()}
+    <div class="alert stop"><strong>3월에 꼭 알아둘 것</strong><span>춘분(3/20–21)에는 치첸이트사가 가장 붐벼 일정을 3/19로 잡았습니다. 귀국편은 직항이 없어 미국에서 경유하니 ESTA가 필요합니다. 왼쪽 <b>3월 확인</b> 버튼에서 전체 목록을 볼 수 있어요.</span></div>
+    <div><h3>DAY BY DAY</h3>${dayList()}</div>`);
+}
+
+function renderCountry(code) {
+  const c = COUNTRIES[code];
+  const places = PLACES.filter(p => p.c === code);
+  const legs = LEGS.filter(l => l.c.includes(code));
+  setPanel(`
+    <button class="back" data-back>← 전체 일정</button>
+    <div class="eyebrow"><span class="chip ${code}">${code}</span>${esc(c.nights)}</div>
+    <h2>${c.name}</h2>
+    <dl class="kv"><dt>통화</dt><dd>${esc(c.money)}</dd><dt>관광지</dt><dd>${places.map(p => `<button class="linkish" data-place="${p.id}">${p.n}. ${p.name}</button>`).join(' · ')}</dd></dl>
+    <div><h3>국가 내 이동</h3><ol class="steps">${legs.map(l => `<li><div>${P[l.from].name} → ${P[l.to].name} <span class="chip">${esc(l.day)}</span><span class="how">${esc(l.mode)} · ${esc(l.time)} · ${esc(l.cost)}${krwTag(l.cost)}</span></div></li>`).join('')}</ol></div>
+    <div><h3>일정</h3>${dayList(d => d.place && P[d.place].c === code)}</div>`);
+}
+
+const fmtViews = n => n >= 1e4 ? `${(n / 1e4).toFixed(n >= 1e5 ? 0 : 1)}만` : n.toLocaleString();
+// 좋아요 = Commons 커뮤니티 투표 평가 (추천 3 · 우수/가치/오늘의 사진 각 1), 점수 = 조회수 × (1 + 0.5 × 좋아요)
+const score = s => (s.views || 1) * (1 + .5 * (s.likes || 0)); // 조회수가 없으면 평가만으로 순위
+const TAG_KO = { featured: '추천 사진', quality: '우수 사진', valued: '가치 사진', potd: '오늘의 사진', poty: '올해의 사진' };
+const likeLabel = s => (s.tags || []).map(t => TAG_KO[t]).filter(Boolean).join('·');
+const spotShots = (id, i) => ((SPOT_PHOTOS[id] || [])[i] || []).map(s => ({ ...s, spot: P[id].spots[i].name }));
+
+// 관광지 대표 갤러리: 각 스팟의 1위 사진을 점수 순으로, 이어서 나머지 사진 (최대 10장, 중복 제외)
+function placeShots(id) {
+  const lists = P[id].spots.map((s, i) => s.goto ? [] : spotShots(id, i));
+  const firsts = lists.map(l => l[0]).filter(Boolean).sort((a, b) => score(b) - score(a));
+  const rest = lists.flatMap(l => l.slice(1)).sort((a, b) => score(b) - score(a));
+  const seen = new Set();
+  return [...firsts, ...rest].filter(s => !seen.has(s.title) && seen.add(s.title)).slice(0, 10);
+}
+
+function gallery(shots, label) {
+  if (!shots.length) return Object.keys(SPOT_PHOTOS).length
+    ? '<p class="lead" style="color:var(--muted);font-size:.85rem">이 장소는 공개 사진이 충분하지 않아 사진을 싣지 않았습니다.</p>'
+    : '<p class="lead" style="color:var(--muted);font-size:.85rem">장소 사진은 준비 중입니다.</p>';
+  return `<div class="gallery"><div class="shots" id="shots" tabindex="0" aria-label="사진 갤러리">${shots.map((s, i) => `
+    <figure><img src="${esc(s.file)}" alt="${esc(s.spot || label)} 사진 ${i + 1}" loading="${i ? 'lazy' : 'eager'}" width="800" height="533">
+    <figcaption><b>${esc(s.spot || label)}</b>${s.views ? ` · 조회 <span class="views">${fmtViews(s.views)}</span>회/년` : ''}${s.likes ? ` · <span style="color:var(--accent)">★ ${esc(likeLabel(s))}</span>` : ''} ·${esc(s.artist || '작자 미상')} · ${esc(s.license)} · <a href="${esc(s.page)}" target="_blank" rel="noopener">원본</a></figcaption></figure>`).join('')}</div>
+    ${shots.length > 1 ? `<button class="gal-btn prev" data-gal="-1" aria-label="이전 사진">‹</button><button class="gal-btn next" data-gal="1" aria-label="다음 사진">›</button>` : ''}
+    <span class="gal-count" id="gal-count">1 / ${shots.length}</span></div>`;
+}
+
+// 칸쿤 리조트 등급 비교 카드: 이름을 누르면 지도에서 해당 숙소 스팟으로 이동
+function resortCard() {
+  return `<div><h3>칸쿤 숙소 · 올인클루시브 2인 1박 (3월 예상)</h3><div style="display:grid;gap:10px">${RESORTS.map(r => `
+    <div class="alert ok"><strong>${esc(r.tier)} · <button class="linkish" data-spot="${r.spot}" data-of="hotelzone" style="font-size:inherit">${esc(r.name)}</button></strong>
+      <b class="mono">${esc(r.night)}${krwTag(r.night)}</b><span>${esc(r.area)} · 식사·음료·세금 포함</span>
+      <ul class="bul" style="margin:6px 0 0">${r.pros.map(x => `<li>${esc(x)}</li>`).join('')}${r.cons.map(x => `<li style="color:var(--muted)">아쉬운 점: ${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div></div>`;
+}
+
+function renderPlace(id) {
+  const p = P[id];
+  setPanel(`
+    <button class="back" data-country="${p.c}">← ${COUNTRIES[p.c].name}</button>
+    <div class="eyebrow"><span class="chip ${p.c}">${p.n}</span>${esc(p.days)}</div>
+    <h2>${p.name} <span style="font-size:.8rem;color:var(--muted);font-family:var(--f-body)">${esc(p.en)}</span></h2>
+    ${gallery(placeShots(id), p.name)}
+    <p class="lead">${esc(p.desc)}</p>
+    <div class="alert ${p.warn.lv}"><strong>${LV[p.warn.lv]} · ${esc(p.warn.t)}</strong>${esc(p.warn.d)}</div>
+    <div><h3>유명한 것</h3><ul class="bul">${p.famous.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div><h3>즐길거리</h3><ul class="bul">${p.enjoy.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    ${id === 'hotelzone' ? resortCard() : ''}
+    <div><h3>경비 (1인 · 예상)</h3><dl class="kv">${p.cost.map(([k, v]) => `<dt>${esc(k)}</dt><dd class="mono">${esc(v)}${krwTag(v)}</dd>`).join('')}</dl></div>
+    <div><h3>세부 동선 · 눌러서 장소별 사진 보기</h3><ol class="steps">${p.spots.map((s, i) => `<li><div><button class="linkish" ${s.goto ? `data-place="${s.goto}"` : `data-spot="${i}" data-of="${p.id}"`}>${i + 1}. ${esc(s.name)}${s.goto ? ' ›' : ''}</button>${s.closed ? ' <span class="chip" style="color:var(--stop)">휴무</span>' : ''}${s.how ? `<span class="how">${esc(s.how)}</span>` : ''}</div></li>`).join('')}</ol></div>`);
+  panel.insertAdjacentHTML('beforeend', placeNav(id));
+  bindGallery();
+}
+
+function renderSpot(id, i) {
+  const p = P[id], s = p.spots[i];
+  const prev = i > 0 && !p.spots[i - 1].goto ? i - 1 : null;
+  const next = i < p.spots.length - 1 && !p.spots[i + 1].goto ? i + 1 : null;
+  setPanel(`
+    <button class="back" data-place="${id}">← ${p.name}</button>
+    <div class="eyebrow"><span class="chip ${p.c}">${p.n}-${i + 1}</span>${p.name} 세부 스팟 ${i + 1} / ${p.spots.length}${s.how ? ` · 이전 스팟에서 ${esc(s.how)}` : ''}</div>
+    <h2>${esc(s.name)}</h2>
+    ${gallery(spotShots(id, i), s.name)}
+    <p class="lead">${esc(s.desc || '')}</p>
+    ${s.closed ? `<div class="alert stop"><strong>휴무 · 3월 미운영</strong>${esc(p.warn.d)}</div>` : ''}
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      ${prev !== null ? `<button class="back" data-spot="${prev}" data-of="${id}">‹ ${esc(p.spots[prev].name)}</button>` : ''}
+      ${next !== null ? `<button class="back" data-spot="${next}" data-of="${id}">${esc(p.spots[next].name)} ›</button>` : ''}
+    </div>`);
+  bindGallery();
+}
+
+function bindGallery() {
+  const shots = $('#shots');
+  if (shots) shots.addEventListener('scroll', () => {
+    const i = Math.round(shots.scrollLeft / shots.clientWidth);
+    $('#gal-count').textContent = `${i + 1} / ${shots.children.length}`;
+  }, { passive: true });
+}
+
+function renderCost() {
+  const local = COSTS.reduce((a, r) => a + (r[2] || 0), 0); // 만 원
+  setPanel(`
+    <div class="eyebrow">IN–OUT 최적화 · 1인 예상 경비</div>
+    <h2>왜 뉴욕 IN, 칸쿤 OUT인가</h2>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>방식</th><th>되돌아가는 이동</th><th>판단</th></tr></thead>
+      <tbody>${INOUT.map(([a, b, c]) => `<tr><td>${a}</td><td>${esc(b)}</td><td>${esc(c)}</td></tr>`).join('')}</tbody></table></div>
+    <div><h3>지역 간 · 도시 간 이동</h3><div class="tbl-wrap"><table>
+      <thead><tr><th>구간</th><th>수단 · 시간</th><th class="num">1인</th></tr></thead>
+      <tbody>${LEGS.map(l => `<tr><td>${P[l.from].name} → ${P[l.to].name}</td><td>${esc(l.mode)}<span class="sub">${esc(l.time)}</span></td><td class="num cost">${esc(l.cost)}${krwTag(l.cost)}</td></tr>`).join('')}</tbody></table></div></div>
+    ${resortCard()}
+    <div><h3>1인 총경비 (2인 여행 기준)</h3><div class="tbl-wrap"><table>
+      <tbody>${COSTS.map(([k, v]) => `<tr><td>${esc(k)}</td><td class="num cost">${esc(v)}${krwTag(v)}</td></tr>`).join('')}
+      ${STAY_TIERS.map(t => `<tr><td>${esc(t.label)}</td><td class="num cost">${esc(t.text)}</td></tr>`).join('')}
+      ${STAY_TIERS.map(t => `<tr class="sum"><td>${esc(t.tier)} 리조트 · 현지 경비 합계 (항공권 제외)</td><td class="num">약 ${local + t.man}만 원</td></tr>
+      <tr class="sum"><td>${esc(t.tier)} 리조트 · 항공권 포함 총액</td><td class="num">약 ${local + t.man + AIR_KRW[0]}–${local + t.man + AIR_KRW[1]}만 원</td></tr>
+      <tr class="sum"><td><b>${esc(t.tier)} 리조트 · 2인 합산 (항공권 포함)</b></td><td class="num"><b>약 ${((local + t.man + AIR_KRW[0]) * 2).toLocaleString()}–${((local + t.man + AIR_KRW[1]) * 2).toLocaleString()}만 원</b></td></tr>`).join('')}</tbody></table></div>
+    <p class="s" style="font-size:.8rem;color:var(--muted);margin:6px 0 0">원화는 ${FX_NOTE} 환산: US$1 = ${FX_KRW.USD.toLocaleString()}원, MX$1 = ${FX_KRW.MXN}원. 공개 요금을 바탕으로 한 대략적인 예상치이며 2027년 요금은 달라질 수 있습니다. 항공권은 출발 3–5개월 전 다구간으로 검색하세요. 칸쿤 리조트 요금에 식사·음료가 포함돼 칸쿤 식비는 리조트 밖 점심·간식만 잡았습니다. 리조트 요금은 2026년 말 예약 사이트에 나온 요금으로 추정한 3월 성수기 예상치입니다.</p></div>`);
+}
+
+function renderCheck() {
+  const order = { stop: 0, warn: 1, ok: 2 };
+  setPanel(`
+    <div class="eyebrow">2027.03.15 – 03.24 · 작성일 2026.12.03</div>
+    <h2>3월에 제한되거나 확인할 것</h2>
+    <p class="lead">요금·입국 서류는 일반에 공개된 정보를 바탕으로 한 예상치입니다(환율은 개략값). 예약 전에 공식 사이트에서 확인하고, 날씨에 좌우되는 일정은 출발 2주 전과 전날에 한 번 더 확인하세요.</p>
+    <div style="display:grid;gap:10px">${CHECKS.slice().sort((a, b) => order[a.lv] - order[b.lv]).map(c => `
+      <div class="alert ${c.lv}"><strong>${LV[c.lv]}${c.place ? ` · <button class="linkish" data-place="${c.place}" style="font-size:inherit">${P[c.place].name}</button>` : ''}</strong><b>${esc(c.t)}</b>${esc(c.d)}</div>`).join('')}</div>
+    <div><h3>출처</h3><ul class="bul" style="font-size:.82rem">${SOURCES.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul></div>`);
+}
+
+/* ───────────────── 총정리 텍스트 ───────────────── */
+function summaryText() {
+  const local = COSTS.reduce((a, r) => a + (r[2] || 0), 0); // 만 원
+  const lines = [], L = { push: s => lines.push(s), join: j => lines.join(j) };
+  L.push(`■ ${TRIP.title} (${TRIP.dates})`);
+  L.push(`동선: ${TRIP.route}`);
+  L.push(`IN/OUT: ${TRIP.inout}`);
+  L.push(`숙박: ${TRIP.stay}`);
+  if (FLIGHT_PLAN.length) {
+    L.push('');
+    L.push(`■ 항공편${FLIGHT_NOTE ? ` (${FLIGHT_NOTE})` : ''}`);
+    FLIGHT_PLAN.forEach(f => L.push(`- ${f.date} ${f.from} ${f.dep} → ${f.to} ${f.arr}${f.plus ? `(+${f.plus}일)` : ''} · ${f.carrier} ${f.stop ? '경유' : '직항'} ${f.dur}${f.note ? ` · ${f.note}` : ''}`));
+  }
+  L.push('');
+  L.push('■ 일정');
+  DAYS.forEach(d => L.push(`Day ${d.d} (${d.date} ${d.w}) ${d.title}${d.move ? ` [${d.move}]` : ''}\n  - ${d.body}`));
+  L.push('');
+  L.push('■ 이동 수단·소요 시간 (1인)');
+  LEGS.forEach(l => L.push(`- ${P[l.from].name} → ${P[l.to].name}: ${l.mode}, ${l.time}, ${l.cost}${krwText(l.cost)}`));
+  L.push('');
+  L.push('■ 관광지 요약');
+  PLACES.forEach(p => {
+    L.push(`[${p.n}] ${p.name} (${p.days})`);
+    L.push(`  ${p.desc}`);
+    L.push(`  유명: ${p.famous.join(' / ')}`);
+    L.push(`  즐길거리: ${p.enjoy.join(' / ')}`);
+    L.push(`  경비: ${p.cost.map(([k, v]) => `${k} ${v}${krwText(v)}`).join(' / ')}`);
+    L.push(`  3월 주의: ${p.warn.t} - ${p.warn.d}`);
+  });
+  L.push('');
+  L.push('■ 1인 예상 경비 (2인 여행)');
+  COSTS.forEach(([k, v]) => L.push(`- ${k}: ${v}${krwText(v)}`));
+  STAY_TIERS.forEach(t => L.push(`- ${t.label}: ${t.text}`));
+  STAY_TIERS.forEach(t => L.push(`- ${t.tier} 리조트 기준: 현지 경비 약 ${local + t.man}만 원, 항공권 포함 약 ${local + t.man + AIR_KRW[0]}–${local + t.man + AIR_KRW[1]}만 원 · 2인 합산 약 ${(local + t.man + AIR_KRW[0]) * 2}–${(local + t.man + AIR_KRW[1]) * 2}만 원`));
+  L.push(`  (US$1=${FX_KRW.USD}원, MX$1=${FX_KRW.MXN}원, ${FX_NOTE})`);
+  L.push('');
+  L.push('■ 칸쿤 올인클루시브 리조트');
+  RESORTS.forEach(r => L.push(`- [${r.tier}] ${r.name} (${r.area}) ${r.night}${krwText(r.night)}: ${r.pros.join(' / ')} · 아쉬운 점: ${r.cons.join(' / ')}`));
+  L.push('');
+  L.push('■ 3월 15–24일 확인 사항');
+  CHECKS.forEach(c => L.push(`- [${LV[c.lv]}] ${c.t}: ${c.d}`));
+  L.push('');
+  L.push('■ 예약 체크리스트');
+  ['3구간 다구간 항공권 (ICN→JFK 3/15 · JFK→CUN 3/17 · CUN→경유→ICN 3/23)', '미국 ESTA (귀국 경유 포함) · 멕시코 입국 신고서(FMM)', '자유의 여신상 페리·탑 오브 더 락 (3/15–16, 일몰 시간대)', '칸쿤 시크릿 더 바인 올인클루시브 6박 (봄방학 성수기라 3–4개월 전) · 공항 픽업', '리조트 레스토랑·스파 예약 (체크인 때)', '치첸이트사 투어 (3/19, 춘분 혼잡 전)', '툴룸·그란 세노테·플라야 투어 (3/20)'].forEach(x => L.push(`□ ${x}`));
+  return L.join('\n');
+}
+
+/* ───────────────── 이벤트 ───────────────── */
+document.querySelector('.rail').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'btn-sum') return openSummary();
+  if (b.dataset.c) return selectCountry(b.dataset.c);
+  if (b.dataset.view) return showView(b.dataset.view);
+});
+panel.addEventListener('click', e => {
+  const t = e.target.closest('[data-place],[data-country],[data-back],[data-gal],[data-spot]'); if (!t) return;
+  if (t.dataset.spot) selectSpot(t.dataset.of, +t.dataset.spot);
+  else if (t.dataset.place) selectPlace(t.dataset.place);
+  else if (t.dataset.country) selectCountry(t.dataset.country);
+  else if ('back' in t.dataset) showView('all');
+  else if (t.dataset.gal) {
+    const s = $('#shots'); s.scrollBy({ left: s.clientWidth * +t.dataset.gal, behavior: 'smooth' });
+  }
+});
+panel.addEventListener('keydown', e => {
+  if (e.target.id !== 'shots' || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+  e.preventDefault();
+  e.target.scrollBy({ left: e.target.clientWidth * (e.key === 'ArrowRight' ? 1 : -1), behavior: 'smooth' });
+});
+
+const modal = $('#modal');
+function openSummary() {
+  try { $('#summary-text').textContent = summaryText(); }
+  catch (err) { $('#summary-text').textContent = '총정리를 만드는 중 문제가 생겼습니다. 페이지를 새로고침한 뒤 다시 눌러 주세요.\n(' + err.message + ')'; }
+  modal.hidden = false;
+  document.documentElement.style.overflow = 'hidden'; // 뒤 페이지 스크롤 잠금
+  $('#btn-sum').setAttribute('aria-pressed', 'true');
+  $('.modal-body').scrollTop = 0;
+  $('#close-btn').focus({ preventScroll: true });
+}
+function closeSummary() {
+  modal.hidden = true;
+  document.documentElement.style.overflow = '';
+  $('#btn-sum').setAttribute('aria-pressed', 'false');
+  $('#btn-sum').focus({ preventScroll: true });
+}
+$('#close-btn').addEventListener('click', closeSummary);
+modal.addEventListener('click', e => { if (e.target === modal) closeSummary(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeSummary(); });
+// 복사: 클립보드 API → execCommand → 텍스트 선택 순으로 시도 (게시 화면에선 클립보드가 막히거나 응답이 없을 수 있음)
+$('#copy-btn').addEventListener('click', async () => {
+  const btn = $('#copy-btn'), text = $('#summary-text').textContent;
+  const done = msg => { btn.textContent = msg; setTimeout(() => { btn.textContent = '텍스트 복사'; }, 2500); };
+  try {
+    if (!navigator.clipboard) throw new Error('no clipboard');
+    await Promise.race([navigator.clipboard.writeText(text), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 1500))]);
+    return done('복사됨');
+  } catch {}
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
+    document.body.appendChild(ta); ta.select();
+    const ok = document.execCommand('copy'); ta.remove();
+    if (ok) return done('복사됨');
+  } catch {}
+  const r = document.createRange(); r.selectNodeContents($('#summary-text'));
+  const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+  done('텍스트를 선택했어요 · 길게 눌러 복사');
+});
+
+// 첫 화면: 전체 일정
+renderAll();
+map.whenReady(() => setTimeout(applyMap, 0));
+</script>
+
+</html>

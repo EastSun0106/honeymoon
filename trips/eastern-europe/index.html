@@ -1169,7 +1169,8 @@ function renderCost() {
     <div><h3>1인 총경비 (2인 여행 기준)</h3><div class="tbl-wrap"><table>
       <tbody>${COSTS.map(([k, v]) => `<tr><td>${esc(k)}</td><td class="num cost">${esc(v)}${krwTag(v)}</td></tr>`).join('')}
       <tr class="sum"><td>현지 경비 합계</td><td class="num">€${eur.toLocaleString()} ≈ ${Math.round(eur * EUR_KRW / 10000)}만 원</td></tr>
-      <tr class="sum"><td>항공 포함 총액</td><td class="num">약 ${Math.round(eur * EUR_KRW / 10000) + 150}–${Math.round(eur * EUR_KRW / 10000) + 200}만 원</td></tr></tbody></table></div>
+      <tr class="sum"><td>항공 포함 총액</td><td class="num">약 ${Math.round(eur * EUR_KRW / 10000) + 150}–${Math.round(eur * EUR_KRW / 10000) + 200}만 원</td></tr>
+      <tr class="sum"><td><b>2인 합산 (항공 포함)</b></td><td class="num"><b>약 ${(Math.round(eur * EUR_KRW / 10000) + 150) * 2}–${(Math.round(eur * EUR_KRW / 10000) + 200) * 2}만 원</b></td></tr></tbody></table></div>
     <p class="s" style="font-size:.8rem;color:var(--muted);margin:6px 0 0">원화는 ${FX_NOTE} 환산: 1€ = ${EUR_KRW.toLocaleString()}원, 1 CZK = ${FX_KRW.CZK}원, 1 HUF = ${FX_KRW.HUF}원 (CZK·HUF는 12/2 유로 고시를 ECB 기준환율로 교차 계산). 2025–2026년 공개 요금 기준 예상치이며 2027년 요금은 달라질 수 있습니다. 항공권은 출발 3–5개월 전 다구간 검색을 권장합니다.</p></div>`);
 }
 
@@ -1216,7 +1217,7 @@ function summaryText() {
   L.push('');
   L.push('■ 1인 예상 경비 (2인 여행)');
   COSTS.forEach(([k, v]) => L.push(`- ${k}: ${v}${krwText(v)}`));
-  L.push(`- 현지 경비 합계 €${eur} ≈ ${Math.round(eur * EUR_KRW / 10000)}만 원 (1€=${EUR_KRW}원, ${FX_NOTE}), 항공 포함 약 ${Math.round(eur * EUR_KRW / 10000) + 150}–${Math.round(eur * EUR_KRW / 10000) + 200}만 원`);
+  L.push(`- 현지 경비 합계 €${eur} ≈ ${Math.round(eur * EUR_KRW / 10000)}만 원 (1€=${EUR_KRW}원, ${FX_NOTE}), 항공 포함 약 ${Math.round(eur * EUR_KRW / 10000) + 150}–${Math.round(eur * EUR_KRW / 10000) + 200}만 원 · 2인 합산 약 ${(Math.round(eur * EUR_KRW / 10000) + 150) * 2}–${(Math.round(eur * EUR_KRW / 10000) + 200) * 2}만 원`);
   L.push('');
   L.push('■ 3월 15–25일 운영 체크');
   CHECKS.forEach(c => L.push(`- [${LV[c.lv]}] ${c.t}: ${c.d}`));
