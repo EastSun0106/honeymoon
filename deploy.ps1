@@ -9,13 +9,16 @@ Get-ChildItem trips -Directory | Where-Object { Test-Path "$($_.FullName)\build.
   Push-Location $_.FullName
   node build.js
   if ($LASTEXITCODE -ne 0) { throw "빌드 실패: $($_.Name)" }
-  # 빌드된 페이지의 인라인 스크립트 문법 검사
-  $h = [IO.File]::ReadAllText("$PWD\index.html")
-  $js = ([regex]::Matches($h, '(?s)<script>(.*?)</script>') | ForEach-Object { $_.Groups[1].Value }) -join "`n"
-  $tmp = Join-Path $env:TEMP 'honeymoon-check.js'
-  [IO.File]::WriteAllText($tmp, $js)
-  node --check $tmp
-  if ($LASTEXITCODE -ne 0) { throw "스크립트 문법 오류: $($_.Name)" }
+  # 빌드된 페이지(index.html, la.html 등 · 편집용 *.src.html 제외)의 인라인 스크립트 문법 검사
+  $dirName = $_.Name
+  Get-ChildItem -File -Filter *.html | Where-Object { $_.Name -notlike '*.src.html' } | ForEach-Object {
+    $h = [IO.File]::ReadAllText($_.FullName)
+    $js = ([regex]::Matches($h, '(?s)<script>(.*?)</script>') | ForEach-Object { $_.Groups[1].Value }) -join "`n"
+    $tmp = Join-Path $env:TEMP 'honeymoon-check.js'
+    [IO.File]::WriteAllText($tmp, $js)
+    node --check $tmp
+    if ($LASTEXITCODE -ne 0) { throw "스크립트 문법 오류: $dirName/$($_.Name)" }
+  }
   Pop-Location
 }
 

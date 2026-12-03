@@ -10,11 +10,14 @@ const UA = 'honeymoon-trip-pages/1.0 (personal static travel site; photo credits
 const PER_SPOT = 5, CANDIDATES = 25, THUMB_W = 1280;
 const RANGE = ['20251201', '20261130'];
 
-// 스팟별 검색어 (index.src.html의 PLACES[].spots 순서와 같아야 함)
+// 스팟별 검색어 (index.src.html의 CANCUN_PLACES, variants/*.js의 CITY_PLACES 스팟 순서와 같아야 함)
 const QUERIES = {
   midtown: ['Times Square New York', 'Bryant Park New York', 'Grand Central Terminal main concourse', 'Top of the Rock Rockefeller Center', 'Empire State Building'],
   central: ['Columbus Circle New York', 'Bow Bridge Central Park', 'Bethesda Fountain Central Park', 'Belvedere Castle Central Park', 'Metropolitan Museum of Art'],
   downtown: ['Battery Park New York', 'Charging Bull Wall Street', 'National September 11 Memorial', 'Brooklyn Bridge Manhattan', 'Washington Street DUMBO'],
+  hollywood: ['TCL Chinese Theatre Hollywood', 'Hollywood Walk of Fame', 'Ovation Hollywood', 'Hollywood Sign Lake Hollywood Park', 'Griffith Observatory'],
+  dtla: ['Grand Central Market Los Angeles', 'Angels Flight Los Angeles', 'The Broad museum Los Angeles', 'Walt Disney Concert Hall'],
+  santamonica: ['Third Street Promenade Santa Monica', 'Santa Monica Pier', 'Venice Beach Boardwalk', 'Venice Canals Los Angeles'],
   hotelzone: ['Playa Tortugas Cancun', 'La Isla Shopping Village Cancun', 'Secrets The Vine Cancun', 'El Rey ruins Cancun', 'Playa Delfines Cancun'],
   mujeres: ['Puerto Juarez ferry Cancun', 'Isla Mujeres town', 'Playa Norte Isla Mujeres', 'Punta Sur Isla Mujeres'],
   chichen: ['El Castillo Chichen Itza', 'Great Ball Court Chichen Itza', 'El Caracol Chichen Itza', 'Cenote Ik Kil', 'Valladolid Yucatan'],
@@ -56,12 +59,17 @@ async function get(url, asJson = true, tries = 5) {
 }
 const strip = h => String(h || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
 
-// PLACES를 소스에서 그대로 읽어 스팟 수·순서를 확인
+// 관광지를 소스에서 그대로 읽어 스팟 수·순서를 확인: 경유 도시별(variants/*.js CITY_PLACES) + 칸쿤 공통(CANCUN_PLACES)
 function loadPlaces() {
-  const src = fs.readFileSync(path.join(dir, 'index.src.html'), 'utf8');
-  const a = src.indexOf('const PLACES = ['), b = src.indexOf('const P = ');
-  const ctx = {}; vm.runInNewContext(src.slice(a, b).replace('const PLACES', 'this.PLACES'), ctx);
-  return ctx.PLACES;
+  const pick = (text, name) => {
+    const a = text.indexOf(`const ${name} = [`), b = text.indexOf('\n];', a);
+    if (a < 0 || b < 0) throw new Error(name + ' 없음');
+    const ctx = {}; vm.runInNewContext(text.slice(a, b + 3).replace(`const ${name}`, 'this.list'), ctx);
+    return ctx.list;
+  };
+  const cities = fs.readdirSync(path.join(dir, 'variants')).sort()
+    .flatMap(f => pick(fs.readFileSync(path.join(dir, 'variants', f), 'utf8'), 'CITY_PLACES'));
+  return [...cities, ...pick(fs.readFileSync(path.join(dir, 'index.src.html'), 'utf8'), 'CANCUN_PLACES')];
 }
 
 async function searchSpot(q) {
@@ -95,9 +103,9 @@ async function views(c) {
 (async () => {
   const places = loadPlaces();
   fs.mkdirSync(path.join(dir, 'img/spots'), { recursive: true });
-  // 이어받기: 중간 저장 파일이 있으면 끝난 스팟은 건너뜀
-  const nextPath = path.join(dir, 'img/spots.next.json');
-  const out = fs.existsSync(nextPath) ? JSON.parse(fs.readFileSync(nextPath, 'utf8')) : {};
+  // 이어받기: 중간 저장 파일(없으면 기존 img/spots.json)에 이미 있는 스팟은 건너뜀 → 새로 추가한 관광지만 받음
+  const nextPath = path.join(dir, 'img/spots.next.json'), donePath = path.join(dir, 'img/spots.json');
+  const out = fs.existsSync(nextPath) ? JSON.parse(fs.readFileSync(nextPath, 'utf8')) : fs.existsSync(donePath) ? JSON.parse(fs.readFileSync(donePath, 'utf8')) : {};
   let done = 0, total = places.reduce((a, p) => a + p.spots.length, 0);
   for (const p of places) {
     const qs = QUERIES[p.id];

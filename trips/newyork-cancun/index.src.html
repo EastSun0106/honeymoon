@@ -1,6 +1,6 @@
-<title>뉴욕 & 칸쿤 허니문 지도</title>
+<title>{{doc}}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="2027년 3월 15일~24일, 뉴욕 IN · 칸쿤 OUT 8박 10일 뉴욕·칸쿤 신혼여행 지도">
+<meta name="description" content="{{desc}}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
@@ -86,6 +86,16 @@ td .sub { display: block; font: 500 .78rem var(--f-mono); color: var(--muted); }
 .top-title { display: grid; gap: 2px; min-width: 0; }
 .home-link { justify-self: start; font-size: .8rem; font-weight: 500; color: var(--accent); text-decoration: none; }
 .home-link:hover { text-decoration: underline; }
+.top-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.via { display: inline-flex; align-items: center; gap: 6px; font-size: .8rem; color: var(--muted); }
+.via select {
+  font: inherit; font-weight: 700; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  min-height: 30px; padding: 2px 26px 2px 10px; cursor: pointer;
+  appearance: none; -webkit-appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 13px) 55%, calc(100% - 8px) 55%; background-size: 5px 5px; background-repeat: no-repeat;
+}
+.via select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .top h1 { font-family: var(--f-display); font-weight: 700; font-size: 1.45rem; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
 .top .meta { color: var(--muted); font-size: .88rem; display: flex; flex-wrap: wrap; gap: 4px 14px; }
 /* 헤더 오른쪽: 국가별 숙박 비율 진행 바 */
@@ -454,26 +464,30 @@ tr.sum td { font-weight: 700; border-bottom: 0; }
 
 <header class="top">
   <div class="top-title">
-    <a class="home-link" href="../../index.html">← 신혼여행지 목록</a>
-    <h1>뉴욕 & 칸쿤 허니문 8박 10일</h1>
+    <div class="top-links">
+      <a class="home-link" href="../../index.html">← 신혼여행지 목록</a>
+      <!-- 경유 도시 선택: 바꾸면 그 경유지 페이지(index.html / la.html)로 바꿔 열림 -->
+      <label class="via"><span>경유지</span><select id="via" autocomplete="off" aria-label="경유지 선택">{{viaOptions}}</select></label>
+    </div>
+    <h1>{{title}}</h1>
     <div class="meta">
-      <span class="mono">2027.03.15 (월) – 03.24 (수)</span>
+      <span class="mono">{{dates}}</span>
       <div class="route-line" aria-label="전체 동선">
-        <b>인천 ✈ 뉴욕</b><span class="arr">→</span>센트럴파크·다운타운<span class="arr">→</span>칸쿤 호텔존<span class="arr">→</span>이슬라 무헤레스·치첸이트사·툴룸·플라야<span class="arr">→</span><b>칸쿤 ✈ 인천</b>
+        {{routeHtml}}
       </div>
     </div>
   </div>
-  <div class="trip-bar" role="img" aria-label="호텔 8박 중 뉴욕 2박, 칸쿤 6박">
+  <div class="trip-bar" role="img" aria-label="호텔 8박 중 {{city}} 2박, 칸쿤 6박">
     <div class="trip-bar-head"><span>지역별 숙박</span><b class="mono">8박</b></div>
     <div class="trip-bar-track" aria-hidden="true"><i class="US"></i><i class="MX"></i></div>
-    <div class="trip-bar-legend" aria-hidden="true"><span class="US">뉴욕 2</span><span class="MX">칸쿤 6</span></div>
+    <div class="trip-bar-legend" aria-hidden="true"><span class="US">{{city}} 2</span><span class="MX">칸쿤 6</span></div>
   </div>
 </header>
 
 <div class="app">
   <nav class="rail" aria-label="보기 선택">
     <button type="button" id="btn-all" data-view="all" aria-pressed="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>전체 일정</button>
-    <button type="button" id="btn-us" data-c="US" aria-pressed="false"><span class="dot">US</span>뉴욕</button>
+    <button type="button" id="btn-us" data-c="US" aria-pressed="false"><span class="dot">US</span>{{city}}</button>
     <button type="button" id="btn-mx" data-c="MX" aria-pressed="false"><span class="dot">MX</span>칸쿤</button>
     <hr>
     <button type="button" id="btn-cost" data-view="cost" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.6 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5V8M12 16v1.5"/></svg>경비·동선</button>
@@ -483,7 +497,7 @@ tr.sum td { font-weight: 700; border-bottom: 0; }
 
   <div class="map-wrap">
     <div id="map" role="region" aria-label="여행 지도"></div>
-    <div class="hint" id="hint">뉴욕·칸쿤 핀을 누르면 관광지 핀이 나타나요</div>
+    <div class="hint" id="hint">{{city}}·칸쿤 핀을 누르면 관광지 핀이 나타나요</div>
     <div class="legend" aria-hidden="true">
       <span><i></i>지역 간 큰 동선 (항공)</span>
       <span><i class="d"></i>지역 내 이동 (수단·시간)</span>
@@ -521,78 +535,19 @@ const SPOT_PHOTOS = /*CREDITS*/{};
 // USD 약 1,340원, MXN은 달러 환산(1달러 ≈ 18.3페소)으로 계산
 const FX_KRW = { USD: 1340.00, MXN: 73.00 };
 const FX_NOTE = '2026.12 개략 환율(은행 고시 미확인, 출발 전 재확인)';
-// 항공편 (비어 있으면 항공편 카드를 숨김). plus: 도착이 다음 날이면 1, stop: 경유편이면 true
-const FLIGHT_PLAN = [
-  { date: '3/15 (월)', kind: 'IN', from: '인천 ICN', to: '뉴욕 JFK', dep: '미정', arr: '미정', dur: '약 14시간', carrier: '대한항공', note: '날짜변경선을 넘어 같은 날 도착 · 시각은 예약 전 확인 · 미국은 3/14부터 서머타임' },
-  { date: '3/17 (수)', from: '뉴욕 JFK·EWR', to: '칸쿤 CUN', dep: '미정', arr: '미정', dur: '약 4시간 30분', carrier: '제트블루·델타·아메리칸 등', note: '칸쿤은 서머타임이 없어 뉴욕보다 1시간 늦음 · 호텔 체크아웃 후 3시간 전 공항' },
-  { date: '3/23 (화)', kind: 'OUT', from: '칸쿤 CUN', to: '인천 ICN', dep: '미정', arr: '미정', plus: 1, stop: true, dur: '약 22시간 (경유 포함)', carrier: '미국 허브(댈러스 등) 경유', note: '인천행 직항 없음 · 미국 경유라 ESTA 필요 · 3/24 (수) 도착 예정' },
-];
 const FLIGHT_NOTE = '다구간 검색 전 예상 (예약 전)';
-// 여행 기본 정보 (헤더 밖에서 쓰는 문구·지도 범위)
-const TRIP = {
-  title: '뉴욕 & 칸쿤 허니문 8박 10일',
-  dates: '2027.03.15 (월) – 03.24 (수)',
-  route: '인천 ✈ 뉴욕(센트럴파크·다운타운) ✈ 칸쿤(이슬라 무헤레스·치첸이트사·툴룸·플라야 델 카르멘) ✈ 인천',
-  inout: '뉴욕 IN · 칸쿤 OUT 다구간 항공권 (되돌아가는 이동 없음)',
-  stay: '뉴욕 호텔 2 · 칸쿤 올인클루시브 리조트 6 (시크릿 더 바인 · 중간 등급 성인 전용) = 8박 (+ 귀국편 기내 1박)',
-  overview: [[18.6, -91.5], [42.6, -69.5]],
-  maxBounds: [[8, -108], [52, -58]],
-  minZoom: 3,
-};
+// 경유 도시별 데이터 (TRIP, FLIGHT_PLAN, CITY, CITY_PLACES, CITY_LEGS, BIG_ROUTE, BIG, FLIGHTS, CITY_DAYS, RETURN_DAYS, CITY_CHECKS, CITY_SOURCES, INOUT, COSTS, AIR_KRW)
+// build.js가 variants/<경유지>.js를 이 줄에 넣습니다 (ny → index.html, la → la.html)
+/*CITY*/
 
-// 국가·지역 (뉴욕=미국, 칸쿤=멕시코)
+// 국가·지역 (경유 도시=미국, 칸쿤=멕시코)
 const COUNTRIES = {
-  US: { name: '뉴욕', en: 'NEW YORK · USA', pin: [41.9, -76.3], bounds: [[40.68, -74.05], [40.82, -73.92]], money: '미국 달러(USD) · US$1 ≈ 1,340원', nights: '2박 (맨해튼)' },
+  US: CITY,
   MX: { name: '칸쿤', en: 'CANCÚN · MEXICO', pin: [20.35, -88.9], bounds: [[20.0, -88.8], [21.35, -86.6]], money: '멕시코 페소(MXN) · MX$1 ≈ 73원 (달러도 널리 통용)', nights: '6박 (호텔존 올인클루시브)' },
 };
 
-// 관광지 = 상세 핀
-const PLACES = [
-  {
-    id: 'midtown', c: 'US', n: 1, name: '미드타운 맨해튼', en: 'Midtown Manhattan', ll: [40.7566, -73.984], days: 'Day 1 · 도착일 저녁', zoom: 15,
-    desc: '타임스퀘어와 록펠러 센터, 엠파이어 스테이트 빌딩이 반경 1km 안에 모인 뉴욕의 중심. 밤에도 환해 도착한 날 저녁에 걷기 좋습니다.',
-    famous: ['타임스퀘어의 전광판 거리', '록펠러 센터와 탑 오브 더 락 전망대', '엠파이어 스테이트 빌딩', '그랜드 센트럴 터미널의 별자리 천장'],
-    enjoy: ['탑 오브 더 락에서 일몰~야경 (엠파이어 스테이트가 정면에 보임)', '브로드웨이 뮤지컬 관람', '브라이언트 파크 잔디밭 휴식', '그랜드 센트럴 마켓 간식'],
-    cost: [['탑 오브 더 락 전망대', '약 US$40–50 (시간대별 변동)'], ['브로드웨이 뮤지컬 (선택)', '약 US$100–250'], ['지하철 1회 (OMNY)', '약 US$3'], ['숙박 (2인 1실)', 'US$250–450 / 박'], ['식사 1인', 'US$30–70']],
-    spots: [
-      { name: '타임스퀘어', ll: [40.758, -73.9855], desc: '전광판이 밤새 켜진 교차로. 극장가인 브로드웨이가 바로 옆입니다.' },
-      { name: '브라이언트 파크', ll: [40.7536, -73.9832], how: '도보 8분', desc: '도서관 뒤 잔디 공원. 3월엔 아직 쌀쌀하지만 야외 카페 거리가 열립니다.' },
-      { name: '그랜드 센트럴 터미널', ll: [40.7527, -73.9772], how: '도보 8분', desc: '1913년 개장한 기차역. 중앙홀 천장의 별자리 그림이 유명합니다.' },
-      { name: '록펠러 센터 (탑 오브 더 락)', ll: [40.7587, -73.9787], how: '도보 10분', desc: '전망대에서 센트럴파크와 엠파이어 스테이트가 한 번에 보입니다. 일몰 시간대 예약을 추천합니다.' },
-      { name: '엠파이어 스테이트 빌딩', ll: [40.7484, -73.9857], how: '도보 20분 · 지하철 1정거장', desc: '1931년에 지은 102층 빌딩. 밤에는 색이 바뀌는 조명이 켜집니다.' },
-    ],
-    warn: { lv: 'warn', t: '3월은 쌀쌀 · 인기 전망대 사전 예약', d: '3월 뉴욕은 낮 최고 약 8–10°C, 밤에는 0°C 안팎이고 눈·비가 올 수 있습니다. 탑 오브 더 락 등은 일몰 시간대가 먼저 매진되니 미리 예약하세요.' },
-  },
-  {
-    id: 'central', c: 'US', n: 2, name: '센트럴파크 · 어퍼 맨해튼', en: 'Central Park & Upper Side', ll: [40.7735, -73.9712], days: 'Day 2 오전', zoom: 15,
-    desc: '맨해튼 한가운데 약 340만㎡ 크기의 도시 공원. 영화에 자주 나오는 베데스다 분수와 보우 브리지, 공원 동쪽 끝의 메트로폴리탄 미술관이 걸어서 이어집니다.',
-    famous: ['베데스다 분수와 테라스', '영화 속 단골 보우 브리지', '벨베데레 성 전망대', '메트로폴리탄 미술관 (메트)'],
-    enjoy: ['공원 남쪽에서 북쪽으로 산책 (약 2시간)', '메트 정원과 지붕 전망 (개방 시)', '호수 보트·자전거 (날씨 좋을 때)', '5번가 쇼핑 거리'],
-    cost: [['센트럴파크 입장', '무료'], ['메트로폴리탄 미술관 (외국인 일반)', '약 US$30'], ['지하철 1회', '약 US$3'], ['식사 1인', 'US$25–60']],
-    spots: [
-      { name: '컬럼버스 서클', ll: [40.7681, -73.9819], desc: '센트럴파크 남서쪽 입구 광장. 지하철 A·B·C·D·1호선이 모입니다.' },
-      { name: '보우 브리지', ll: [40.7757, -73.9718], how: '도보 20분', desc: '호수 위로 걸린 주철 다리. 〈나 홀로 집에 2〉 등 영화에 자주 나옵니다.' },
-      { name: '베데스다 분수', ll: [40.774, -73.9714], how: '도보 3분', desc: '아케이드 아래 천사상이 서 있는 분수. 이른 아침에는 한산합니다.' },
-      { name: '벨베데레 성', ll: [40.7794, -73.9692], how: '도보 10분', desc: '공원에서 가장 높은 바위 위 작은 성. 공원과 도시가 내려다보입니다.' },
-      { name: '메트로폴리탄 미술관', ll: [40.7794, -73.9632], how: '도보 8분', desc: '이집트 신전부터 인상파까지 소장한 세계 3대 미술관. 하루로는 부족해 관심 전시만 고르는 편이 좋습니다.' },
-    ],
-    warn: { lv: 'ok', t: '연중 개방', d: '공원은 연중 열려 있습니다. 메트는 수요일 휴관인 경우가 있어 방문일(3/16 화)은 괜찮지만 개관 시간을 확인하세요. 3월 초에는 아직 나뭇잎이 없는 겨울 풍경입니다.' },
-  },
-  {
-    id: 'downtown', c: 'US', n: 3, name: '다운타운 · 브루클린 브리지', en: 'Lower Manhattan & Brooklyn', ll: [40.71, -74.0], days: 'Day 2 오후', zoom: 14,
-    desc: '월가와 9/11 추모 공원, 자유의 여신상 페리 선착장, 브루클린 브리지가 이어지는 맨해튼 남쪽 끝. 일몰에는 다리를 건너 덤보에서 맨해튼 스카이라인을 봅니다.',
-    famous: ['자유의 여신상 (페리로 접근)', '9/11 메모리얼 풀', '월가의 황소상', '브루클린 브리지와 덤보 포토 스폿'],
-    enjoy: ['배터리 파크에서 페리로 자유의 여신상 (약 3시간)', '9/11 메모리얼과 박물관', '브루클린 브리지 도보 횡단 (약 30분)', '덤보 워싱턴 스트리트에서 다리 사진'],
-    cost: [['자유의 여신상 페리 (리버티·엘리스 섬)', '약 US$25–30 (왕복)'], ['9/11 박물관', '약 US$35'], ['브루클린 브리지 도보', '무료'], ['지하철 1회', '약 US$3']],
-    spots: [
-      { name: '배터리 파크', ll: [40.7033, -74.017], desc: '맨해튼 남쪽 끝 공원. 자유의 여신상·엘리스 섬 페리가 여기서 출발합니다.' },
-      { name: '월가 황소상', ll: [40.7056, -74.0134], how: '도보 8분', desc: '증권가의 상징 청동 황소. 아침 일찍 가야 줄이 짧습니다.' },
-      { name: '9/11 메모리얼', ll: [40.7115, -74.0134], how: '도보 5분', desc: '쌍둥이 빌딩 자리에 만든 두 개의 추모 풀. 이름이 새겨진 난간을 둘러볼 수 있습니다.' },
-      { name: '브루클린 브리지 (맨해튼 쪽)', ll: [40.7061, -73.9969], how: '지하철 5분 + 도보', desc: '1883년 완공된 석조 현수교. 보행자 길이 위층에 있습니다.' },
-      { name: '덤보 워싱턴 스트리트', ll: [40.7033, -73.9893], how: '다리 도보 30분', desc: '건물 사이로 맨해튼 다리가 액자처럼 보이는 유명 포토 스폿.' },
-    ],
-    warn: { lv: 'warn', t: '자유의 여신상 페리 사전 예약 · 강풍 시 결항', d: '페리는 공식 판매처에서 미리 예약해야 하고, 강풍·한파 때 결항되거나 지연될 수 있습니다. 왕관 입장은 별도 예약이 필요합니다.' },
-  },
+// 칸쿤 관광지 = 상세 핀 (경유 도시 관광지 뒤에 이어 붙음)
+const CANCUN_PLACES = [
   {
     id: 'hotelzone', c: 'MX', n: 4, name: '칸쿤 호텔존 · 올인클루시브', en: 'Cancún Hotel Zone · All-inclusive', ll: [21.115, -86.765], days: 'Day 3 · Day 7–9 · 6박 숙소', zoom: 12,
     desc: '칸쿤 본토와 이어진 길이 약 22km의 L자 모양 모래섬. 한쪽은 카리브해, 한쪽은 니춥테 석호이고 그 사이에 리조트가 줄지어 있습니다. 식사·음료가 포함된 성인 전용 올인클루시브 리조트에서 6박을 머물며, 당일치기 3번 사이사이 리조트에서 쉬는 일정입니다.',
@@ -664,27 +619,15 @@ const PLACES = [
     warn: { lv: 'ok', t: '연중 개방', d: '5번가와 해변은 연중 열려 있습니다. 해변 호객꾼은 가볍게 거절하면 되고, 밤늦게 칸쿤으로 돌아갈 때는 투어 차량이나 ADO 버스를 이용하세요.' },
   },
 ];
+const PLACES = [...CITY_PLACES, ...CANCUN_PLACES];
 const P = Object.fromEntries(PLACES.map(p => [p.id, p]));
 
 // 지역 내·지역 간 이동 구간
-const LEGS = [
-  { from: 'midtown', to: 'central', c: ['US'], mode: '지하철 N·Q·R선 또는 도보', time: '약 15분 (도보 25분)', cost: '지하철 1회 약 US$3', day: 'Day 2 오전' },
-  { from: 'midtown', to: 'downtown', c: ['US'], mode: '지하철 1·2·3호선 (월가 방면)', time: '약 25분', cost: '지하철 1회 약 US$3', day: 'Day 2 오후', dash: '2 6' },
-  { from: 'midtown', to: 'hotelzone', c: ['US', 'MX'], mode: '직항 항공 3/17 (수) 뉴욕 → 칸쿤 + 리조트 픽업', time: '약 4시간 30분 + 차 30분', cost: '항공은 다구간 항공권에 포함 · 픽업 US$40–80 (편도, 차량당)', day: 'Day 3', big: true },
+const LEGS = [...CITY_LEGS,
   { from: 'hotelzone', to: 'mujeres', c: ['MX'], mode: '택시 → 푸에르토 후아레스 → 페리 (반나절)', time: '약 30분 + 페리 20분', cost: '왕복 약 US$20–25', day: 'Day 4 오전', via: [[21.192, -86.81]], dash: '2 6' },
   { from: 'hotelzone', to: 'chichen', c: ['MX'], mode: '호텔 픽업 투어 버스 (바야돌리드 경유)', time: '편도 약 2시간 30분', cost: 'US$80–130 (왕복 투어)', day: 'Day 5 당일치기', via: [[20.9, -87.9]], dash: '2 6' },
   { from: 'hotelzone', to: 'tulum', c: ['MX'], mode: '호텔 픽업 투어 (툴룸·세노테·플라야)', time: '약 1시간 45분', cost: 'US$90–130 (왕복 투어)', day: 'Day 6 당일치기', via: [[20.65, -87.08]], dash: '2 6' },
   { from: 'tulum', to: 'playa', c: ['MX'], mode: '투어 차량 (칸쿤으로 돌아가는 길)', time: '약 1시간', cost: '투어에 포함', day: 'Day 6 오후', dash: '2 6' },
-];
-// 지역 간 큰 동선 (전체 보기). 문자열은 관광지 id, 배열은 경유 좌표
-const BIG_ROUTE = ['midtown', 'hotelzone'];
-const BIG = [
-  { label: '<b>뉴욕 → 칸쿤</b><br>3/17 (수) 직항 약 4시간 30분', at: [30.2, -80.4] },
-];
-// 국제선 IN/OUT 표시
-const FLIGHTS = [
-  { at: 'midtown', dir: 'top', offset: [0, -26], text: '✈ IN · 인천 → 뉴욕 <b>3/15 같은 날 도착</b>' },
-  { at: 'hotelzone', dir: 'right', offset: [20, 6], text: '✈ OUT · 칸쿤 → 인천 <b>3/23 출발 · 경유</b>' },
 ];
 
 // 칸쿤 올인클루시브 리조트 (요금은 2026년 말 예약 사이트 공개 요금 기준 3월 성수기 예상치, 2인 1박·세금 포함)
@@ -697,74 +640,44 @@ const RESORTS = [
   },
 ];
 
-const DAYS = [
-  { d: 1, date: '3/15', w: '월', title: '인천 출발 · 뉴욕 도착', place: 'midtown', body: '인천에서 뉴욕 직항(약 14시간)으로 같은 날 도착. 입국 심사(ESTA)와 공항 이동(약 1시간) 후 호텔 체크인. 저녁에 타임스퀘어 → 브라이언트 파크 → 록펠러 센터 야경.', move: '✈ ICN → JFK (같은 날 도착)' },
-  { d: 2, date: '3/16', w: '화', title: '센트럴파크 · 다운타운', place: 'central', body: '오전 컬럼버스 서클에서 베데스다 분수·벨베데레 성을 거쳐 메트로폴리탄 미술관까지. 오후 지하철로 월가·9/11 메모리얼 → 브루클린 브리지를 걸어 덤보에서 일몰, 저녁에 맨해튼 스카이라인.', move: '🚇 지하철 · 도보' },
-  { d: 3, date: '3/17', w: '수', title: '뉴욕 → 칸쿤 · 리조트 체크인', place: 'hotelzone', body: '호텔 체크아웃 후 3시간 전 공항 도착. 직항(약 4시간 30분)으로 칸쿤 도착, 미리 예약한 픽업으로 리조트까지 약 30분. 체크인 후 해변 일몰과 리조트 첫 저녁.', move: '✈ 3/17 (수) JFK·EWR → CUN · 🚐 픽업 30분' },
+const DAYS = [...CITY_DAYS,
   { d: 4, date: '3/18', w: '목', title: '이슬라 무헤레스 반나절 · 리조트', place: 'mujeres', body: '아침 일찍 페리(약 20분)로 섬에 건너가 골프 카트로 플라야 노르테·푼타 수르를 둘러보고 점심 → 오후 2시 무렵 리조트 복귀, 수영장·해변에서 휴식 → 리조트 저녁.', move: '🚕 30분 + ⛴ 페리 20분' },
   { d: 5, date: '3/19', w: '금', title: '치첸이트사 당일치기', place: 'chichen', body: '리조트 픽업 투어로 이른 아침 출발(약 2시간 30분) → 개장 직후 엘 카스티요·구기장·카라콜 관람 → 이킬 세노테 수영 → 바야돌리드 점심(투어 포함) → 저녁 리조트 복귀. 춘분(3/20) 혼잡을 피해 금요일로 잡았습니다.', move: '🚌 투어 버스 왕복 약 12시간' },
   { d: 6, date: '3/20', w: '토', title: '툴룸 · 그란 세노테 · 플라야 델 카르멘', place: 'tulum', body: '리조트 픽업 투어로 오전 그란 세노테 수영 → 툴룸 유적과 파라이소 해변 → 돌아오는 길에 플라야 델 카르멘 5번가 산책 → 저녁 리조트 복귀. 이 날은 치첸이트사가 가장 붐비는 춘분입니다.', move: '🚐 투어 차량 (칸쿤 → 툴룸 1시간 45분 → 플라야 1시간 → 칸쿤 1시간)' },
   { d: 7, date: '3/21', w: '일', title: '리조트 휴식 · 스파', place: 'hotelzone', body: '이동 없는 하루. 늦은 아침 → 해변 카바나 → 오후 커플 스파 → 리조트 레스토랑 저녁(예약 필요한 곳은 체크인 때 미리 예약).', move: '이동 없음' },
   { d: 8, date: '3/22', w: '월', title: '호텔존 산책 · 마지막 일몰', place: 'hotelzone', body: '오전 리조트 해변 → 오후 엘 레이 유적과 라 이슬라 쇼핑 빌리지 → 일몰에 플라야 델피네스 "CANCÚN" 사인 → 리조트 마지막 만찬.', move: '🚌 호텔존 버스 R1' },
-  { d: 9, date: '3/23', w: '화', title: '칸쿤 → 인천 (경유)', place: null, body: '리조트 체크아웃 후 공항으로(약 30분), 3시간 전 도착. 미국 허브 공항(댈러스 등)에서 입국 심사·짐 재위탁 후 인천행 환승. 기내 1박.', move: '✈ CUN → 미국 경유 → ICN' },
-  { d: 10, date: '3/24', w: '수', title: '인천 도착', place: null, body: '인천 도착(날짜변경선을 넘어 3/24). 직항 귀국 편이 없어 예약 전 환승 시간(최소 2시간 이상)을 꼭 확인하세요.', move: '✈ ICN 도착' },
+  ...RETURN_DAYS,
 ];
 
 // 3월 15–24일 확인 사항 (작성일 2026-12-03, 일반 공개 정보 기준 — 출발 전 공식 사이트 재확인 필요)
-const CHECKS = [
+const CHECKS = [...CITY_CHECKS,
   { lv: 'stop', place: 'chichen', t: '엘 카스티요 등반 금지', d: '2006년 사고 이후 피라미드 계단·내부 출입이 금지돼 있고, 유적 안에서도 대부분 구역은 밖에서만 볼 수 있습니다.' },
   { lv: 'warn', place: 'hotelzone', t: '3월 중순 봄방학 성수기', d: '미국 봄방학으로 칸쿤 요금이 가장 높고 일찍 매진됩니다. 성인 전용 리조트를 3–4개월 전에 예약하고, 무료 취소 기한을 확인하세요.' },
   { lv: 'warn', place: 'hotelzone', t: '올인클루시브 포함 범위', d: '스파 트리트먼트·일부 프리미엄 주류·공항 픽업·로맨틱 디너는 보통 별도 요금입니다. 레스토랑 예약 방법과 저녁 복장 규정(긴바지·구두)을 예약 전에 확인하세요.' },
   { lv: 'warn', place: 'chichen', t: '춘분(3/20–21) 대혼잡', d: '2027년 춘분은 3/20(토). 뱀 그림자 현상을 보려는 인파가 몰립니다. 일정을 3/19(금)로 잡았으니 개장 시간대에 예약.' },
-  { lv: 'warn', place: 'midtown', t: '3월 뉴욕 추위·눈', d: '낮 최고 약 8–10°C, 밤 0°C 안팎. 눈·비 예보에 따라 야외 일정 순서 조정 필요. 방한 외투·장갑 필수.' },
-  { lv: 'warn', place: 'downtown', t: '자유의 여신상 페리 예약', d: '공식 판매처에서만 예매. 왕관 입장은 별도 예약. 강풍·한파 시 결항 가능.' },
-  { lv: 'warn', place: 'midtown', t: '인기 전망대·공연 예약', d: '탑 오브 더 락·엠파이어 스테이트·브로드웨이는 일몰·저녁 시간대가 먼저 매진.' },
   { lv: 'warn', place: 'mujeres', t: '이슬라 무헤레스 페리', d: '북풍이 강한 날 운항 축소. 돌아오는 배 시간 확인.' },
   { lv: 'warn', place: null, t: '입국 서류: 미국 ESTA', d: '한국 여권은 ESTA로 90일 무비자 입국(수수료 US$40, 2025.9 인상). 신청 항목은 바뀔 수 있으니 출발 2–3주 전에 공식 사이트(esta.cbp.dhs.gov)에서 신청하세요. 귀국 경유지에서도 필요합니다.' },
   { lv: 'warn', place: null, t: '멕시코 입국', d: '한국 여권은 관광 180일 무비자. 입국 신고서(FMM)는 도착 시 또는 온라인으로 작성. 퀸타나로주 방문세(VISITAX)·숙박세가 리조트 요금에 포함되는지 확인.' },
   { lv: 'warn', place: null, t: '귀국 경유 환승', d: '칸쿤–인천 직항은 없습니다. 미국 공항에서 입국 심사를 받고 짐을 다시 부치는 구조라 환승 시간 2–3시간 이상 권장.' },
   { lv: 'warn', place: null, t: '식수·음식', d: '리조트 밖에서는 수돗물을 마시지 말고 생수 사용. 얼음·길거리 음식은 위생이 좋은 곳에서.' },
-  { lv: 'ok', place: 'central', t: '센트럴파크·브루클린 브리지', d: '연중 개방.' },
   { lv: 'ok', place: 'tulum', t: '툴룸 유적·그란 세노테', d: '연중 운영 (입장 시간대 제한 확인).' },
-  { lv: 'ok', place: null, t: '서머타임·시차', d: '미국은 3/14(일)에 서머타임 시작 → 한국보다 13시간 느림(그 전엔 14시간). 칸쿤은 서머타임 없음(UTC−5) → 한국보다 14시간 느리고 3/14 이후 뉴욕보다 1시간 늦음.' },
 ];
 const SOURCES = [
   ['시크릿 더 바인 칸쿤 (hyattinclusivecollection.com)', 'https://www.hyattinclusivecollection.com/en/resorts-hotels/secrets/mexico/the-vine-cancun/'],
   ['미국 ESTA 신청 (esta.cbp.dhs.gov)', 'https://esta.cbp.dhs.gov/'],
   ['멕시코 입국 안내 (inm.gob.mx)', 'https://www.inm.gob.mx/'],
   ['치첸이트사 · 멕시코 INAH (inah.gob.mx)', 'https://www.inah.gob.mx/'],
-  ['탑 오브 더 락 (rockefellercenter.com)', 'https://www.rockefellercenter.com/attractions/top-of-the-rock-observation-deck/'],
-  ['자유의 여신상 페리 (cityexperiences.com)', 'https://www.cityexperiences.com/new-york/city-cruises/statue/'],
-  ['메트로폴리탄 미술관 (metmuseum.org)', 'https://www.metmuseum.org/visit/plan-your-visit'],
-  ['9/11 메모리얼 & 박물관 (911memorial.org)', 'https://www.911memorial.org/visit'],
-  ['뉴욕 대중교통 요금 (mta.info)', 'https://www.mta.info/fares-tolls'],
+  ...CITY_SOURCES,
   ['이슬라 무헤레스 페리 (ultramarferry.com)', 'https://www.ultramarferry.com/'],
   ['ADO 버스 (ado.com.mx)', 'https://www.ado.com.mx/'],
 ];
 
-// 국제선 IN/OUT 비교표
-const INOUT = [
-  ['<b>뉴욕 IN · 칸쿤 OUT</b><br>(다구간 항공권)', '없음', '추천. 추운 도시를 먼저 보고 따뜻한 리조트에서 마무리하며 마지막 날까지 쉬다 귀국'],
-  ['뉴욕 왕복', '칸쿤 → 뉴욕 직항 약 4시간 30분 + 반나절', '하루 가까이 손실 + 추가 항공권'],
-  ['칸쿤 IN · 뉴욕 OUT', '없음', '가능. 순서만 바꾸면 됨. 다만 귀국 직전을 3월 추운 날씨 도시에서 보냄'],
-  ['칸쿤 왕복', '인천 직항 없음 (경유 필수)', '경유가 어느 쪽이든 필요해 효율 같음'],
-];
-
-// 1인 예상 경비 (2인 여행, 숙박은 1인분). 세 번째 값은 합계용 만 원 단위. 칸쿤 리조트 숙박은 RESORTS 등급별로 따로 더함
-const COSTS = [
-  ['항공권 3구간 다구간 (ICN→JFK · JFK→CUN · CUN→ICN 경유, 예상)', '250–330만 원', null],
-  ['뉴욕 호텔 2박 (2인 1실 US$350 / 박, 1인분)', 'US$350 ≈ 47만 원', 47],
-  ['투어·입장료 (탑 오브 더 락·자유의 여신상·9/11 박물관·메트·브로드웨이·치첸이트사·툴룸 투어·이슬라 무헤레스 페리·골프 카트)', 'US$500 ≈ 67만 원', 67],
-  ['현지 교통 (뉴욕 공항·지하철·택시, 칸쿤 공항 픽업 왕복·택시)', 'US$170 ≈ 23만 원', 23],
-  ['식비 (뉴욕 3일 × 12만 원 + 칸쿤 리조트 밖 식사·간식 6일 × 3만 원)', '54만 원', 54],
-  ['리조트 스파·팁 (선택)', 'US$250 ≈ 34만 원', 34],
-];
 // 칸쿤 6박 리조트 1인분: 2인 1박 요금 × 6 ÷ 2
 const STAY_TIERS = RESORTS.map(r => {
   const usd = r.perNight * 6 / 2;
   return { label: `칸쿤 올인클루시브 6박 · ${r.tier} ${r.name} (2인 US$${r.perNight.toLocaleString()} / 박, 1인분)`, text: `US$${usd.toLocaleString()} ≈ ${Math.round(usd * FX_KRW.USD / 1e4)}만 원`, man: Math.round(usd * FX_KRW.USD / 1e4), tier: r.tier };
 });
-const AIR_KRW = [250, 330]; // 3구간 다구간 항공권 만 원 범위 (운임 미확인: 인천–뉴욕 왕복 150–220 + 뉴욕–칸쿤 30–50 + 귀국 경유 70–110 예상)
+
 
 /* ───────────────── 유틸 ───────────────── */
 const $ = s => document.querySelector(s);
@@ -1110,11 +1023,11 @@ function placeNav(id) {
 function renderAll() {
   setPanel(`
     <div class="eyebrow">2027년 3월 · 8박 10일 · 2개국 2개 지역 8곳</div>
-    <h2>뉴욕으로 들어가 칸쿤에서 나오는 한 방향 동선</h2>
-    <p class="lead">되돌아가는 구간 없이 뉴욕(미국) → 칸쿤(멕시코)으로 이동합니다. 3월 뉴욕은 아직 쌀쌀하고 칸쿤은 건기라 맑고 따뜻합니다. 칸쿤에서는 중간 등급 성인 전용 올인클루시브 리조트 시크릿 더 바인에 6박 머물며 이슬라 무헤레스 반나절, 치첸이트사, 툴룸·플라야 델 카르멘을 다녀오고, 하루는 이동 없이 리조트에서 쉽니다.</p>
+    <h2>${esc(TRIP.allTitle)}</h2>
+    <p class="lead">${esc(TRIP.allLead)} 칸쿤에서는 중간 등급 성인 전용 올인클루시브 리조트 시크릿 더 바인에 6박 머물며 이슬라 무헤레스 반나절, 치첸이트사, 툴룸·플라야 델 카르멘을 다녀오고, 하루는 이동 없이 리조트에서 쉽니다.</p>
     ${routeBoard()}
     ${flightCard()}
-    <div class="alert stop"><strong>3월에 꼭 알아둘 것</strong><span>춘분(3/20–21)에는 치첸이트사가 가장 붐벼 일정을 3/19로 잡았습니다. 귀국편은 직항이 없어 미국에서 경유하니 ESTA가 필요합니다. 왼쪽 <b>3월 확인</b> 버튼에서 전체 목록을 볼 수 있어요.</span></div>
+    <div class="alert stop"><strong>3월에 꼭 알아둘 것</strong><span>${esc(TRIP.allAlert)} 왼쪽 <b>3월 확인</b> 버튼에서 전체 목록을 볼 수 있어요.</span></div>
     <div><h3>DAY BY DAY</h3>${dayList()}</div>`);
 }
 
@@ -1214,7 +1127,7 @@ function renderCost() {
   const local = COSTS.reduce((a, r) => a + (r[2] || 0), 0); // 만 원
   setPanel(`
     <div class="eyebrow">IN–OUT 최적화 · 1인 예상 경비</div>
-    <h2>왜 뉴욕 IN, 칸쿤 OUT인가</h2>
+    <h2>왜 ${esc(TRIP.city)} IN, 칸쿤 OUT인가</h2>
     <div class="tbl-wrap"><table>
       <thead><tr><th>방식</th><th>되돌아가는 이동</th><th>판단</th></tr></thead>
       <tbody>${INOUT.map(([a, b, c]) => `<tr><td>${a}</td><td>${esc(b)}</td><td>${esc(c)}</td></tr>`).join('')}</tbody></table></div>
@@ -1285,7 +1198,7 @@ function summaryText() {
   CHECKS.forEach(c => L.push(`- [${LV[c.lv]}] ${c.t}: ${c.d}`));
   L.push('');
   L.push('■ 예약 체크리스트');
-  ['3구간 다구간 항공권 (ICN→JFK 3/15 · JFK→CUN 3/17 · CUN→경유→ICN 3/23)', '미국 ESTA (귀국 경유 포함) · 멕시코 입국 신고서(FMM)', '자유의 여신상 페리·탑 오브 더 락 (3/15–16, 일몰 시간대)', '칸쿤 시크릿 더 바인 올인클루시브 6박 (봄방학 성수기라 3–4개월 전) · 공항 픽업', '리조트 레스토랑·스파 예약 (체크인 때)', '치첸이트사 투어 (3/19, 춘분 혼잡 전)', '툴룸·그란 세노테·플라야 투어 (3/20)'].forEach(x => L.push(`□ ${x}`));
+  [...TRIP.book, '칸쿤 시크릿 더 바인 올인클루시브 6박 (봄방학 성수기라 3–4개월 전) · 공항 픽업', '리조트 레스토랑·스파 예약 (체크인 때)', '치첸이트사 투어 (3/19, 춘분 혼잡 전)', '툴룸·그란 세노테·플라야 투어 (3/20)'].forEach(x => L.push(`□ ${x}`));
   return L.join('\n');
 }
 
@@ -1352,8 +1265,18 @@ $('#copy-btn').addEventListener('click', async () => {
   done('텍스트를 선택했어요 · 길게 눌러 복사');
 });
 
-// 첫 화면: 전체 일정
+// 경유지 선택: 다른 경유지 페이지로 바꿔 열고, 보고 있던 보기(경비·동선, 3월 확인)는 #해시로 넘겨 그대로 보여줌
+$('#via').addEventListener('change', e => {
+  const keep = !state.place && !state.country && (state.view === 'cost' || state.view === 'check') ? '#' + state.view : '';
+  location.replace(e.target.value + keep);
+});
+
+// 첫 화면: 전체 일정 (경유지를 바꿔 넘어온 경우 #cost·#check 보기)
 renderAll();
+{
+  const v = location.hash.slice(1);
+  if (v === 'cost' || v === 'check') { history.replaceState(null, '', location.pathname + location.search); showView(v, true); }
+}
 map.whenReady(() => setTimeout(applyMap, 0));
 </script>
 <script>

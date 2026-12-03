@@ -21,6 +21,9 @@ const DROP = {
   'chichen-4-3': '개조 자동차 사진',
   'tulum-2-5': '도로 로터리', 'tulum-3-1': '바다거북 (아쿠말)', 'tulum-3-2': '아쿠말 만 (다른 장소)', 'tulum-3-4': '아쿠말 만 (다른 장소)',
   'playa-1-1': '시우다드 델 카르멘 (다른 도시)',
+  'hollywood-3-1': 'LA 시내 전경 (다른 스팟)', 'hollywood-3-4': '요세미티 (다른 장소)', 'hollywood-3-5': '실버레이크 저수지 (다른 장소)',
+  'dtla-1-2': '1960년 옛 사진', 'dtla-2-2': '새 사진 (무관)', 'dtla-2-4': 'LACMA (다른 미술관)',
+  'santamonica-2-2': '건물 이름 불명확', 'santamonica-2-4': '사고 현장 사진',
 };
 
 const p = path.join(dir, 'img/spots.json');
@@ -31,9 +34,12 @@ const hz = data.hotelzone || [];
 if ((hz[1] || []).some(x => /Our Resort|Our Room|Le Blanc/i.test(x.title))) {
   hz.splice(1, 1)[0].forEach(x => { const f = path.join(dir, x.file); if (fs.existsSync(f)) fs.unlinkSync(f); removed++; });
 }
+// 스팟당 최대 장수: 아티팩트(테스트 페이지)는 버전당 파일 512개 제한이 있어, 경유지 두 버전을 담는 이 폴더는 4장까지만 둠 (순위 낮은 사진부터 제외)
+const MAX_PER_SPOT = 4;
 for (const [id, spots] of Object.entries(data)) {
-  data[id] = spots.map(list => (list || []).filter(x => {
-    if (!DROP[path.basename(x.file, '.jpg')]) return true;
+  data[id] = spots.map(list => (list || []).filter((x, i, arr) => {
+    const kept = arr.slice(0, i).filter(y => !DROP[path.basename(y.file, '.jpg')]).length;
+    if (!DROP[path.basename(x.file, '.jpg')] && kept < MAX_PER_SPOT) return true;
     const f = path.join(dir, x.file);
     if (fs.existsSync(f)) fs.unlinkSync(f);
     removed++;

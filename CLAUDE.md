@@ -26,7 +26,11 @@ honeymoon/
       └─ tools/                extract-region.js · fetch-photos.js
    └─ newyork-cancun/          여행지 C: 뉴욕 2박 + 칸쿤 6박 (2027.03.15–24, 목록에서는 B)
       ├─ 시드니 페이지와 같은 구성. 국가 코드 US·MX, 통화 US$·MX$
-      └─ 칸쿤 숙소는 중간 등급 올인클루시브 시크릿 더 바인 1곳(RESORTS), 숙박비는 STAY_TIERS로 합계에 더함
+      ├─ 칸쿤 숙소는 중간 등급 올인클루시브 시크릿 더 바인 1곳(RESORTS), 숙박비는 STAY_TIERS로 합계에 더함
+      ├─ 경유지 두 버전: 헤더 셀렉트박스(뉴욕 경유 / LA 경유)로 index.html ↔ la.html을 바꿔 엽니다(경비·3월 확인 보기는 #해시로 유지). 메인 목록에는 뉴욕(index.html) 하나만 둠
+      ├─ variants/ny.js · variants/la.js   경유 도시 데이터(TRIP·FLIGHT_PLAN·CITY·CITY_PLACES·CITY_LEGS·BIG·FLIGHTS·CITY_DAYS·RETURN_DAYS·CITY_CHECKS·CITY_SOURCES·INOUT·COSTS·AIR_KRW)
+      │    build.js가 index.src.html의 `/*CITY*/` 줄에 넣고, 헤더의 `{{키}}`는 그 파일 TRIP 값으로 채워 index.html·la.html 두 개를 만듦
+      └─ 칸쿤 데이터(CANCUN_PLACES, 칸쿤 LEGS·DAYS 4–8·CHECKS, RESORTS)는 index.src.html에 있고 두 버전이 함께 씀. 관광지 id는 버전끼리 겹치지 않게(사진 파일이 id 기준)
 ```
 
 - 여행지 B는 동유럽 페이지를 복제한 구조입니다. 국가 코드만 AU·SI·NI로 바뀌었고, 여행지에 고정되던 값(지도 범위, 큰 동선, IN/OUT 표, 총정리 머리말)은 데이터 영역의 `TRIP`, `BIG_ROUTE`, `FLIGHTS`, `INOUT`, `FX`, `AIR_KRW` 상수로 뺐습니다. 경비 합계는 원화(만 원) 기준입니다.
@@ -66,9 +70,9 @@ honeymoon/
   - 이 폴더는 홈 디렉터리 저장소와 별개인 독립 git 저장소입니다(`core.autocrlf=false`).
   - 배포: 이 폴더에서 `powershell -ExecutionPolicy Bypass -File .\deploy.ps1 "변경 내용"` → 모든 여행지 빌드·문법 검사 → 커밋 → 푸시. Pages 반영까지 1–2분.
   - GitHub CLI는 `%LOCALAPPDATA%\Programs\gh\bin\gh.exe`(사용자 PATH 등록), 계정 `EastSun0106`로 로그인되어 있고 git 자격 증명도 gh가 처리합니다.
-- **테스트 페이지**: claude.ai 아티팩트(https://claude.ai/artifact/PvoB2T2owKkBqhakgMQwL2, 링크가 있는 누구나 열람)에 이 폴더 구조 그대로 배포합니다. 페이지 = 루트 `index.html`이고, 함께 올리는 파일은 `trips/<여행지>/index.html`, 그 페이지가 참조하는 `trips/<여행지>/img/spots/*.jpg`, 메인 표지 사진입니다. `index.src.html`, `build.js`, `data/`, `*.json`은 올리지 않습니다.
+- **테스트 페이지**: claude.ai 아티팩트(https://claude.ai/artifact/PvoB2T2owKkBqhakgMQwL2, 링크가 있는 누구나 열람)에 이 폴더 구조 그대로 배포합니다. 페이지 = 루트 `index.html`이고, 함께 올리는 파일은 `trips/<여행지>/index.html`(뉴욕·칸쿤은 `la.html`도), 그 페이지가 참조하는 `trips/<여행지>/img/spots/*.jpg`, 메인 표지 사진입니다. `index.src.html`, `build.js`, `data/`, `*.json`은 올리지 않습니다. 아티팩트는 버전당 파일 512개 제한이 있어(현재 약 504개), 뉴욕·칸쿤은 스팟당 사진을 4장까지만 둡니다(`tools/prune-photos.js`의 `MAX_PER_SPOT`). 사진을 늘리기 전에 파일 수를 확인하고, 빠진 사진은 게시할 때 `remove`로 지울 것.
 - 게시 전에 반드시 `node build.js`로 다시 빌드할 것. 공개 링크라 게시하면 보는 사람에게 바로 반영됩니다.
-- **새 버전 알림**: 모든 페이지 끝에 `tools/update-check.snippet.html`과 같은 스크립트가 있어, 열릴 때·홈 화면 앱이 다시 앞으로 나올 때 `version.json`을 캐시 없이 확인하고 페이지의 `APP_VERSION`과 다르면 "새로고침할까요?" 창을 띄웁니다. [나중에]로 닫아도 최신으로 바꿀 때까지 열 때마다 다시 띄웁니다(GitHub Pages 캐시 10분, 홈 화면 웹앱에 새로고침 버튼이 없는 문제 대응). 배포 번호는 빌드 뒤 `node tools/stamp-version.js`로 기록하며 `deploy.ps1`이 자동 실행합니다. 아티팩트에 게시할 때도 빌드 뒤 이 명령을 실행하고 `version.json`과 네 페이지를 함께 올릴 것. 빌드 직후 페이지는 `dev`라 확인을 건너뜁니다.
+- **새 버전 알림**: 모든 페이지 끝에 `tools/update-check.snippet.html`과 같은 스크립트가 있어, 열릴 때·홈 화면 앱이 다시 앞으로 나올 때 `version.json`을 캐시 없이 확인하고 페이지의 `APP_VERSION`과 다르면 "새로고침할까요?" 창을 띄웁니다. [나중에]로 닫아도 최신으로 바꿀 때까지 열 때마다 다시 띄웁니다(GitHub Pages 캐시 10분, 홈 화면 웹앱에 새로고침 버튼이 없는 문제 대응). 배포 번호는 빌드 뒤 `node tools/stamp-version.js`로 기록하며 `deploy.ps1`이 자동 실행합니다. 아티팩트에 게시할 때도 빌드 뒤 이 명령을 실행하고 `version.json`과 모든 페이지(루트·여행지별 index.html·la.html)를 함께 올릴 것. 빌드 직후 페이지는 `dev`라 확인을 건너뜁니다.
 
 ## 저장소 관련 참고
 
