@@ -68,6 +68,7 @@ honeymoon/
   - GitHub CLI는 `%LOCALAPPDATA%\Programs\gh\bin\gh.exe`(사용자 PATH 등록), 계정 `EastSun0106`로 로그인되어 있고 git 자격 증명도 gh가 처리합니다.
 - **테스트 페이지**: claude.ai 아티팩트(https://claude.ai/artifact/PvoB2T2owKkBqhakgMQwL2, 링크가 있는 누구나 열람)에 이 폴더 구조 그대로 배포합니다. 페이지 = 루트 `index.html`이고, 함께 올리는 파일은 `trips/<여행지>/index.html`, 그 페이지가 참조하는 `trips/<여행지>/img/spots/*.jpg`, 메인 표지 사진입니다. `index.src.html`, `build.js`, `data/`, `*.json`은 올리지 않습니다.
 - 게시 전에 반드시 `node build.js`로 다시 빌드할 것. 공개 링크라 게시하면 보는 사람에게 바로 반영됩니다.
+- **새 버전 알림**: 모든 페이지 끝에 `tools/update-check.snippet.html`과 같은 스크립트가 있어, 열릴 때·홈 화면 앱이 다시 앞으로 나올 때 `version.json`을 캐시 없이 확인하고 페이지의 `APP_VERSION`과 다르면 "새로고침할까요?" 창을 띄웁니다. [나중에]로 닫아도 최신으로 바꿀 때까지 열 때마다 다시 띄웁니다(GitHub Pages 캐시 10분, 홈 화면 웹앱에 새로고침 버튼이 없는 문제 대응). 배포 번호는 빌드 뒤 `node tools/stamp-version.js`로 기록하며 `deploy.ps1`이 자동 실행합니다. 아티팩트에 게시할 때도 빌드 뒤 이 명령을 실행하고 `version.json`과 네 페이지를 함께 올릴 것. 빌드 직후 페이지는 `dev`라 확인을 건너뜁니다.
 
 ## 저장소 관련 참고
 

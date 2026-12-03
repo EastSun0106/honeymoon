@@ -18,6 +18,9 @@ const DROP = {
   'hotelzone-0-4': '아쿠말 바다거북 (다른 장소)', 'hotelzone-0-5': '아쿠말 바다거북 (다른 장소)',
   'hotelzone-2-2': '영화관 간판', 'hotelzone-5-2': '홀박스 섬 (다른 장소)',
   'mujeres-1-1': '호텔 광고', 'mujeres-1-2': '크리스마스 장식', 'mujeres-1-5': '치첸이트사 (다른 장소)',
+  'chichen-4-3': '개조 자동차 사진',
+  'tulum-2-5': '도로 로터리', 'tulum-3-1': '바다거북 (아쿠말)', 'tulum-3-2': '아쿠말 만 (다른 장소)', 'tulum-3-4': '아쿠말 만 (다른 장소)',
+  'playa-1-1': '시우다드 델 카르멘 (다른 도시)',
 };
 
 const p = path.join(dir, 'img/spots.json');

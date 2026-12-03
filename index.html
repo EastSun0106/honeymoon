@@ -225,22 +225,23 @@ renderTrips();
 </script>
 <script>
 /* 새 버전 알림: 배포할 때 tools/stamp-version.js가 APP_VERSION과 version.json에 같은 배포 번호를 기록합니다.
-   페이지가 열릴 때·홈 화면 앱이 다시 앞으로 나올 때 version.json을 캐시 없이 확인해, 번호가 다르면 새로고침할지 묻는 창을 띄웁니다. */
+   페이지가 열릴 때·홈 화면 앱이 다시 앞으로 나올 때 version.json을 캐시 없이 확인해, 번호가 다르면 새로고침할지 묻는 창을 띄웁니다.
+   [나중에]로 닫아도 최신 버전으로 바꿀 때까지 열 때마다 다시 띄웁니다. */
 {
-  const APP_VERSION = '20261203-220637';
+  const APP_VERSION = '20261203-222127';
   const VERSION_URL = 'version.json';
-  let lastCheck = 0, dismissed = '';
+  let lastCheck = 0;
   async function checkVersion() {
-    if (APP_VERSION === 'dev' || Date.now() - lastCheck < 60000) return; // 로컬 미리보기는 건너뜀, 1분에 한 번만 확인
+    if (APP_VERSION === 'dev' || Date.now() - lastCheck < 3000) return; // 로컬 미리보기는 건너뜀, 연달아 확인하지 않게 3초 간격
     lastCheck = Date.now();
     try {
       const res = await fetch(VERSION_URL + '?t=' + Date.now(), { cache: 'no-store' });
       if (!res.ok) return;
       const v = String((await res.json()).v || '');
-      if (v && v !== APP_VERSION && v !== dismissed) showUpdate(v);
+      if (v && v !== APP_VERSION) showUpdate();
     } catch (e) { /* 오프라인 등: 조용히 넘어감 */ }
   }
-  function showUpdate(v) {
+  function showUpdate() {
     if (document.getElementById('upd')) return;
     const el = document.createElement('div');
     el.id = 'upd';
@@ -253,7 +254,7 @@ renderTrips();
       const b = e.target.closest('[data-upd]');
       if (!b) return;
       if (b.dataset.upd === 'reload') location.reload();
-      else { dismissed = v; el.remove(); } // 같은 버전은 다시 묻지 않음
+      else el.remove(); // 닫기만 함: 다음에 열거나 다시 앞으로 나오면 또 물어봄
     });
     document.body.appendChild(el);
     el.querySelector('[data-upd="reload"]').focus({ preventScroll: true });
