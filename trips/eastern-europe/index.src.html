@@ -775,15 +775,16 @@ const SOURCES = [
 // 1인 예상 경비 (2인 여행, 숙박은 1인분)
 const COSTS = [
   ['항공 (인천→프라하 / 부다페스트→인천 다구간)', '150–200만 원', null],
-  ['숙박 9박 (2인 1실 1인분)', '€635', 635],
-  ['도시 간 교통 (버스·셔틀·기차·공항)', '€170', 170],
-  ['샤프베르크 당일치기 (버스·유람선·톱니열차)', '€60', 60],
-  ['입장료 (프라하성·소금광산·요새·쇤브룬·벨베데레·국회의사당·온천·크루즈)', '€240', 240],
-  ['식비 (하루 €45 × 10일)', '€450', 450],
+  ['숙박 9박 (2인 1실 1인분)', '€635 ≈ 92만 원 (선결제 · 원화 고정)', { MAN: 92 }],
+  ['도시 간 교통 (버스·셔틀·기차·공항)', '€170', { EUR: 170 }],
+  ['샤프베르크 당일치기 (버스·유람선·톱니열차)', '€60', { EUR: 60 }],
+  ['입장료 (프라하성·소금광산·요새·쇤브룬·벨베데레·국회의사당·온천·크루즈)', '€240', { EUR: 240 }],
+  ['식비 (하루 €45 × 10일)', '€450', { EUR: 450 }],
 ];
-const eurMan = eur => HoneyFX.man({ EUR: eur }); // 유로 → 만 원 (그때 환율)
+const costMan = r => r[2] ? HoneyFX.man(r[2]) : 0; // 경비 행 → 만 원 (그때 환율, 숙박은 원화 고정)
+const costText = r => String(r[1]).includes('원') ? r[1] : `${r[1]} ≈ ${costMan(r)}만 원`;
 // 예산 계산기(루트 budget.js) 기본값: 1인 · 만 원 (유로 항목은 그때 환율로 환산, 항공권은 경비 표의 150–200만 원)
-const BUDGET = { air: [150, 200], get rows() { return COSTS.filter(r => r[2]).map(([label, , eur]) => ({ label, man: eurMan(eur) })); } };
+const BUDGET = { air: [150, 200], get rows() { return COSTS.filter(r => r[2]).map(r => ({ label: r[0], man: costMan(r) })); } };
 
 /* ───────────────── 유틸 ───────────────── */
 const $ = s => document.querySelector(s);
@@ -1224,7 +1225,7 @@ function bindGallery() {
 }
 
 function renderCost() {
-  const eur = COSTS.reduce((a, r) => a + (r[2] || 0), 0);
+  const local = COSTS.reduce((a, r) => a + costMan(r), 0); // 만 원
   setPanel(`
     <div class="eyebrow">IN–OUT 최적화 · 1인 예상 경비</div>
     <h2>왜 프라하 IN, 부다페스트 OUT인가</h2>
@@ -1240,11 +1241,11 @@ function renderCost() {
       <thead><tr><th>구간</th><th>수단 · 시간</th><th class="num">1인</th></tr></thead>
       <tbody>${LEGS.map(l => `<tr><td>${P[l.from].name} → ${P[l.to].name}</td><td>${esc(l.mode)}<span class="sub">${esc(l.time)}</span></td><td class="num cost">${esc(l.cost)}${krwTag(l.cost)}</td></tr>`).join('')}</tbody></table></div></div>
     <div><h3>1인 총경비 (2인 여행 기준)</h3><div class="tbl-wrap"><table>
-      <tbody>${COSTS.map(([k, v]) => `<tr><td>${esc(k)}</td><td class="num cost">${esc(v)}${krwTag(v)}</td></tr>`).join('')}
-      <tr class="sum"><td>현지 경비 합계</td><td class="num">€${eur.toLocaleString()} ≈ ${eurMan(eur)}만 원</td></tr>
-      <tr class="sum"><td>항공 포함 총액</td><td class="num">약 ${eurMan(eur) + 150}–${eurMan(eur) + 200}만 원</td></tr>
-      <tr class="sum"><td><b>2인 합산 (항공 포함)</b></td><td class="num"><b>약 ${(eurMan(eur) + 150) * 2}–${(eurMan(eur) + 200) * 2}만 원</b></td></tr></tbody></table></div>
-    <p class="s" style="font-size:.8rem;color:var(--muted);margin:6px 0 0">원화 환산: 1€ = ${HoneyFX.won('EUR')}, 1 CZK = ${HoneyFX.won('CZK')}, 1 HUF = ${HoneyFX.won('HUF')} · 환율 <span data-fx-note>${esc(HoneyFX.note())}</span>. 2025–2026년 공개 요금 기준 예상치이며 2027년 요금은 달라질 수 있습니다. 항공권은 출발 3–5개월 전 다구간 검색을 권장합니다.</p></div>
+      <tbody>${COSTS.map(r => `<tr><td>${esc(r[0])}</td><td class="num cost">${esc(costText(r))}</td></tr>`).join('')}
+      <tr class="sum"><td>현지 경비 합계</td><td class="num">약 ${local}만 원</td></tr>
+      <tr class="sum"><td>항공 포함 총액</td><td class="num">약 ${local + 150}–${local + 200}만 원</td></tr>
+      <tr class="sum"><td><b>2인 합산 (항공 포함)</b></td><td class="num"><b>약 ${(local + 150) * 2}–${(local + 200) * 2}만 원</b></td></tr></tbody></table></div>
+    <p class="s" style="font-size:.8rem;color:var(--muted);margin:6px 0 0">항공권·숙박은 선결제라 원화 고정, 나머지는 현지 통화를 그때 환율로 환산: 1€ = ${HoneyFX.won('EUR')}, 1 CZK = ${HoneyFX.won('CZK')}, 1 HUF = ${HoneyFX.won('HUF')} · 환율 <span data-fx-note>${esc(HoneyFX.note())}</span>. 2025–2026년 공개 요금 기준 예상치이며 2027년 요금은 달라질 수 있습니다. 항공권은 출발 3–5개월 전 다구간 검색을 권장합니다.</p></div>
     <div data-budget="eastern_europe"></div>`);
 }
 
@@ -1278,7 +1279,7 @@ HoneyFX.onUpdate(() => {
 
 /* ───────────────── 총정리 텍스트 ───────────────── */
 function summaryText() {
-  const eur = COSTS.reduce((a, r) => a + (r[2] || 0), 0);
+  const local = COSTS.reduce((a, r) => a + costMan(r), 0); // 만 원
   const lines = [], L = { push: s => lines.push(s), join: j => lines.join(j) };
   L.push('■ 동유럽 허니문 9박 11일 (2027.03.15 월 – 03.25 목)');
   L.push('동선: 인천 ✈ 프라하 → 체스키크룸로프 → 할슈타트 → 잘츠부르크(샤프베르크 당일치기) → 비엔나 → 부다페스트 ✈ 인천');
@@ -1307,8 +1308,8 @@ function summaryText() {
   });
   L.push('');
   L.push('■ 1인 예상 경비 (2인 여행)');
-  COSTS.forEach(([k, v]) => L.push(`- ${k}: ${v}${krwText(v)}`));
-  L.push(`- 현지 경비 합계 €${eur} ≈ ${eurMan(eur)}만 원 (1€=${HoneyFX.won('EUR')}, 환율 ${HoneyFX.note()}), 항공 포함 약 ${eurMan(eur) + 150}–${eurMan(eur) + 200}만 원 · 2인 합산 약 ${(eurMan(eur) + 150) * 2}–${(eurMan(eur) + 200) * 2}만 원`);
+  COSTS.forEach(r => L.push(`- ${r[0]}: ${costText(r)}`));
+  L.push(`- 현지 경비 합계 약 ${local}만 원 (1€=${HoneyFX.won('EUR')}, 환율 ${HoneyFX.note()}), 항공 포함 약 ${local + 150}–${local + 200}만 원 · 2인 합산 약 ${(local + 150) * 2}–${(local + 200) * 2}만 원`);
   L.push('');
   L.push('■ 3월 15–25일 운영 체크');
   CHECKS.forEach(c => L.push(`- [${LV[c.lv]}] ${c.t}: ${c.d}`));

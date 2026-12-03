@@ -43,6 +43,14 @@ a { color: inherit; }
 .head h1 { margin: 0; font-size: 2rem; line-height: 1.25; letter-spacing: -.01em; }
 .head p { margin: 0; color: var(--muted); }
 .count { font-size: .8rem; color: var(--muted); }
+.fx-i { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-left: 4px; padding: 0; vertical-align: middle; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--muted); font: italic 700 .78rem var(--f-display, serif); cursor: pointer; }
+.fx-i:hover, .fx-i:focus-visible { border-color: var(--accent); color: var(--accent); }
+.fxl h3 { margin: 0 0 6px; font-size: .95rem; }
+.fxl h3 span { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; font-size: .72rem; font-weight: 600; background: var(--accent-bg); color: var(--accent); }
+.fxl.off h3 span { background: var(--line-soft); color: var(--muted); }
+.fxl dl { margin: 0; display: grid; gap: 6px; font-size: .85rem; line-height: 1.5; }
+.fxl dt { font-weight: 700; }
+.fxl dd { margin: 0 0 0 0; color: var(--ink); }
 
 /* 여행지 목록: 한 줄에 한 여행지 */
 .trips { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
@@ -299,7 +307,7 @@ body:has(> .wrap) { background-image: radial-gradient(1200px 500px at 85% -10%, 
 </div>
 
 <!-- 환율 자동 갱신 (fx.js, 본문 스크립트보다 먼저) — 총경비를 그때 환율로 계산 -->
-<script src="fx.js?v=20261204-022017"></script>
+<script src="fx.js?v=20261204-024242"></script>
 <script>
 /* 여행지 목록 데이터: 새 여행지는 trips/<폴더>/ 아래에 페이지를 만들고 여기에 한 항목을 추가하면
    순서대로 "여행지 A, B, C…"로 표시됩니다. 모든 경로는 정적 호스팅을 위해 상대 경로로 작성합니다. */
@@ -319,7 +327,8 @@ const TRIPS = [
       { code: 'NI', name: '뉴질랜드 북섬', nights: 3 },
     ],
     regionCount: 2, // 국가 수 (남섬·북섬은 한 나라)
-    total: [{ label: '2인 총경비', air: [195, 265], rows: [{ AUD: 450, NZD: 1050 }, { NZD: 300 }, { AUD: 114, NZD: 1000 }, { AUD: 80, NZD: 150 }, { MAN: 110 }] }],
+    fx: { on: '식비 · 투어·입장료 · 현지 교통 · 렌터카 (호주·뉴질랜드 달러)', off: '항공권 · 숙박 10박' },
+    total: [{ label: '2인 총경비', air: [195, 265], rows: [{ MAN: 115 }, { NZD: 300 }, { AUD: 114, NZD: 1000 }, { AUD: 80, NZD: 150 }, { AUD: 450, NZD: 970 }] }],
     compare: {
       flight: '인천→시드니 직항 10시간 20분 · 오클랜드→인천 직항 11시간 55분 (현지 국내선 2회)',
       weather: '시드니 25° / 19° 늦여름 · 퀸스타운 19° / 8° 초가을 · 오클랜드 23° / 16°',
@@ -345,9 +354,10 @@ const TRIPS = [
       { code: 'US', name: '뉴욕', nights: 2 },
       { code: 'MX', name: '칸쿤', nights: 6 },
     ],
-    total: [ // 마지막 행 US$1,560 = 칸쿤 리조트 6박 1인분 (2인 US$520 / 박 × 6 ÷ 2)
-      { label: '뉴욕 경유 2인 총경비', air: [250, 330], rows: [{ USD: 350 }, { USD: 500 }, { USD: 170 }, { MAN: 54 }, { USD: 250 }, { USD: 1560 }] },
-      { label: 'LA 경유 2인 총경비', air: [210, 300], rows: [{ USD: 280 }, { USD: 330 }, { USD: 190 }, { MAN: 51 }, { USD: 250 }, { USD: 1560 }] },
+    fx: { on: '식비 · 투어·입장료 · 현지 교통 · 스파·팁 (미국 달러)', off: '항공권 · 뉴욕/LA 호텔 · 칸쿤 리조트 6박' },
+    total: [ // 호텔(MAN)은 선결제라 원화 고정. 마지막 행 209만 원 = 칸쿤 리조트 6박 1인분(US$1,560)을 US$1 = 1,340원으로 고정
+      { label: '뉴욕 경유 2인 총경비', air: [250, 330], rows: [{ MAN: 47 }, { USD: 500 }, { USD: 170 }, { USD: 400 }, { USD: 250 }, { MAN: 209 }] },
+      { label: 'LA 경유 2인 총경비', air: [210, 300], rows: [{ MAN: 38 }, { USD: 330 }, { USD: 190 }, { USD: 380 }, { USD: 250 }, { MAN: 209 }] },
     ],
     compare: {
       flight: '인천→뉴욕 약 14시간 (LA 경유는 약 11시간) · 칸쿤→인천 약 22시간 (미국 경유, 직항 없음)',
@@ -375,7 +385,8 @@ const TRIPS = [
       { code: 'AT', name: '오스트리아', nights: 5 },
       { code: 'HU', name: '헝가리', nights: 1 },
     ],
-    total: [{ label: '2인 총경비', air: [150, 200], rows: [{ EUR: 1555 }] }], // 유로 경비 합계 €1,555를 한 번에 환산(페이지와 같음)
+    fx: { on: '식비 · 도시 간 교통 · 샤프베르크 당일치기 · 입장료 (유로)', off: '항공 · 숙박 9박' },
+    total: [{ label: '2인 총경비', air: [150, 200], rows: [{ MAN: 92 }, { EUR: 170 }, { EUR: 60 }, { EUR: 240 }, { EUR: 450 }] }],
     compare: {
       flight: '인천→프라하 직항 약 13시간 30분 · 부다페스트→인천 약 12시간 (직항·경유는 예약 시 확인)',
       weather: '프라하 9° / 0° · 비엔나 11° / 2° · 부다페스트 12° / 3° (초봄, 쌀쌀)',
@@ -410,7 +421,7 @@ function computeTotals() {
 computeTotals();
 
 function renderTrips() {
-  document.getElementById('count').innerHTML = `후보 ${TRIPS.length}곳 · <span data-fx-note="short">${escapeHtml(HoneyFX.short())}</span>`;
+  document.getElementById('count').innerHTML = `후보 ${TRIPS.length}곳 · <span data-fx-note="short">${escapeHtml(HoneyFX.short())}</span><button type="button" class="fx-i" data-pop="fx" aria-label="환율 적용 기준 보기" title="환율 적용 기준">i</button>`;
   document.getElementById('trips').innerHTML = TRIPS.map((t, i) => {
     const nights = t.countries.reduce((a, c) => a + c.nights, 0);
     return `<li>
@@ -457,6 +468,14 @@ function renderCompare() {
 }
 renderTrips();
 
+// 환율 적용 기준: 적용된 항목 / 원화 고정 항목을 여행지별로 나열
+function renderFxInfo() {
+  const list = TRIPS.filter(t => t.fx);
+  const block = (cls, title, tag, key) => `<section class="fxl ${cls}"><h3>${title}<span>${tag}</span></h3><dl>${list.map(t => `<div><dt>${letterOf(TRIPS.indexOf(t))} · ${escapeHtml(t.title)}</dt><dd>${escapeHtml(t.fx[key])}</dd></div>`).join('')}</dl></section>`;
+  return `<p class="sub">${escapeHtml(HoneyFX.note())}. 항공권·숙박은 선결제라 원화로 고정하고, 현지에서 쓰는 비용만 그날 환율로 계산합니다.</p>`
+    + block('on', '환율 적용', '매일 자동 갱신', 'on') + block('off', '원화 고정', '환율과 무관', 'off');
+}
+
 // 새 환율이 들어오면 총경비·순서를 다시 계산해 목록을 다시 그림 (메모 요약은 그대로 옮겨 붙임, 열린 비교 팝업도 새로)
 HoneyFX.onUpdate(() => {
   const sums = {};
@@ -465,6 +484,7 @@ HoneyFX.onUpdate(() => {
   renderTrips();
   document.querySelectorAll('[data-memo-sum]').forEach(el => { if (sums[el.dataset.memoSum] != null) el.innerHTML = sums[el.dataset.memoSum]; });
   if (popKind === 'compare') popBody.innerHTML = renderCompare();
+  if (popKind === 'fx') popBody.innerHTML = renderFxInfo();
 });
 
 /* ───── 메뉴(오른쪽 서랍)와 팝업 ───── */
@@ -486,9 +506,9 @@ function closeDrawer(focusBtn = true) {
 function openPop(kind) {
   closeDrawer(false);
   popKind = kind;
-  document.getElementById('mpop-h').textContent = kind === 'compare' ? '후보지 한눈에 비교' : '메모 모아보기';
+  document.getElementById('mpop-h').textContent = { compare: '후보지 한눈에 비교', memos: '메모 모아보기', fx: '환율 적용 기준' }[kind];
   pop.classList.toggle('wide', kind === 'compare');
-  popBody.innerHTML = kind === 'compare' ? renderCompare() : renderMemos();
+  popBody.innerHTML = { compare: renderCompare, memos: renderMemos, fx: renderFxInfo }[kind]();
   pop.hidden = false;
   document.documentElement.style.overflow = 'hidden';
   popBody.scrollTop = 0;
@@ -538,6 +558,8 @@ drawer.addEventListener('click', e => {
   if (e.target.closest('[data-close-drawer]')) return closeDrawer();
   const b = e.target.closest('[data-pop]'); if (b) openPop(b.dataset.pop);
 });
+// 머리말의 환율 안내 아이콘(목록을 다시 그려도 유지되도록 문서에서 위임)
+document.addEventListener('click', e => { const b = e.target.closest('.fx-i'); if (b) openPop('fx'); });
 pop.addEventListener('click', e => { if (e.target === pop || e.target.closest('[data-close-pop]')) closePop(); });
 pop.addEventListener('submit', e => {
   if (e.target.id !== 'memo-code') return;
@@ -565,7 +587,7 @@ addEventListener('load', () => {
    페이지가 열릴 때·홈 화면 앱이 다시 앞으로 나올 때 version.json을 캐시 없이 확인해, 번호가 다르면 새로고침할지 묻는 창을 띄웁니다.
    [나중에]로 닫아도 최신 버전으로 바꿀 때까지 열 때마다 다시 띄웁니다. */
 {
-  const APP_VERSION = '20261204-022017';
+  const APP_VERSION = '20261204-024242';
   const VERSION_URL = 'version.json';
   let lastCheck = 0;
   async function checkVersion() {
@@ -602,6 +624,6 @@ addEventListener('load', () => {
 }
 </script>
 <!-- 공유 메모 요약 (루트 memo.js, v는 배포 번호로 캐시 갱신) -->
-<script src="memo.js?v=20261204-022017"></script>
+<script src="memo.js?v=20261204-024242"></script>
 </body>
 </html>

@@ -4,7 +4,8 @@
    - 공유 코드는 저장소에 넣지 않고 기기마다 처음 한 번 입력 → localStorage에 기억
    - 페이지는 <div data-memo="키" data-memo-title="제목"></div> 자리만 그리면 이 스크립트가 메모 칸으로 채움(#panel-in 변경 감시)
    - 다른 기기 변경은 20초마다·앱이 다시 앞으로 나올 때 가져옴. 쓰는 중인 칸은 덮어쓰지 않음. 같은 메모를 동시에 고치면 나중 저장이 남음
-   - 인터넷이 끊기면 기기에 임시 저장했다가 다시 연결되면 올림 */
+   - 인터넷이 끊기면 기기에 임시 저장했다가 다시 연결되면 올림
+   - 예산 계산기(budget.js)도 같은 문서에 notes.budget_<키> = {text: 바꾼 값 JSON}으로 공유(HoneyMemo.get/set). 메모 목록·요약은 trip_·place_ 키만 셈 */
 (() => {
   const BASE = 'https://firestore.googleapis.com/v1/projects/honeymoon-9f88a/databases/(default)/documents/rooms/';
   const MIN_CODE = 20, POLL_MS = 20000;
@@ -176,7 +177,21 @@
     setCode: v => setCode(v),
     minCode: MIN_CODE,
     onUpdate: fn => listeners.push(fn),
-    refresh: () => pull(),
+    refresh: () => { if (Date.now() - lastFetch > 3000) pull(); },
+    // 메모 칸이 아닌 다른 공유 값(예산 계산기 budget_<키>)용: 같은 문서의 notes.<키>에 글자로 저장 → 오프라인 보관·재전송·마지막 수정자 그대로 씀
+    get: k => notes[fieldKey(k)] || null,
+    set: (k, text) => {
+      const key = fieldKey(k);
+      notes[key] = pending[key] = { text: String(text), at: Date.now(), by: me(), title: '' };
+      saveLocal();
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(push, 800);
+      return notes[key];
+    },
+    me: () => me(),
+    fmt: t => fmt(t),
+    isPending: k => !!pending[fieldKey(k)],
+    isOnline: () => online,
   };
   const notify = () => listeners.forEach(fn => { try { fn(); } catch {} });
   function setCode(v) {
@@ -223,7 +238,7 @@
   render();
   pull();
   goToMemo();
-  setInterval(() => { if (document.visibilityState === 'visible' && document.querySelector('[data-memo],[data-memo-sum]')) pull(); }, POLL_MS);
+  setInterval(() => { if (document.visibilityState === 'visible' && document.querySelector('[data-memo],[data-memo-sum],[data-budget]')) pull(); }, POLL_MS);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') pull(); });
   addEventListener('online', () => { online = true; push(); pull(); });
 })();

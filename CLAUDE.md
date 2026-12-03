@@ -60,7 +60,7 @@ honeymoon/
 ## 공유 메모 (`memo.js`)
 
 - 둘이 함께 보는 메모. 루트 `memo.js` 하나를 각 여행지 페이지 끝에서 `<script src="../../memo.js?v=배포번호">`로 불러옵니다(`stamp-version.js`가 v를 갱신).
-- 저장소는 Firebase Firestore(프로젝트 `honeymoon-9f88a`) REST API. 공유 코드 하나 = 문서 `rooms/{코드}` 하나에 사이트 전체 메모를 `notes.<키>` = {text, at, by}로 저장합니다. by는 마지막 수정자(기기에서 [내 이름]으로 정한 이름, 없으면 "아이폰 Safari"처럼 기기·브라우저). IP는 쓰지 않습니다. 보안 규칙은 Firebase 콘솔에 있고(문서 id 20자 이상일 때만 get·create·update, 목록·삭제 금지), API 키는 쓰지 않습니다.
+- 저장소는 Firebase Firestore(프로젝트 `honeymoon-9f88a`) REST API. 공유 코드 하나 = 문서 `rooms/{코드}` 하나에 사이트 전체 메모를 `notes.<키>` = {text, at, by}로 저장합니다. by는 마지막 수정자(기기에서 [내 이름]으로 정한 이름, 없으면 "아이폰 Safari"처럼 기기·브라우저). IP는 쓰지 않습니다. 같은 문서에 예산 계산기 값(`notes.budget_<키>`)도 들어 있으며, 메모 목록·요약은 `trip_`·`place_` 키만 셉니다. 보안 규칙은 Firebase 콘솔에 있고(문서 id 20자 이상일 때만 get·create·update, 목록·삭제 금지), API 키는 쓰지 않습니다.
 - **공유 코드는 저장소·문서·커밋에 절대 적지 말 것** (공개 저장소). 기기마다 메모 칸에서 한 번 입력하면 localStorage(`honeymoon:memo:code`)에 기억합니다.
 - 페이지는 `<div data-memo="키" data-memo-title="제목"></div>` 자리만 그리면 memo.js가 채웁니다. 키: 여행지 메모 `trip_<폴더>`, 관광지 메모 `place_<폴더>_<관광지id>` (영문·숫자·_만, 하이픈은 _로). 뉴욕·LA 경유 버전은 같은 폴더라 메모를 공유합니다.
 - 다른 기기 변경은 20초마다·앱이 다시 앞으로 나올 때 가져오고, 쓰는 중인 칸은 덮어쓰지 않습니다. 오프라인이면 기기에 임시 저장 후 재전송.
@@ -70,6 +70,7 @@ honeymoon/
 
 - 루트 `fx.js`가 모든 페이지의 환율(원 / 외화 1단위: USD·EUR·AUD·NZD·CZK·HUF·MXN)을 관리합니다. **페이지 본문 스크립트보다 먼저** `<script src="…/fx.js?v=배포번호">`로 불러올 것(여행지는 `../../fx.js`). 빠지면 페이지 전체가 멈춥니다.
 - 무료 API open.er-api.com(하루 1번 갱신, 미국 달러 기준 교차 계산)에서 받아 기기에 저장(`honeymoon:fx`)하고 다음 갱신 시각이 지나면 다시 받음. 실패하면 jsDelivr currency-api → 저장값 → fx.js 안의 기본값(2026.12.02 은행 매매기준율) 순.
+- **원화 고정 항목**: 항공권과 숙박(호텔·칸쿤 리조트)은 선결제라 환율과 무관하게 원화로 고정(행 값 `{ MAN: n }`, 리조트는 US$1=1,340원으로 환산해 고정). 식비·투어·입장료·교통·렌터카 등은 현지 통화 금액으로 두고 환율 적용.
 - 페이지는 `const FX_KRW = HoneyFX.rates`(같은 객체가 바뀜)를 쓰고, 경비는 통화별 금액으로 적어 `HoneyFX.man({ USD: 350, MAN: 54 })`(MAN = 이미 만 원)로 만 원 환산합니다. 그래서 경비 행 세 번째 값은 `{ AUD: 450, NZD: 1050 }` 같은 객체(동유럽은 유로 숫자). 통화 문구(`money` getter)·`BUDGET.rows`(getter)·칸쿤 리조트(`stayTiers()`)는 늘 그때 값.
 - 갱신 시각 표시: `HoneyFX.note()`(경비 표 아래, "2026.12.03 09:02(한국 시간) 국제 시세 · 매일 자동 갱신"), `HoneyFX.short()`(메인 머리말·비교표, "환율 12/3 09:02 기준 자동 반영"). `data-fx-note`(짧은 문구는 `="short"`) 자리는 표시만 바뀔 때 fx.js가 직접 고칩니다.
 - 새 환율이 들어오면 `HoneyFX.onUpdate`로 여행지 페이지는 지금 화면을 다시 그리고(메모·계산기 입력 중이면 문구만), 메인은 총경비·순서를 다시 계산합니다.
@@ -77,7 +78,9 @@ honeymoon/
 
 ## 예산 계산기 (`budget.js`) · 후보지 비교표 · 메모 요약
 
-- **예산 계산기**: 루트 `budget.js`를 각 여행지 페이지 끝에서 불러오고(`?v=` 배포 번호), 경비·동선 화면의 `<div data-budget="키">` 자리를 채웁니다. 기본값은 각 페이지의 `const BUDGET = { air: [최소, 최대], rows: [{label, man}] }`(1인 · 만 원, COSTS에서 만듦 — 동유럽은 유로를 원화로 환산, 뉴욕·칸쿤은 STAY_TIERS 포함). 경비를 고치면 BUDGET도 맞는지 확인. 바꾼 값은 기기별 localStorage(`honeymoon:budget:<키>`).
+- **예산 계산기**: 루트 `budget.js`를 각 여행지 페이지 끝에서 불러오고(`?v=` 배포 번호), 경비·동선 화면의 `<div data-budget="키">` 자리를 채웁니다. 기본값은 각 페이지의 `const BUDGET = { air: [최소, 최대], rows: [{label, man}] }`(1인 · 만 원, COSTS에서 만듦 — 동유럽은 유로를 원화로 환산, 뉴욕·칸쿤은 STAY_TIERS 포함). 경비를 고치면 BUDGET도 맞는지 확인.
+  - 바꾼 항목만 저장(`{ air|null, rows:[n|null…], reserve }`, 손대지 않은 항목은 계속 환율을 따라감). 공유 코드가 있으면 메모와 같은 문서의 `notes.budget_<키>`(text = 그 JSON, `''` = 기본값)로 함께 보고, 없으면 기기 localStorage(`honeymoon:budget:<키>`)에만. memo.js의 `HoneyMemo.get/set`을 쓰므로 여행지 페이지에서 memo.js를 budget.js보다 먼저 불러올 것.
+  - [기본값으로]는 화면 안 확인 칸(`.bg-ask`, 브라우저 confirm은 아티팩트 iframe에서 막혀 쓰지 않음) 후 전부 지움(공유 중이면 상대에게도 적용). [이전값으로]는 이 기기에서 한 변경을 한 단계씩 되돌림(최대 30단계, `honeymoon:budget:hist:<키>`, 1.5초 안 연속 입력은 한 단계).
 - **후보지 비교표**: 메인 `TRIPS[].compare`(flight · weather · pace[low|high, 라벨, 설명] · style · pros · cons)로 표를 그립니다(`renderCompare()`가 HTML 문자열 반환). 총경비·일정은 total·dates에서 자동. 새 여행지에도 compare를 채울 것.
 - **메인 메뉴**: 오른쪽 위 ☰ 버튼(`#menu-btn`) → 오른쪽 세로 메뉴(`#drawer`) → 항목을 누르면 팝업(`#mpop`, 모바일은 아래 시트). 항목: 후보지 한눈에 비교(`renderCompare`), 메모 모아보기(`renderMemos`: memo.js의 `window.HoneyMemo`로 여행지별·최근순 목록, 공유 코드가 없으면 입력 칸). 새 항목은 `data-pop` 버튼 + `openPop` 분기로 추가.
 - **메모 바로가기**: 여행지 페이지 주소에 `#memo=키`를 붙이면 memo.js가 그 화면(전체 일정 또는 관광지)을 열고 메모 칸으로 스크롤·강조합니다. 이 페이지에 없는 관광지면(뉴욕↔LA) 경유지 선택의 다른 페이지로 한 번 넘깁니다. 메모에는 자리 이름(title)도 저장해 목록에 표시합니다.

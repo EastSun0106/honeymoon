@@ -735,9 +735,10 @@ const SOURCES = [
 const costMan = r => r[2] ? HoneyFX.man(r[2]) : 0;
 const costText = r => String(r[1]).includes('원') ? r[1] : `${r[1]} ≈ ${costMan(r)}만 원`;
 // 칸쿤 6박 리조트 1인분: 2인 1박 요금 × 6 ÷ 2 (환율이 바뀌면 다시 계산하도록 함수)
+// 호텔은 선결제라 원화 고정: 2026.12.02 환율(US$1 = 1,340원)로 환산해 둠
 const stayTiers = () => RESORTS.map(r => {
-  const usd = r.perNight * 6 / 2, man = HoneyFX.man({ USD: usd });
-  return { label: `칸쿤 올인클루시브 6박 · ${r.tier} ${r.name} (2인 US${r.perNight.toLocaleString()} / 박, 1인분)`, text: `US${usd.toLocaleString()} ≈ ${man}만 원`, man, tier: r.tier };
+  const usd = r.perNight * 6 / 2, man = Math.round(usd * 1340 / 1e4);
+  return { label: `칸쿤 올인클루시브 6박 · ${r.tier} ${r.name} (2인 US$${r.perNight.toLocaleString()} / 박, 1인분)`, text: `US$${usd.toLocaleString()} ≈ ${man}만 원 (선결제 · 원화 고정)`, man, tier: r.tier };
 });
 // 예산 계산기(루트 budget.js) 기본값: 1인 · 만 원 (경유 도시 경비 + 칸쿤 리조트)
 const BUDGET = { air: AIR_KRW, get rows() { return [...COSTS.filter(r => r[2]).map(r => ({ label: r[0], man: costMan(r) })), ...stayTiers().map(t => ({ label: t.label, man: t.man }))]; } };
@@ -1207,7 +1208,7 @@ function renderCost() {
       ${stayTiers().map(t => `<tr class="sum"><td>${esc(t.tier)} 리조트 · 현지 경비 합계 (항공권 제외)</td><td class="num">약 ${local + t.man}만 원</td></tr>
       <tr class="sum"><td>${esc(t.tier)} 리조트 · 항공권 포함 총액</td><td class="num">약 ${local + t.man + AIR_KRW[0]}–${local + t.man + AIR_KRW[1]}만 원</td></tr>
       <tr class="sum"><td><b>${esc(t.tier)} 리조트 · 2인 합산 (항공권 포함)</b></td><td class="num"><b>약 ${((local + t.man + AIR_KRW[0]) * 2).toLocaleString()}–${((local + t.man + AIR_KRW[1]) * 2).toLocaleString()}만 원</b></td></tr>`).join('')}</tbody></table></div>
-    <p class="s" style="font-size:.8rem;color:var(--muted);margin:6px 0 0">원화 환산: US$1 = ${HoneyFX.won('USD')}, MX$1 = ${HoneyFX.won('MXN')} · 환율 <span data-fx-note>${esc(HoneyFX.note())}</span>. 공개 요금을 바탕으로 한 대략적인 예상치이며 2027년 요금은 달라질 수 있습니다. 항공권은 출발 3–5개월 전 다구간으로 검색하세요. 칸쿤 리조트 요금에 식사·음료가 포함돼 칸쿤 식비는 리조트 밖 점심·간식만 잡았습니다. 리조트 요금은 2026년 말 예약 사이트에 나온 요금으로 추정한 3월 성수기 예상치입니다.</p></div>
+    <p class="s" style="font-size:.8rem;color:var(--muted);margin:6px 0 0">항공권·숙박은 선결제라 원화 고정, 나머지는 현지 통화를 그때 환율로 환산: US$1 = ${HoneyFX.won('USD')}, MX$1 = ${HoneyFX.won('MXN')} · 환율 <span data-fx-note>${esc(HoneyFX.note())}</span>. 공개 요금을 바탕으로 한 대략적인 예상치이며 2027년 요금은 달라질 수 있습니다. 항공권은 출발 3–5개월 전 다구간으로 검색하세요. 칸쿤 리조트 요금에 식사·음료가 포함돼 칸쿤 식비는 리조트 밖 점심·간식만 잡았습니다. 리조트 요금은 2026년 말 예약 사이트에 나온 요금으로 추정한 3월 성수기 예상치입니다.</p></div>
     <div data-budget="newyork_cancun_${esc(TRIP.city)}"></div>`);
 }
 

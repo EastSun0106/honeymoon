@@ -832,11 +832,11 @@ const INOUT = [
 // 1인 예상 경비 (2인 여행, 숙박·렌터카는 1인분). 세 번째 값은 합계용 통화별 금액(MAN = 이미 만 원) → 그때 환율로 만 원 환산
 const COSTS = [
   ['항공권 4구간 다구간 (ICN→SYD · SYD→ZQN · CHC→AKL · AKL→ICN, 예상)', '195–265만 원', null],
-  ['숙박 10박 (2인 1실 1인분)', 'A$450 + NZ$1,050', { AUD: 450, NZD: 1050 }],
+  ['숙박 10박 (2인 1실 1인분)', 'A$450 + NZ$1,050 ≈ 115만 원 (선결제 · 원화 고정)', { MAN: 115 }],
   ['렌터카 3일 (편도 반납 수수료 포함, 1인분)', 'NZ$300', { NZD: 300 }],
   ['투어·입장료 (밀포드·별 관측·호비튼·곤돌라·스카이 타워·시닉 월드·오페라하우스·와이헤케 페리)', 'A$114 + NZ$1,000', { AUD: 114, NZD: 1000 }],
   ['현지 교통 (오팔 카드·공항철도·페리·연료)', 'A$80 + NZ$150', { AUD: 80, NZD: 150 }],
-  ['식비 (하루 약 10만 원 × 11일)', '110만 원', { MAN: 110 }],
+  ['식비 (하루 약 10만 원 × 11일, 현지 결제)', 'A$450 + NZ$970', { AUD: 450, NZD: 970 }],
 ];
 const costMan = r => r[2] ? HoneyFX.man(r[2]) : 0; // 행 → 만 원
 const costText = r => String(r[1]).includes('원') ? r[1] : `${r[1]} ≈ ${costMan(r)}만 원`; // 외화 행은 원화 환산을 붙여 보여 줌
@@ -1297,7 +1297,7 @@ function renderCost() {
       <tr class="sum"><td>현지 경비 합계 (항공권 제외)</td><td class="num">약 ${local}만 원</td></tr>
       <tr class="sum"><td>항공권 포함 총액</td><td class="num">약 ${local + AIR_KRW[0]}–${local + AIR_KRW[1]}만 원</td></tr>
       <tr class="sum"><td><b>2인 합산 (항공권 포함)</b></td><td class="num"><b>약 ${(local + AIR_KRW[0]) * 2}–${(local + AIR_KRW[1]) * 2}만 원</b></td></tr></tbody></table></div>
-    <p class="s" style="font-size:.8rem;color:var(--muted);margin:6px 0 0">원화 환산: A$1 = ${HoneyFX.won('AUD')}, NZ$1 = ${HoneyFX.won('NZD')} · 환율 <span data-fx-note>${esc(HoneyFX.note())}</span>. 공개 요금을 바탕으로 한 대략적인 예상치이며 2027년 요금은 달라질 수 있습니다. 항공권은 출발 3–5개월 전 다구간으로 검색하세요.</p></div>
+    <p class="s" style="font-size:.8rem;color:var(--muted);margin:6px 0 0">항공권·숙박은 선결제라 원화 고정, 나머지는 현지 통화를 그때 환율로 환산: A$1 = ${HoneyFX.won('AUD')}, NZ$1 = ${HoneyFX.won('NZD')} · 환율 <span data-fx-note>${esc(HoneyFX.note())}</span>. 공개 요금을 바탕으로 한 대략적인 예상치이며 2027년 요금은 달라질 수 있습니다. 항공권은 출발 3–5개월 전 다구간으로 검색하세요.</p></div>
     <div data-budget="sydney_newzealand"></div>`);
 }
 
