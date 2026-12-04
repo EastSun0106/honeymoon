@@ -5,6 +5,7 @@
    - 페이지는 <div data-memo="키" data-memo-title="제목"></div> 자리만 그리면 이 스크립트가 메모 칸으로 채움(#panel-in 변경 감시)
    - 다른 기기 변경은 20초마다·앱이 다시 앞으로 나올 때 가져옴. 쓰는 중인 칸은 덮어쓰지 않음. 같은 메모를 동시에 고치면 나중 저장이 남음
    - 인터넷이 끊기면 기기에 임시 저장했다가 다시 연결되면 올림
+   - 공유 코드가 없는 기기는 접속할 때마다 화면 가운데에 코드 입력 창(.memo-ask)을 띄움([나중에]는 이번 접속 동안만 닫음, 입력하면 이 기기에 기억)
    - 새 소식 알림(앱 안, 메모 + 예산 계산기 수정): 이 기기에서 본 메모의 수정 시각을 localStorage(honeymoon:memo:seen)에 기억해 두고, 그보다 새 메모가 있으면 화면 아래 알림 띠와 메인 ☰ 버튼의 빨간 점으로 알림(앱을 열어 둔 동안·다시 열 때만, 폰 푸시는 아님). 이 기기에서 쓰거나 그 메모 화면을 열면 읽음 처리
    - 예산 계산기(budget.js)도 같은 문서에 notes.budget_<키> = {text: 바꾼 값 JSON}으로 공유(HoneyMemo.get/set). 메모 목록·요약은 trip_·place_ 키만 셈 */
 (() => {
@@ -112,6 +113,16 @@
 .memo .memo-foot button { min-height: 28px; padding: 0 10px; font-size: .74rem; color: var(--muted); }
 .memo p { margin: 0; font-size: .82rem; color: var(--muted); }
 .memo.memo-flash { box-shadow: 0 0 0 3px var(--accent); transition: box-shadow .4s; }
+.memo-ask-bg { position: fixed; inset: 0; z-index: 7000; display: grid; place-items: center; padding: 16px; background: rgba(20, 12, 14, .5); }
+.memo-ask { width: min(380px, 100%); display: grid; gap: 10px; padding: 18px 18px 16px; border-radius: 18px; background: var(--surface, #fff); color: var(--ink, #222); box-shadow: 0 16px 48px rgba(0, 0, 0, .35); }
+.memo-ask h2 { margin: 0; font-size: 1.1rem; }
+.memo-ask p { margin: 0; font-size: .84rem; line-height: 1.5; color: var(--muted, #666); }
+.memo-ask p.err { color: var(--warn, #b25a12); }
+.memo-ask input { width: 100%; min-height: 42px; font: inherit; font-size: 16px; color: var(--ink, #222); background: var(--bg, #fff); border: 1px solid var(--line, #ccc); border-radius: 10px; padding: 4px 10px; }
+.memo-ask input:focus { outline: 2px solid var(--accent, #b9475f); outline-offset: 1px; border-color: transparent; }
+.memo-ask div { display: flex; justify-content: flex-end; gap: 8px; }
+.memo-ask button { min-height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--line, #ccc); background: var(--surface, #fff); color: var(--ink, #222); font: inherit; font-size: .9rem; cursor: pointer; }
+.memo-ask button.pri { background: var(--accent, #b9475f); border-color: var(--accent, #b9475f); color: #fff; font-weight: 700; }
 .memo-toast { position: fixed; z-index: 6000; left: 50%; transform: translateX(-50%); bottom: max(16px, env(safe-area-inset-bottom, 0px)); width: min(440px, calc(100vw - 24px));
   display: flex; align-items: center; gap: 8px; padding: 10px 10px 10px 14px; border-radius: 14px; background: var(--ink, #2a1d1f); color: var(--surface, #fff);
   box-shadow: 0 8px 28px rgba(0, 0, 0, .28); font-size: .86rem; line-height: 1.4; }
@@ -228,10 +239,36 @@
   function setCode(v) {
     code = v;
     if (v) ls.set('code', v); else ls.del('code');
-    notes = {}; pending = {}; seen = null; ls.del('seen'); hideToast(); saveLocal();
+    notes = {}; pending = {}; seen = null; ls.del('seen'); hideToast(); hideAsk(); saveLocal();
     document.querySelectorAll('[data-memo]').forEach(b => { delete b.dataset.memoReady; });
     render();
     pull();
+  }
+
+  // ── 공유 코드 입력 창: 코드가 없는 기기는 접속할 때 바로 물음 ([나중에]는 이번 접속 동안만 닫음) ──
+  let askEl = null;
+  const askSkipped = () => { try { return sessionStorage.getItem('honeymoon:memo:skip') === '1'; } catch { return false; } };
+  function hideAsk() { askEl?.remove(); askEl = null; }
+  function showAsk() {
+    if (code || askEl || askSkipped() || !document.body) return;
+    askEl = document.createElement('div');
+    askEl.className = 'memo-ask-bg';
+    askEl.innerHTML = `<form class="memo-ask" role="dialog" aria-modal="true" aria-labelledby="memo-ask-t">
+      <h2 id="memo-ask-t">공유 코드 입력</h2>
+      <p>둘이 함께 보는 메모와 예산 계산기를 열려면 공유 코드를 입력하세요. 한 번 입력하면 이 기기에 기억합니다.</p>
+      <input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="공유 코드 (${MIN_CODE}자 이상)" aria-label="공유 코드">
+      <p class="err" hidden></p>
+      <div><button type="button" data-ask="later">나중에</button><button class="pri">열기</button></div></form>`;
+    const form = askEl.querySelector('form'), input = askEl.querySelector('input'), err = askEl.querySelector('.err');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const v = input.value.trim();
+      if (v.length < MIN_CODE) { err.textContent = `공유 코드는 ${MIN_CODE}자 이상이어야 합니다.`; err.hidden = false; input.focus(); return; }
+      hideAsk(); setCode(v);
+    });
+    askEl.querySelector('[data-ask=later]').addEventListener('click', () => { try { sessionStorage.setItem('honeymoon:memo:skip', '1'); } catch {} hideAsk(); });
+    document.body.appendChild(askEl);
+    input.focus({ preventScroll: true });
   }
 
   // ── 새 메모 알림 띠 ──
@@ -320,6 +357,7 @@
   render();
   pull();
   goToMemo();
+  showAsk();
   setInterval(() => { if (document.visibilityState === 'visible' && document.querySelector('[data-memo],[data-memo-sum],[data-budget]')) pull(); }, POLL_MS);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') pull(); });
   addEventListener('online', () => { online = true; push(); pull(); });

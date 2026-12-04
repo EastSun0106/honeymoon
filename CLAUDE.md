@@ -2,6 +2,10 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## 언어 규칙
+
+- **진행 내용(작업 중 안내 문구 포함)과 답변은 항상 한글로** 합니다. 영어로 쓰지 말 것. 코드 주석·커밋 메시지·문서도 한글, 변수명·함수명만 영어.
+
 ## 프로젝트 개요
 
 "신혼여행지" — 신혼여행 후보지를 목록으로 보여주고, 각 여행지를 누르면 지도 기반 상세 일정 페이지로 들어가는 정적 웹사이트. 프레임워크·패키지 매니저·서버 없이 순수 HTML/CSS/JS로 만들며, 정적 호스팅에 올려 URL로 접근합니다.
@@ -63,6 +67,7 @@ honeymoon/
 - 저장소는 Firebase Firestore(프로젝트 `honeymoon-9f88a`) REST API. 공유 코드 하나 = 문서 `rooms/{코드}` 하나에 사이트 전체 메모를 `notes.<키>` = {text, at, by}로 저장합니다. by는 마지막 수정자(기기에서 [내 이름]으로 정한 이름, 없으면 "아이폰 Safari"처럼 기기·브라우저). IP는 쓰지 않습니다. 같은 문서에 예산 계산기 값(`notes.budget_<키>`)도 들어 있으며, 메모 목록·요약은 `trip_`·`place_` 키만 셉니다. 보안 규칙은 Firebase 콘솔에 있고(문서 id 20자 이상일 때만 get·create·update, 목록·삭제 금지), API 키는 쓰지 않습니다.
 - **공유 코드는 저장소·문서·커밋에 절대 적지 말 것** (공개 저장소). 기기마다 메모 칸에서 한 번 입력하면 localStorage(`honeymoon:memo:code`)에 기억합니다.
 - 페이지는 `<div data-memo="키" data-memo-title="제목"></div>` 자리만 그리면 memo.js가 채웁니다. 키: 여행지 메모 `trip_<폴더>`, 관광지 메모 `place_<폴더>_<관광지id>` (영문·숫자·_만, 하이픈은 _로). 뉴욕·LA 경유 버전은 같은 폴더라 메모를 공유합니다.
+- **접속 시 공유 코드 입력 창**: 코드가 없는 기기는 어느 페이지든 열 때 화면 가운데에 입력 창(`.memo-ask`)을 띄움. [나중에]는 이번 접속(sessionStorage `honeymoon:memo:skip`) 동안만 닫고, 코드를 넣으면(어느 입력 칸이든) 사라지며 이 기기에 기억.
 - 다른 기기 변경은 20초마다·앱이 다시 앞으로 나올 때 가져오고, 쓰는 중인 칸은 덮어쓰지 않습니다. 오프라인이면 기기에 임시 저장 후 재전송.
 - **새 메모 알림(앱 안)**: 이 기기에서 본 메모의 수정 시각을 localStorage(`honeymoon:memo:seen`)에 기억하고, 그보다 새 `trip_`·`place_` 메모가 있으면 화면 아래 알림 띠(`.memo-toast`, [보기] → 그 메모 / 메인 메모 모아보기)와 메인 ☰ 버튼 빨간 점·모아보기 "새 글" 표시. 처음 공유 코드를 넣은 기기는 지금 있는 메모를 모두 읽은 것으로 시작. 이 기기에서 쓰거나 그 메모 화면을 열어 두면 읽음, [모두 읽음으로 표시] 있음. 앱을 열어 둔 동안(20초 간격)·다시 열 때만 알리며 폰 푸시는 아님(푸시는 Firebase FCM + Cloud Functions 결제 요금제가 필요해 보류). 예산 계산기(경비) 수정 알림은 아래 예산 계산기 항목 참고.
 - 아티팩트에 게시할 때 `memo.js`도 함께 올릴 것.
@@ -108,6 +113,7 @@ honeymoon/
   - GitHub CLI는 `%LOCALAPPDATA%\Programs\gh\bin\gh.exe`(사용자 PATH 등록), 계정 `EastSun0106`로 로그인되어 있고 git 자격 증명도 gh가 처리합니다.
 - **테스트 페이지**: claude.ai 아티팩트(https://claude.ai/artifact/PvoB2T2owKkBqhakgMQwL2, 링크가 있는 누구나 열람)에 이 폴더 구조 그대로 배포합니다. 페이지 = 루트 `index.html`이고, 함께 올리는 파일은 `trips/<여행지>/index.html`(뉴욕·칸쿤은 `la.html`도), 그 페이지가 참조하는 `trips/<여행지>/img/spots/*.jpg`, 메인 표지 사진입니다. `index.src.html`, `build.js`, `data/`, `*.json`은 올리지 않습니다. 아티팩트는 버전당 파일 512개 제한이 있어(현재 약 504개), 뉴욕·칸쿤은 스팟당 사진을 4장까지만 둡니다(`tools/prune-photos.js`의 `MAX_PER_SPOT`). 사진을 늘리기 전에 파일 수를 확인하고, 빠진 사진은 게시할 때 `remove`로 지울 것.
 - 게시 전에 반드시 `node build.js`로 다시 빌드할 것. 공개 링크라 게시하면 보는 사람에게 바로 반영됩니다.
+- **홈 화면 앱(웹 앱) 설정**: 루트 `manifest.webmanifest`(standalone, scope `./`, start_url `./index.html`, 아이콘)와 `apple-mobile-web-app-capable` 등 메타를 모든 페이지 `<head>`에 둠(여행지는 `../../`, build.js head 배열). 빠지면 iOS 홈 화면 앱에서 여행지 상세 페이지로 들어갈 때 사파리 도구 막대(X·공유·새로고침)가 붙는 일이 있음. 바꾼 뒤에는 홈 화면 앱을 지웠다가 다시 추가해야 적용됨. 아티팩트에 게시할 때 manifest도 함께 올릴 것.
 - **홈 화면 아이콘**: 선셋 야자 그림(하늘 노을 + 야자수 + 바다). 루트 `icon-180.png`(애플 터치 아이콘)·`icon-512.png`(파비콘)를 모든 페이지 `<head>`에서 `<link rel="apple-touch-icon">`·`<link rel="icon">`으로 불러옴(여행지는 `../../`, build.js의 head 배열에 있음). 아이콘을 바꾸면 두 파일을 같은 이름으로 교체하고, 기기에서는 홈 화면 앱을 지웠다가 다시 추가해야 바뀜. 아티팩트에 게시할 때 두 파일도 함께 올릴 것.
 - **새 버전 알림**: 모든 페이지 끝에 `tools/update-check.snippet.html`과 같은 스크립트가 있어, 열릴 때·홈 화면 앱이 다시 앞으로 나올 때 `version.json`을 캐시 없이 확인하고 페이지의 `APP_VERSION`과 다르면 "새로고침할까요?" 창을 띄웁니다. [나중에]로 닫아도 최신으로 바꿀 때까지 열 때마다 다시 띄웁니다(GitHub Pages 캐시 10분, 홈 화면 웹앱에 새로고침 버튼이 없는 문제 대응). 배포 번호는 빌드 뒤 `node tools/stamp-version.js`로 기록하며 `deploy.ps1`이 자동 실행합니다. 아티팩트에 게시할 때도 빌드 뒤 이 명령을 실행하고 `version.json`과 모든 페이지(루트·여행지별 index.html·la.html)를 함께 올릴 것. 빌드 직후 페이지는 `dev`라 확인을 건너뜁니다.
 

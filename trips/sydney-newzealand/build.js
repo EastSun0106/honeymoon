@@ -26,6 +26,10 @@ const head = [
   '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
   '<link rel="apple-touch-icon" href="../../icon-180.png">',
   '<link rel="icon" type="image/png" href="../../icon-512.png">',
+  '<link rel="manifest" href="../../manifest.webmanifest">',
+  '<meta name="apple-mobile-web-app-capable" content="yes">',
+  '<meta name="mobile-web-app-capable" content="yes">',
+  '<meta name="apple-mobile-web-app-title" content="신혼여행지">',
 ];
 fs.writeFileSync(path.join(dir, 'index.html'), [...head, ...body, '', '</html>', ''].join('\r\n'));
 console.log('index.html 생성 완료');
