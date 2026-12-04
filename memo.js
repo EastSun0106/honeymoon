@@ -5,7 +5,7 @@
    - 페이지는 <div data-memo="키" data-memo-title="제목"></div> 자리만 그리면 이 스크립트가 메모 칸으로 채움(#panel-in 변경 감시)
    - 다른 기기 변경은 20초마다·앱이 다시 앞으로 나올 때 가져옴. 쓰는 중인 칸은 덮어쓰지 않음. 같은 메모를 동시에 고치면 나중 저장이 남음
    - 인터넷이 끊기면 기기에 임시 저장했다가 다시 연결되면 올림
-   - 공유 코드가 없는 기기는 접속할 때마다 화면 가운데에 코드 입력 창(.memo-ask)을 띄움([나중에]는 이번 접속 동안만 닫음, 입력하면 이 기기에 기억)
+   - 공유 코드가 없는 기기는 접속할 때마다 화면 가운데에 코드+이름(닉네임) 입력 창(.memo-ask)을 띄움(둘 다 필수, 비어 있으면 오류)([나중에]는 이번 접속 동안만 닫음, 입력하면 이 기기에 기억)
    - 새 소식 알림(앱 안, 메모 + 예산 계산기 수정): 이 기기에서 본 메모의 수정 시각을 localStorage(honeymoon:memo:seen)에 기억해 두고, 그보다 새 메모가 있으면 화면 아래 알림 띠와 메인 ☰ 버튼의 빨간 점으로 알림(앱을 열어 둔 동안·다시 열 때만, 폰 푸시는 아님). 이 기기에서 쓰거나 그 메모 화면을 열면 읽음 처리
    - 예산 계산기(budget.js)도 같은 문서에 notes.budget_<키> = {text: 바꾼 값 JSON}으로 공유(HoneyMemo.get/set). 메모 목록·요약은 trip_·place_ 키만 셈 */
 (() => {
@@ -48,6 +48,8 @@
     return br ? `${os} ${br}` : os;
   }
   const me = () => (ls.get('name') || '').trim() || deviceName();
+  // 공유 코드 + 이름(닉네임) 입력 검사: 비어 있거나 공백뿐이면 오류, 코드는 MIN_CODE자 이상. 문제가 없으면 ''
+  const joinError = (c, n) => !String(c).trim() ? '공유 코드를 입력하세요.' : String(c).trim().length < MIN_CODE ? `공유 코드는 ${MIN_CODE}자 이상이어야 합니다.` : !String(n).trim() ? '이름(닉네임)을 입력하세요.' : '';
   const fmt = t => { const d = new Date(+t); return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
 
   /* ── 서버 ── */
@@ -139,13 +141,15 @@
     if (!code) {
       box.innerHTML = `<div class="memo-head"><h3></h3></div>
         <p>둘이 함께 보는 메모입니다. 공유 코드를 한 번 입력하면 이 기기에서 사이트의 모든 메모가 열립니다.</p>
-        <form><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="공유 코드 (20자 이상)" aria-label="공유 코드"><button class="pri">열기</button></form>`;
+        <form><input type="text" data-f="code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="공유 코드 (20자 이상)" aria-label="공유 코드"><input type="text" data-f="nick" maxlength="20" autocomplete="off" placeholder="이름(닉네임)" aria-label="이름(닉네임)" value=""><button class="pri">열기</button></form>`;
+      box.querySelector('[data-f=nick]').value = ls.get('name') || '';
       box.querySelector('h3').textContent = title;
       box.querySelector('form').addEventListener('submit', e => {
         e.preventDefault();
-        const v = box.querySelector('input').value.trim();
-        if (v.length < MIN_CODE) { box.querySelector('p').textContent = `공유 코드는 ${MIN_CODE}자 이상이어야 합니다.`; return; }
-        setCode(v);
+        const c = box.querySelector('[data-f=code]'), n = box.querySelector('[data-f=nick]');
+        const er = joinError(c.value, n.value);
+        if (er) { box.querySelector('p').textContent = er; (!c.value.trim() || c.value.trim().length < MIN_CODE ? c : n).focus(); return; }
+        setCode(c.value.trim(), n.value);
       });
       return;
     }
@@ -209,7 +213,8 @@
   window.HoneyMemo = {
     hasCode: () => !!code,
     notes: () => notes,
-    setCode: v => setCode(v),
+    setCode: (v, n) => setCode(v, n),
+    joinError: (c, n) => joinError(c, n),
     minCode: MIN_CODE,
     onUpdate: fn => listeners.push(fn),
     refresh: () => { if (Date.now() - lastFetch > 3000) pull(); },
@@ -236,7 +241,8 @@
     isOnline: () => online,
   };
   const notify = () => listeners.forEach(fn => { try { fn(); } catch {} });
-  function setCode(v) {
+  function setCode(v, name) {
+    if (v && name && name.trim()) ls.set('name', name.trim().slice(0, 20)); // 마지막 수정자로 보일 이름
     code = v;
     if (v) ls.set('code', v); else ls.del('code');
     notes = {}; pending = {}; seen = null; ls.del('seen'); hideToast(); hideAsk(); saveLocal();
@@ -255,16 +261,18 @@
     askEl.className = 'memo-ask-bg';
     askEl.innerHTML = `<form class="memo-ask" role="dialog" aria-modal="true" aria-labelledby="memo-ask-t">
       <h2 id="memo-ask-t">공유 코드 입력</h2>
-      <p>둘이 함께 보는 메모와 예산 계산기를 열려면 공유 코드를 입력하세요. 한 번 입력하면 이 기기에 기억합니다.</p>
-      <input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="공유 코드 (${MIN_CODE}자 이상)" aria-label="공유 코드">
+      <p>둘이 함께 보는 메모와 예산 계산기를 열려면 공유 코드를 입력하세요. 이름은 메모·경비를 고쳤을 때 "마지막 수정자"로 보입니다. 한 번 입력하면 이 기기에 기억합니다.</p>
+      <input type="text" data-f="code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="공유 코드 (${MIN_CODE}자 이상)" aria-label="공유 코드">
+      <input type="text" data-f="nick" maxlength="20" autocomplete="off" placeholder="이름(닉네임)" aria-label="이름(닉네임)">
       <p class="err" hidden></p>
       <div><button type="button" data-ask="later">나중에</button><button class="pri">열기</button></div></form>`;
-    const form = askEl.querySelector('form'), input = askEl.querySelector('input'), err = askEl.querySelector('.err');
+    const form = askEl.querySelector('form'), input = askEl.querySelector('[data-f=code]'), nick = askEl.querySelector('[data-f=nick]'), err = askEl.querySelector('.err');
+    nick.value = ls.get('name') || '';
     form.addEventListener('submit', e => {
       e.preventDefault();
-      const v = input.value.trim();
-      if (v.length < MIN_CODE) { err.textContent = `공유 코드는 ${MIN_CODE}자 이상이어야 합니다.`; err.hidden = false; input.focus(); return; }
-      hideAsk(); setCode(v);
+      const er = joinError(input.value, nick.value);
+      if (er) { err.textContent = er; err.hidden = false; (!input.value.trim() || input.value.trim().length < MIN_CODE ? input : nick).focus(); return; }
+      hideAsk(); setCode(input.value.trim(), nick.value);
     });
     askEl.querySelector('[data-ask=later]').addEventListener('click', () => { try { sessionStorage.setItem('honeymoon:memo:skip', '1'); } catch {} hideAsk(); });
     document.body.appendChild(askEl);
