@@ -308,7 +308,7 @@ body:has(> .wrap) { background-image: radial-gradient(1200px 500px at 85% -10%, 
 </div>
 
 <!-- 환율 자동 갱신 (fx.js, 본문 스크립트보다 먼저) — 총경비를 그때 환율로 계산 -->
-<script src="fx.js?v=20261204-092632"></script>
+<script src="fx.js?v=20261204-093230"></script>
 <script>
 /* 여행지 목록 데이터: 새 여행지는 trips/<폴더>/ 아래에 페이지를 만들고 여기에 한 항목을 추가하면
    순서대로 "여행지 A, B, C…"로 표시됩니다. 모든 경로는 정적 호스팅을 위해 상대 경로로 작성합니다. */
@@ -588,7 +588,7 @@ addEventListener('load', () => {
    페이지가 열릴 때·홈 화면 앱이 다시 앞으로 나올 때 version.json을 캐시 없이 확인해, 번호가 다르면 새로고침할지 묻는 창을 띄웁니다.
    [나중에]로 닫아도 최신 버전으로 바꿀 때까지 열 때마다 다시 띄웁니다. */
 {
-  const APP_VERSION = '20261204-092632';
+  const APP_VERSION = '20261204-093230';
   const VERSION_URL = 'version.json';
   let lastCheck = 0;
   async function checkVersion() {
@@ -625,6 +625,6 @@ addEventListener('load', () => {
 }
 </script>
 <!-- 공유 메모 요약 (루트 memo.js, v는 배포 번호로 캐시 갱신) -->
-<script src="memo.js?v=20261204-092632"></script>
+<script src="memo.js?v=20261204-093230"></script>
 </body>
 </html>
