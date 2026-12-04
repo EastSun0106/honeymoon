@@ -64,7 +64,7 @@ honeymoon/
 - **공유 코드는 저장소·문서·커밋에 절대 적지 말 것** (공개 저장소). 기기마다 메모 칸에서 한 번 입력하면 localStorage(`honeymoon:memo:code`)에 기억합니다.
 - 페이지는 `<div data-memo="키" data-memo-title="제목"></div>` 자리만 그리면 memo.js가 채웁니다. 키: 여행지 메모 `trip_<폴더>`, 관광지 메모 `place_<폴더>_<관광지id>` (영문·숫자·_만, 하이픈은 _로). 뉴욕·LA 경유 버전은 같은 폴더라 메모를 공유합니다.
 - 다른 기기 변경은 20초마다·앱이 다시 앞으로 나올 때 가져오고, 쓰는 중인 칸은 덮어쓰지 않습니다. 오프라인이면 기기에 임시 저장 후 재전송.
-- **새 메모 알림(앱 안)**: 이 기기에서 본 메모의 수정 시각을 localStorage(`honeymoon:memo:seen`)에 기억하고, 그보다 새 `trip_`·`place_` 메모가 있으면 화면 아래 알림 띠(`.memo-toast`, [보기] → 그 메모 / 메인 메모 모아보기)와 메인 ☰ 버튼 빨간 점·모아보기 "새 글" 표시. 처음 공유 코드를 넣은 기기는 지금 있는 메모를 모두 읽은 것으로 시작. 이 기기에서 쓰거나 그 메모 화면을 열어 두면 읽음, [모두 읽음으로 표시] 있음. 앱을 열어 둔 동안(20초 간격)·다시 열 때만 알리며 폰 푸시는 아님(푸시는 Firebase FCM + Cloud Functions 결제 요금제가 필요해 보류). 예산 계산기 변경은 알리지 않음.
+- **새 메모 알림(앱 안)**: 이 기기에서 본 메모의 수정 시각을 localStorage(`honeymoon:memo:seen`)에 기억하고, 그보다 새 `trip_`·`place_` 메모가 있으면 화면 아래 알림 띠(`.memo-toast`, [보기] → 그 메모 / 메인 메모 모아보기)와 메인 ☰ 버튼 빨간 점·모아보기 "새 글" 표시. 처음 공유 코드를 넣은 기기는 지금 있는 메모를 모두 읽은 것으로 시작. 이 기기에서 쓰거나 그 메모 화면을 열어 두면 읽음, [모두 읽음으로 표시] 있음. 앱을 열어 둔 동안(20초 간격)·다시 열 때만 알리며 폰 푸시는 아님(푸시는 Firebase FCM + Cloud Functions 결제 요금제가 필요해 보류). 예산 계산기(경비) 수정 알림은 아래 예산 계산기 항목 참고.
 - 아티팩트에 게시할 때 `memo.js`도 함께 올릴 것.
 
 ## 환율 자동 갱신 (`fx.js`)
@@ -81,6 +81,8 @@ honeymoon/
 
 - **예산 계산기**: 루트 `budget.js`를 각 여행지 페이지 끝에서 불러오고(`?v=` 배포 번호), 경비·동선 화면의 `<div data-budget="키">` 자리를 채웁니다. 기본값은 각 페이지의 `const BUDGET = { air: [최소, 최대], rows: [{label, man}] }`(1인 · 만 원, COSTS에서 만듦 — 동유럽은 유로를 원화로 환산, 뉴욕·칸쿤은 STAY_TIERS 포함). 경비를 고치면 BUDGET도 맞는지 확인.
   - 바꾼 항목만 저장(`{ air|null, rows:[n|null…], reserve }`, 손대지 않은 항목은 계속 환율을 따라감). 공유 코드가 있으면 메모와 같은 문서의 `notes.budget_<키>`(text = 그 JSON, `''` = 기본값)로 함께 보고, 없으면 기기 localStorage(`honeymoon:budget:<키>`)에만. memo.js의 `HoneyMemo.get/set`을 쓰므로 여행지 페이지에서 memo.js를 budget.js보다 먼저 불러올 것.
+  - **메인 반영**: 메인도 `budget.js`를 불러와(memo.js 다음) `HoneyBudget.peek(키, air, rows)`로, 계산기에서 바꾼 값이 있으면 카드·비교표의 **2인 총경비 자체를 수정된 경비로** 보여 줌(별도 문구 없음, 순서·"가장 저렴"도 그 값 기준). 항공권을 바꿨으면 한 값(`약 N만 원`), 안 바꿨으면 예상 범위 양끝에 바꾼 경비·예비비를 반영. 바꾼 값이 없거나 [기본값으로]로 되돌리면 기본 계산. `TRIPS[].total[]`에 `budget`(= 그 페이지 `data-budget` 키: `sydney_newzealand`·`eastern_europe`·`newyork_cancun_뉴욕`·`newyork_cancun_LA`)를 적고, `air`·`rows`는 페이지 BUDGET과 같은 순서·개수로 맞출 것. 다른 기기 변경·여행지 페이지에서 돌아왔을 때(pageshow·visibilitychange·메모 갱신) 바뀐 때만 다시 그림.
+  - **경비 수정 알림**: 계산기를 공유 중일 때 상대가 고치면(`notes.budget_<키>`의 title = 여행지 이름) 메모처럼 알림 띠 "경비 수정 · 시드니 & 뉴질랜드 예산 계산기 (수정자, 시각)"와 메인 ☰ 빨간 점. [보기]는 그 여행지 페이지의 경비 화면 계산기로 이동·강조(`#budget=키`). 그 계산기를 보고 있거나 내가 고친 건 읽음 처리.
   - [기본값으로]는 화면 안 확인 칸(`.bg-ask`, 브라우저 confirm은 아티팩트 iframe에서 막혀 쓰지 않음) 후 전부 지움(공유 중이면 상대에게도 적용). [이전값으로]는 이 기기에서 한 변경을 한 단계씩 되돌림(최대 30단계, `honeymoon:budget:hist:<키>`, 1.5초 안 연속 입력은 한 단계).
 - **후보지 비교표**: 메인 `TRIPS[].compare`(flight · weather · pace[low|high, 라벨, 설명] · style · pros · cons)로 표를 그립니다(`renderCompare()`가 HTML 문자열 반환). 총경비·일정은 total·dates에서 자동. 새 여행지에도 compare를 채울 것.
 - **메인 메뉴**: 오른쪽 위 ☰ 버튼(`#menu-btn`) → 오른쪽 세로 메뉴(`#drawer`) → 항목을 누르면 팝업(`#mpop`, 모바일은 아래 시트). 항목: 후보지 한눈에 비교(`renderCompare`), 메모 모아보기(`renderMemos`: memo.js의 `window.HoneyMemo`로 여행지별·최근순 목록, 공유 코드가 없으면 입력 칸). 새 항목은 `data-pop` 버튼 + `openPop` 분기로 추가.
@@ -99,12 +101,14 @@ honeymoon/
 
 **배포 순서 (반드시 지킬 것)**: 수정 → 빌드 → ① claude.ai 아티팩트(테스트 페이지)에 자동 게시 → 사용자에게 링크와 변경 내용을 보고하고 컨펌 대기 → ② 사용자가 컨펌하면 `deploy.ps1`로 GitHub Pages(실서비스)에 배포. 컨펌 없이 GitHub에 푸시하지 말 것. 사용자가 **"전체배포"** 라고 하면 컨펌을 받은 것으로 보고 아티팩트와 GitHub에 같은 배포 번호로 함께 배포합니다(deploy.ps1 실행 → 그 결과 파일로 아티팩트 게시).
 
+- **"전체배포" 진행 규칙**: 토큰을 최소화하고 **항상 Sonnet 모델**로 진행합니다(다른 모델이면 Sonnet으로 전환하거나 Sonnet 서브에이전트에 맡길 것). 이미 확인한 내용을 다시 읽거나 설명하지 말고, 순서대로 ① `deploy.ps1`(빌드·검사·커밋·푸시) ② 같은 배포 번호 파일을 아티팩트에 게시 ③ 결과 한두 문단 보고(배포 번호·링크) ④ 푸시 알림만 수행합니다.
 - **일반 웹 주소 (GitHub Pages, 실서비스)**: https://eastsun0106.github.io/honeymoon/ — 저장소 https://github.com/EastSun0106/honeymoon (공개, `main` 브랜치 루트를 그대로 서비스).
   - 이 폴더는 홈 디렉터리 저장소와 별개인 독립 git 저장소입니다(`core.autocrlf=false`).
   - 배포: 이 폴더에서 `powershell -ExecutionPolicy Bypass -File .\deploy.ps1 "변경 내용"` → 모든 여행지 빌드·문법 검사 → 커밋 → 푸시. Pages 반영까지 1–2분.
   - GitHub CLI는 `%LOCALAPPDATA%\Programs\gh\bin\gh.exe`(사용자 PATH 등록), 계정 `EastSun0106`로 로그인되어 있고 git 자격 증명도 gh가 처리합니다.
 - **테스트 페이지**: claude.ai 아티팩트(https://claude.ai/artifact/PvoB2T2owKkBqhakgMQwL2, 링크가 있는 누구나 열람)에 이 폴더 구조 그대로 배포합니다. 페이지 = 루트 `index.html`이고, 함께 올리는 파일은 `trips/<여행지>/index.html`(뉴욕·칸쿤은 `la.html`도), 그 페이지가 참조하는 `trips/<여행지>/img/spots/*.jpg`, 메인 표지 사진입니다. `index.src.html`, `build.js`, `data/`, `*.json`은 올리지 않습니다. 아티팩트는 버전당 파일 512개 제한이 있어(현재 약 504개), 뉴욕·칸쿤은 스팟당 사진을 4장까지만 둡니다(`tools/prune-photos.js`의 `MAX_PER_SPOT`). 사진을 늘리기 전에 파일 수를 확인하고, 빠진 사진은 게시할 때 `remove`로 지울 것.
 - 게시 전에 반드시 `node build.js`로 다시 빌드할 것. 공개 링크라 게시하면 보는 사람에게 바로 반영됩니다.
+- **홈 화면 아이콘**: 선셋 야자 그림(하늘 노을 + 야자수 + 바다). 루트 `icon-180.png`(애플 터치 아이콘)·`icon-512.png`(파비콘)를 모든 페이지 `<head>`에서 `<link rel="apple-touch-icon">`·`<link rel="icon">`으로 불러옴(여행지는 `../../`, build.js의 head 배열에 있음). 아이콘을 바꾸면 두 파일을 같은 이름으로 교체하고, 기기에서는 홈 화면 앱을 지웠다가 다시 추가해야 바뀜. 아티팩트에 게시할 때 두 파일도 함께 올릴 것.
 - **새 버전 알림**: 모든 페이지 끝에 `tools/update-check.snippet.html`과 같은 스크립트가 있어, 열릴 때·홈 화면 앱이 다시 앞으로 나올 때 `version.json`을 캐시 없이 확인하고 페이지의 `APP_VERSION`과 다르면 "새로고침할까요?" 창을 띄웁니다. [나중에]로 닫아도 최신으로 바꿀 때까지 열 때마다 다시 띄웁니다(GitHub Pages 캐시 10분, 홈 화면 웹앱에 새로고침 버튼이 없는 문제 대응). 배포 번호는 빌드 뒤 `node tools/stamp-version.js`로 기록하며 `deploy.ps1`이 자동 실행합니다. 아티팩트에 게시할 때도 빌드 뒤 이 명령을 실행하고 `version.json`과 모든 페이지(루트·여행지별 index.html·la.html)를 함께 올릴 것. 빌드 직후 페이지는 `dev`라 확인을 건너뜁니다.
 
 ## 저장소 관련 참고

@@ -15,6 +15,7 @@
   const memo = () => window.HoneyMemo;
   const shared = () => !!(memo() && memo().hasCode());
   const sharedKey = k => 'budget_' + k;
+  const pageTitle = () => (document.querySelector('.top h1')?.textContent || '').trim().replace(/\s*허니문.*$/, ''); // 알림 띠에 보일 여행지 이름
   const num = v => (v === null || v === undefined || v === '' || !Number.isFinite(+v)) ? null : Math.max(0, +v);
 
   const style = document.createElement('style');
@@ -150,7 +151,7 @@
       const at = Date.now();
       save(key, { v: 2, o, at });
       if (shared()) {
-        const n = memo().set(sharedKey(key), empty ? '' : JSON.stringify(o)); // 비어 있으면 '' = 기본값(지우기는 보안 규칙상 막혀 있음)
+        const n = memo().set(sharedKey(key), empty ? '' : JSON.stringify(o), pageTitle()); // 비어 있으면 '' = 기본값(지우기는 보안 규칙상 막혀 있음)
         st.at = n.at; st.by = n.by;
       } else { st.at = at; st.by = ''; }
     }
@@ -196,12 +197,27 @@
       if (box.contains(ae) && ae.tagName !== 'BUTTON') return status();
       def = defaults();
       const nx = current(key, def);
-      if (nx.at !== st.at || JSON.stringify(nx.o) !== JSON.stringify(st.o)) { st = nx; fill(); } else status();
+      if (nx.at !== st.at || JSON.stringify(nx.o) !== JSON.stringify(st.o)) { st = nx; fill(); if (shared()) memo().markSeen(sharedKey(key)); } else status();
     };
     fill();
+    if (shared()) memo().markSeen(sharedKey(key)); // 이 계산기를 보고 있으면 경비 수정 알림은 읽음
     if (memo()) memo().refresh(); // 이 화면이 열릴 때 최신 공유 값 가져오기
   }
 
+  // 메인 목록용: 예산 계산기에서 바꾼 값이 있으면 그 값으로 계산한 합계와 마지막 수정 정보를 돌려줌 (없으면 null)
+  //  range = [최소, 최대] 2인 총경비(만 원)
+  //  air = 페이지 항공권 [최소, 최대], rows = 1인 경비 행별 만 원(페이지 BUDGET.rows와 같은 순서·개수)
+  window.HoneyBudget = {
+    peek(key, air, rows) {
+      const def = { air: Math.round((air[0] + air[1]) / 2 / 5) * 5, rows };
+      const cur = current(key, def), o = cur.o;
+      if (o.air === null && o.reserve === 0 && o.rows.every(n => n === null)) return null;
+      const local = def.rows.reduce((a, d, i) => a + (o.rows[i] ?? d), 0);
+      const two = a => Math.round((a + local) * (1 + o.reserve / 100) * 2);
+      // 항공권을 바꿨으면 그 값 하나로, 안 바꿨으면 예상 범위 양끝으로 (바꾼 경비·예비비는 그대로 반영)
+      return { range: [two(o.air ?? air[0]), two(o.air ?? air[1])], at: cur.at, by: cur.by };
+    },
+  };
   const syncAll = () => document.querySelectorAll('[data-budget-ready]').forEach(b => b._budgetSync && b._budgetSync());
   if (memo()) memo().onUpdate(syncAll); // 한 번만 등록(화면이 다시 그려져도 늘어나지 않음)
   const scan = () => document.querySelectorAll('[data-budget]:not([data-budget-ready])').forEach(build);

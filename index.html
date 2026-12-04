@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-512.png">
 <title>Honeymoon List</title>
 <meta name="description" content="신혼여행지 후보 목록 · 여행지를 고르면 상세 지도 일정으로 이동합니다">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -270,6 +272,7 @@ body:has(> .wrap) { background-image: radial-gradient(1200px 500px at 85% -10%, 
 .trip:hover { border-color: var(--accent); box-shadow: var(--shadow); }
 .cover img { border-radius: 14px; box-shadow: 0 6px 16px rgba(120, 60, 40, .18); }
 .total b { color: var(--accent); }
+.edit-info { display: flex; flex-wrap: wrap; gap: 0 12px; font-size: .76rem; color: var(--accent); }
 @media (max-width: 720px) { .head h1 { font-size: 1.9rem; } }
 /* 여행지 페이지 */
 .top { background: var(--top-bg); }
@@ -312,7 +315,7 @@ body:has(> .wrap) { background-image: radial-gradient(1200px 500px at 85% -10%, 
 </div>
 
 <!-- 환율 자동 갱신 (fx.js, 본문 스크립트보다 먼저) — 총경비를 그때 환율로 계산 -->
-<script src="fx.js?v=20261204-095517"></script>
+<script src="fx.js?v=20261204-105543"></script>
 <script>
 /* 여행지 목록 데이터: 새 여행지는 trips/<폴더>/ 아래에 페이지를 만들고 여기에 한 항목을 추가하면
    순서대로 "여행지 A, B, C…"로 표시됩니다. 모든 경로는 정적 호스팅을 위해 상대 경로로 작성합니다. */
@@ -333,7 +336,7 @@ const TRIPS = [
     ],
     regionCount: 2, // 국가 수 (남섬·북섬은 한 나라)
     fx: { on: '식비 · 투어·입장료 · 현지 교통 · 렌터카 (호주·뉴질랜드 달러)', off: '항공권 · 숙박 10박' },
-    total: [{ label: '2인 총경비', air: [195, 265], rows: [{ MAN: 115 }, { NZD: 300 }, { AUD: 114, NZD: 1000 }, { AUD: 80, NZD: 150 }, { AUD: 450, NZD: 970 }] }],
+    total: [{ label: '2인 총경비', budget: 'sydney_newzealand', air: [195, 265], rows: [{ MAN: 115 }, { NZD: 300 }, { AUD: 114, NZD: 1000 }, { AUD: 80, NZD: 150 }, { AUD: 450, NZD: 970 }] }],
     compare: {
       flight: '인천→시드니 직항 10시간 20분 · 오클랜드→인천 직항 11시간 55분 (현지 국내선 2회)',
       weather: '시드니 25° / 19° 늦여름 · 퀸스타운 19° / 8° 초가을 · 오클랜드 23° / 16°',
@@ -361,8 +364,8 @@ const TRIPS = [
     ],
     fx: { on: '식비 · 투어·입장료 · 현지 교통 · 스파·팁 (미국 달러)', off: '항공권 · 뉴욕/LA 호텔 · 칸쿤 리조트 6박' },
     total: [ // 호텔(MAN)은 선결제라 원화 고정. 마지막 행 209만 원 = 칸쿤 리조트 6박 1인분(US$1,560)을 US$1 = 1,340원으로 고정
-      { label: '뉴욕 경유 2인 총경비', air: [250, 330], rows: [{ MAN: 47 }, { USD: 500 }, { USD: 170 }, { USD: 400 }, { USD: 250 }, { MAN: 209 }] },
-      { label: 'LA 경유 2인 총경비', air: [210, 300], rows: [{ MAN: 38 }, { USD: 330 }, { USD: 190 }, { USD: 380 }, { USD: 250 }, { MAN: 209 }] },
+      { label: '뉴욕 경유 2인 총경비', budget: 'newyork_cancun_뉴욕', air: [250, 330], rows: [{ MAN: 47 }, { USD: 500 }, { USD: 170 }, { USD: 400 }, { USD: 250 }, { MAN: 209 }] },
+      { label: 'LA 경유 2인 총경비', budget: 'newyork_cancun_LA', air: [210, 300], rows: [{ MAN: 38 }, { USD: 330 }, { USD: 190 }, { USD: 380 }, { USD: 250 }, { MAN: 209 }] },
     ],
     compare: {
       flight: '인천→뉴욕 약 14시간 (LA 경유는 약 11시간) · 칸쿤→인천 약 22시간 (미국 경유, 직항 없음)',
@@ -391,7 +394,7 @@ const TRIPS = [
       { code: 'HU', name: '헝가리', nights: 1 },
     ],
     fx: { on: '식비 · 도시 간 교통 · 샤프베르크 당일치기 · 입장료 (유로)', off: '항공 · 숙박 9박' },
-    total: [{ label: '2인 총경비', air: [150, 200], rows: [{ MAN: 92 }, { EUR: 170 }, { EUR: 60 }, { EUR: 240 }, { EUR: 450 }] }],
+    total: [{ label: '2인 총경비', budget: 'eastern_europe', air: [150, 200], rows: [{ MAN: 92 }, { EUR: 170 }, { EUR: 60 }, { EUR: 240 }, { EUR: 450 }] }],
     compare: {
       flight: '인천→프라하 직항 약 13시간 30분 · 부다페스트→인천 약 12시간 (직항·경유는 예약 시 확인)',
       weather: '프라하 9° / 0° · 비엔나 11° / 2° · 부다페스트 12° / 3° (초봄, 쌀쌀)',
@@ -411,7 +414,7 @@ const TRIPS = [
 
 // 사용자·데이터 문자열은 모두 이스케이프한 뒤 삽입
 const escapeHtml = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
-const won = ([a, b]) => `약 ${a.toLocaleString('ko-KR')}–${b.toLocaleString('ko-KR')}만 원`;
+const won = ([a, b]) => a === b ? `약 ${a.toLocaleString('ko-KR')}만 원` : `약 ${a.toLocaleString('ko-KR')}–${b.toLocaleString('ko-KR')}만 원`;
 const letterOf = i => String.fromCharCode(65 + i); // 0 → A, 1 → B …
 // 목록 순서: 2인 총경비 내림차순 (경유지 버전이 여럿이면 가장 비싼 버전의 상한 기준, 총경비 없는 여행지는 맨 뒤)
 const maxTotal = t => Math.max(-1, ...(t.total || []).map(x => x.range[1]));
@@ -420,11 +423,21 @@ function computeTotals() {
   TRIPS.forEach(t => (t.total || []).forEach(x => {
     const local = x.rows.reduce((a, r) => a + HoneyFX.man(r), 0);
     x.range = x.air.map(a => (local + a) * 2);
+    // 예산 계산기에서 바꾼 경비가 있으면 그 값으로 총경비를 보여 줌 (페이지 BUDGET과 같은 행 순서)
+    const mine = x.budget && window.HoneyBudget ? HoneyBudget.peek(x.budget, x.air, x.rows.map(r => HoneyFX.man(r))) : null;
+    if (mine) x.range = mine.range;
+    x.edit = mine && mine.at ? { at: mine.at, by: mine.by } : null; // 경비를 바꾼 경우 마지막 수정 정보
   }));
   TRIPS.sort((a, b) => maxTotal(b) - maxTotal(a));
 }
 computeTotals();
 
+// 총경비 아래: 예산 계산기에서 경비를 바꾼 경우 "경비 최근 수정 12/4 10:33 · 수정자" (경유지가 여럿이면 앞에 경유지 이름)
+function editHtml(t) {
+  const list = (t.total || []).filter(x => x.edit);
+  if (!list.length) return '';
+  return `<div class="edit-info">${list.map(x => `<span>${t.total.length > 1 ? `${escapeHtml(x.label.replace(' 2인 총경비', ''))} ` : ''}경비 최근 수정 ${fmtAt(x.edit.at)}${x.edit.by ? ` · ${escapeHtml(x.edit.by)}` : ''}</span>`).join('')}</div>`;
+}
 function renderTrips() {
   document.getElementById('count').innerHTML = `후보 ${TRIPS.length}곳 · <span data-fx-note="short">${escapeHtml(HoneyFX.short())}</span><button type="button" class="fx-i" data-pop="fx" aria-label="환율 적용 기준 보기" title="환율 적용 기준">i</button>`;
   document.getElementById('trips').innerHTML = TRIPS.map((t, i) => {
@@ -439,6 +452,7 @@ function renderTrips() {
           <div class="route">${t.route.map(escapeHtml).join('<span aria-hidden="true">→</span>')}</div>
           <div class="chips">${t.countries.map(c => `<span class="chip ${escapeHtml(c.code)}">${escapeHtml(c.name)} ${c.nights}박</span>`).join('')}</div>
           ${t.total ? `<div class="total${t.total.length > 1 ? ' rows' : ''}">${t.total.map((x, i) => `<span>${escapeHtml(x.label)} <b>${won(x.range)}</b>${t.total.length > 1 && i === t.total.length - 1 ? ' (항공 포함)' : ''}</span>`).join('')}${t.total.length > 1 ? '' : '<span>(항공 포함)</span>'}</div>` : ''}
+          ${editHtml(t)}
           <div class="bar" aria-hidden="true">${t.countries.map(c => `<i class="${escapeHtml(c.code)}" style="flex:${Number(c.nights)}"></i>`).join('')}</div>
           <div class="memo-sum" data-memo-sum="${escapeHtml(tripKey(t))}"></div>
         </div>
@@ -482,7 +496,7 @@ function renderFxInfo() {
 }
 
 // 새 환율이 들어오면 총경비·순서를 다시 계산해 목록을 다시 그림 (메모 요약은 그대로 옮겨 붙임, 열린 비교 팝업도 새로)
-HoneyFX.onUpdate(() => {
+function refreshTotals() {
   const sums = {};
   document.querySelectorAll('[data-memo-sum]').forEach(el => { sums[el.dataset.memoSum] = el.innerHTML; });
   computeTotals();
@@ -490,7 +504,16 @@ HoneyFX.onUpdate(() => {
   document.querySelectorAll('[data-memo-sum]').forEach(el => { if (sums[el.dataset.memoSum] != null) el.innerHTML = sums[el.dataset.memoSum]; });
   if (popKind === 'compare') popBody.innerHTML = renderCompare();
   if (popKind === 'fx') popBody.innerHTML = renderFxInfo();
-});
+}
+HoneyFX.onUpdate(refreshTotals);
+// 예산 계산기 값이 바뀌었는지(다른 기기에서·여행지 페이지에서 돌아왔을 때) 확인해 바뀐 때만 다시 그림
+let mineSig = '';
+function syncMine() {
+  if (!window.HoneyBudget) return;
+  const sig = JSON.stringify(TRIPS.map(t => (t.total || []).map(x => { const m = x.budget ? HoneyBudget.peek(x.budget, x.air, x.rows.map(r => HoneyFX.man(r))) : null; return m && [m.range, m.at]; })));
+  if (sig === mineSig) return;
+  mineSig = sig; refreshTotals();
+}
 
 /* ───── 메뉴(오른쪽 서랍)와 팝업 ───── */
 const fmtAt = t => { const d = new Date(+t); return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
@@ -544,7 +567,7 @@ function renderMemos() {
     <div><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="공유 코드 (${HoneyMemo.minCode}자 이상)" aria-label="공유 코드"><button>열기</button></div></form>`;
   const groups = memoItems(), total = groups.reduce((a, g) => a + g.items.length, 0);
   if (!total) return '<p class="sub">아직 메모가 없습니다. 여행지 페이지의 "여행지 메모"나 관광지 화면의 메모 칸에 적어 보세요.</p>';
-  const unread = HoneyMemo.unread().length;
+  const unread = HoneyMemo.unreadMemos().length;
   return `<p class="sub">메모 ${total}개${unread ? ` · 새 메모 ${unread}개` : ''} · 누르면 그 메모가 있는 화면으로 이동합니다.</p>${unread ? '<button type="button" class="mread" id="memo-readall">모두 읽음으로 표시</button>' : ''}` + groups.filter(g => g.items.length).map(({ t, items }) => `
     <section class="mg"><h3><b>${letterOf(TRIPS.indexOf(t))}</b>${escapeHtml(t.title)}</h3>
       <ul>${items.map(n => `<li><a class="mi${HoneyMemo.isUnread(n.key) ? ' new' : ''}" href="${escapeHtml(t.href.replace(/[^/]*$/, ''))}index.html#memo=${escapeHtml(n.key)}">
@@ -555,7 +578,7 @@ function updateMemoCount() {
   const el = document.getElementById('memo-count');
   if (!window.HoneyMemo || !HoneyMemo.hasCode()) { el.textContent = '여행지·관광지 메모 한곳에서'; return; }
   const n = memoItems().reduce((a, g) => a + g.items.length, 0);
-  const u = HoneyMemo.unread().length;
+  const u = HoneyMemo.unreadMemos().length;
   el.textContent = u ? `새 메모 ${u}개 · 전체 ${n}개` : n ? `메모 ${n}개` : '아직 메모 없음';
 }
 // 새 메모가 있으면 ☰ 버튼에 빨간 점
@@ -587,12 +610,21 @@ document.addEventListener('keydown', e => {
 addEventListener('load', () => {
   if (!window.HoneyMemo) return;
   HoneyMemo.onUpdate(() => {
+    syncMine();
     if (popKind === 'memos' && !popBody.contains(document.activeElement)) popBody.innerHTML = renderMemos();
     if (document.body.classList.contains('drawer-open')) updateMemoCount();
     updateMemoDot();
   });
-  HoneyMemo.openList = () => openPop('memos');
+  // 알림 띠의 [보기]: 경비 수정이면 그 여행지 페이지의 예산 계산기로, 아니면 메모 모아보기
+  const goBudget = key => { const t = TRIPS.find(t => key.startsWith('budget_' + tripKey(t))); if (t) location.href = t.href + '#budget=' + key; };
+  HoneyMemo.openList = list => (list && list[0].key.startsWith('budget_') ? goBudget(list[0].key) : openPop('memos'));
+  syncMine();
+  // 여행지 페이지에서 계산기를 고치고 돌아왔을 때(뒤로가기·앱 다시 열기) 다시 확인
+  addEventListener('pageshow', () => { syncMine(); HoneyMemo.refresh(); });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { syncMine(); HoneyMemo.refresh(); } });
   updateMemoDot();
+  const bm = location.hash.match(/^#budget=([A-Za-z0-9_]+)$/);
+  if (bm) { history.replaceState(null, '', location.pathname + location.search); goBudget(bm[1]); }
   if (location.hash === '#memos') { history.replaceState(null, '', location.pathname + location.search); openPop('memos'); }
 });
 </script>
@@ -601,7 +633,7 @@ addEventListener('load', () => {
    페이지가 열릴 때·홈 화면 앱이 다시 앞으로 나올 때 version.json을 캐시 없이 확인해, 번호가 다르면 새로고침할지 묻는 창을 띄웁니다.
    [나중에]로 닫아도 최신 버전으로 바꿀 때까지 열 때마다 다시 띄웁니다. */
 {
-  const APP_VERSION = '20261204-095517';
+  const APP_VERSION = '20261204-105543';
   const VERSION_URL = 'version.json';
   let lastCheck = 0;
   async function checkVersion() {
@@ -638,6 +670,7 @@ addEventListener('load', () => {
 }
 </script>
 <!-- 공유 메모 요약 (루트 memo.js, v는 배포 번호로 캐시 갱신) -->
-<script src="memo.js?v=20261204-095517"></script>
+<script src="memo.js?v=20261204-105543"></script>
+<script src="budget.js?v=20261204-105543"></script>
 </body>
 </html>

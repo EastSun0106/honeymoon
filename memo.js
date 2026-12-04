@@ -5,7 +5,7 @@
    - 페이지는 <div data-memo="키" data-memo-title="제목"></div> 자리만 그리면 이 스크립트가 메모 칸으로 채움(#panel-in 변경 감시)
    - 다른 기기 변경은 20초마다·앱이 다시 앞으로 나올 때 가져옴. 쓰는 중인 칸은 덮어쓰지 않음. 같은 메모를 동시에 고치면 나중 저장이 남음
    - 인터넷이 끊기면 기기에 임시 저장했다가 다시 연결되면 올림
-   - 새 메모 알림(앱 안): 이 기기에서 본 메모의 수정 시각을 localStorage(honeymoon:memo:seen)에 기억해 두고, 그보다 새 메모가 있으면 화면 아래 알림 띠와 메인 ☰ 버튼의 빨간 점으로 알림(앱을 열어 둔 동안·다시 열 때만, 폰 푸시는 아님). 이 기기에서 쓰거나 그 메모 화면을 열면 읽음 처리
+   - 새 소식 알림(앱 안, 메모 + 예산 계산기 수정): 이 기기에서 본 메모의 수정 시각을 localStorage(honeymoon:memo:seen)에 기억해 두고, 그보다 새 메모가 있으면 화면 아래 알림 띠와 메인 ☰ 버튼의 빨간 점으로 알림(앱을 열어 둔 동안·다시 열 때만, 폰 푸시는 아님). 이 기기에서 쓰거나 그 메모 화면을 열면 읽음 처리
    - 예산 계산기(budget.js)도 같은 문서에 notes.budget_<키> = {text: 바꾼 값 JSON}으로 공유(HoneyMemo.get/set). 메모 목록·요약은 trip_·place_ 키만 셈 */
 (() => {
   const BASE = 'https://firestore.googleapis.com/v1/projects/honeymoon-9f88a/databases/(default)/documents/rooms/';
@@ -25,12 +25,15 @@
   let seen = (() => { const s = ls.get('seen'); try { return s ? JSON.parse(s) : null; } catch { return null; } })();
   const shown = new Set(); // 이번에 이미 알린 것 (키@시각)
   const isMemoKey = k => k.startsWith('trip_') || k.startsWith('place_');
+  const isBudget = k => k.startsWith('budget_');
+  const isTracked = k => isMemoKey(k) || isBudget(k); // 새 소식 알림 대상: 메모 + 예산 계산기(경비 수정)
   const saveSeen = () => ls.set('seen', JSON.stringify(seen));
-  const seedSeen = () => { if (seen) return; seen = {}; for (const [k, n] of Object.entries(notes)) if (isMemoKey(k)) seen[k] = n.at; saveSeen(); };
-  const markSeen = k => { if (!seen) return; const a = notes[k]?.at || 0; if (a > (seen[k] || 0)) { seen[k] = a; saveSeen(); } };
-  const unreadList = () => !seen ? [] : Object.entries(notes).filter(([k, n]) => isMemoKey(k) && n.text.trim() && n.at > (seen[k] || 0)).map(([key, n]) => ({ key, ...n })).sort((a, b) => b.at - a.at);
+  const seedSeen = () => { if (seen) return; seen = {}; for (const [k, n] of Object.entries(notes)) if (isTracked(k)) seen[k] = n.at; saveSeen(); };
+  const markSeen = k => { if (!seen) return false; const a = notes[k]?.at || 0; if (a > (seen[k] || 0)) { seen[k] = a; saveSeen(); return true; } return false; };
+  // 안 본 소식: 메모는 내용이 있는 것, 경비 수정은 되돌린 것('')도 포함. memosOnly면 메모만
+  const unreadList = memosOnly => !seen ? [] : Object.entries(notes).filter(([k, n]) => (isMemoKey(k) ? n.text.trim() : !memosOnly && isBudget(k)) && n.at > (seen[k] || 0)).map(([key, n]) => ({ key, ...n })).sort((a, b) => b.at - a.at);
   const tripFolder = (location.pathname.match(/\/trips\/([^/]+)\//) || [])[1]?.replace(/-/g, '_') || ''; // 메인이면 ''
-  const inThisTrip = k => !!tripFolder && (k === 'trip_' + tripFolder || k.startsWith('place_' + tripFolder + '_'));
+  const inThisTrip = k => !!tripFolder && (k === 'trip_' + tripFolder || k.startsWith('place_' + tripFolder + '_') || k.startsWith('budget_' + tripFolder));
   const saveLocal = () => { ls.set('cache', JSON.stringify(notes)); ls.set('pending', JSON.stringify(pending)); };
   const url = () => BASE + encodeURIComponent(code);
   const fieldKey = k => String(k).replace(/[^A-Za-z0-9_]/g, '_'); // Firestore 필드 이름에 그대로 쓸 수 있는 글자만
@@ -201,19 +204,20 @@
     refresh: () => { if (Date.now() - lastFetch > 3000) pull(); },
     // 메모 칸이 아닌 다른 공유 값(예산 계산기 budget_<키>)용: 같은 문서의 notes.<키>에 글자로 저장 → 오프라인 보관·재전송·마지막 수정자 그대로 씀
     get: k => notes[fieldKey(k)] || null,
-    set: (k, text) => {
+    set: (k, text, title) => {
       const key = fieldKey(k);
-      notes[key] = pending[key] = { text: String(text), at: Date.now(), by: me(), title: '' };
+      notes[key] = pending[key] = { text: String(text), at: Date.now(), by: me(), title: title || '' };
       markSeen(key);
       saveLocal();
       clearTimeout(saveTimer);
       saveTimer = setTimeout(push, 800);
       return notes[key];
     },
-    unread: () => unreadList(),
+    unread: () => unreadList(),               // 메모 + 경비 수정
+    unreadMemos: () => unreadList(true),      // 메모만
     isUnread: k => unreadList().some(n => n.key === k),
-    markSeen: k => { markSeen(k); notify(); },
-    markAllSeen: () => { Object.keys(notes).forEach(k => isMemoKey(k) && markSeen(k)); notify(); hideToast(); },
+    markSeen: k => { if (markSeen(fieldKey(k))) notify(); },
+    markAllSeen: () => { Object.keys(notes).forEach(k => isTracked(k) && markSeen(k)); notify(); hideToast(); },
     openList: null, // 메인이 메모 모아보기 팝업을 여는 함수를 넣음
     me: () => me(),
     fmt: t => fmt(t),
@@ -233,7 +237,8 @@
   // ── 새 메모 알림 띠 ──
   let toastEl = null, toastTimer = 0;
   function hideToast() { clearTimeout(toastTimer); toastEl?.remove(); toastEl = null; }
-  const memoName = n => n.key.startsWith('trip_') ? `${n.title ? n.title + ' ' : ''}여행지 메모` : `${n.title || '관광지'} 메모`;
+  const memoName = n => isBudget(n.key) ? `${n.title || '여행지'} 예산 계산기` : n.key.startsWith('trip_') ? `${n.title ? n.title + ' ' : ''}여행지 메모` : `${n.title || '관광지'} 메모`;
+  const kindOf = list => list.every(n => isBudget(n.key)) ? '경비 수정' : list.some(n => isBudget(n.key)) ? '새 소식' : '새 메모';
   function announce() {
     if (!code || !seen) return;
     const fresh = unreadList().filter(n => !shown.has(n.key + '@' + n.at));
@@ -244,8 +249,9 @@
   function showToast(list) {
     hideToast();
     const first = list[0];
-    const text = list.length === 1 ? `새 메모 · ${memoName(first)} (${first.by || '상대'}, ${fmt(first.at)})`
-      : `새 메모 ${list.length}개 · 최근 ${memoName(first)} (${first.by || '상대'}, ${fmt(first.at)})`;
+    const kind = kindOf(list);
+    const text = list.length === 1 ? `${kind} · ${memoName(first)} (${first.by || '상대'}, ${fmt(first.at)})`
+      : `${kind} ${list.length}개 · 최근 ${memoName(first)} (${first.by || '상대'}, ${fmt(first.at)})`;
     toastEl = document.createElement('div');
     toastEl.className = 'memo-toast'; toastEl.setAttribute('role', 'status');
     toastEl.innerHTML = '<span></span><button type="button" data-t="go">보기</button><button type="button" class="x" data-t="x" aria-label="닫기">✕</button>';
@@ -255,9 +261,10 @@
       if (t === 'x') return hideToast();
       if (t !== 'go') return;
       hideToast();
-      if (list.every(n => inThisTrip(n.key)) && typeof showView === 'function') { location.hash = '#memo=' + first.key; goToMemo(); }
-      else if (window.HoneyMemo.openList) window.HoneyMemo.openList();
-      else location.href = (tripFolder ? '../../' : '') + 'index.html#memos';
+      const bud = isBudget(first.key);
+      if (list.every(n => inThisTrip(n.key)) && typeof showView === 'function') { location.hash = (bud ? '#budget=' : '#memo=') + first.key; goToMemo(); }
+      else if (window.HoneyMemo.openList) window.HoneyMemo.openList(list);
+      else location.href = (tripFolder ? '../../' : '') + 'index.html' + (bud ? '#budget=' + first.key : '#memos');
     });
     document.body.appendChild(toastEl);
     toastTimer = setTimeout(hideToast, 15000);
@@ -267,15 +274,30 @@
   //  - trip_<폴더>: 전체 일정 화면 · place_<폴더>_<관광지>: 그 관광지 화면
   //  - 관광지가 이 페이지에 없으면(뉴욕↔LA 경유 버전) 경유지 선택의 다른 페이지로 한 번만 넘김
   function goToMemo() {
-    const m = location.hash.match(/^#memo=([A-Za-z0-9_]+)(&tried)?$/);
+    const m = location.hash.match(/^#(memo|budget)=([A-Za-z0-9_]+)(&tried)?$/);
     if (!m || typeof showView !== 'function') return;
-    const key = m[1];
+    const key = m[2];
     history.replaceState(null, '', location.pathname + location.search);
+    if (m[1] === 'budget') { // 경비 수정 알림: 경비·동선 화면의 예산 계산기로 (다른 경유지 버전의 계산기면 그 페이지로 한 번 넘김)
+      showView('cost', true);
+      setTimeout(() => {
+        const box = [...document.querySelectorAll('[data-budget]')].find(b => fieldKey('budget_' + b.dataset.budget) === key);
+        if (!box) {
+          const other = [...document.querySelectorAll('#via option')].find(o => !o.selected);
+          if (other && !m[3]) location.replace(other.value + '#budget=' + key + '&tried');
+          return;
+        }
+        box.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        box.classList.add('memo-flash');
+        setTimeout(() => box.classList.remove('memo-flash'), 2200);
+      }, 450);
+      return;
+    }
     if (key.startsWith('place_')) {
       const id = typeof P === 'object' ? Object.keys(P).find(i => key.endsWith('_' + fieldKey(i))) : null;
       if (!id) {
         const other = [...document.querySelectorAll('#via option')].find(o => !o.selected);
-        if (other && !m[2]) location.replace(other.value + '#memo=' + key + '&tried');
+        if (other && !m[3]) location.replace(other.value + '#memo=' + key + '&tried');
         return;
       }
       selectPlace(id);

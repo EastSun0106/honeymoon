@@ -24,6 +24,8 @@ const head = [
   '<head>',
   '<meta charset="utf-8">',
   '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
+  '<link rel="apple-touch-icon" href="../../icon-180.png">',
+  '<link rel="icon" type="image/png" href="../../icon-512.png">',
 ];
 
 for (const v of VARIANTS) {
