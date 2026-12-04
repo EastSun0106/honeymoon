@@ -87,7 +87,9 @@ td .sub { display: block; font: 500 .78rem var(--f-mono); color: var(--muted); }
 .home-link { justify-self: start; font-size: .8rem; font-weight: 500; color: var(--accent); text-decoration: none; }
 .home-link:hover { text-decoration: underline; }
 .top-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
-.via { display: inline-flex; align-items: center; gap: 6px; font-size: .8rem; color: var(--muted); }
+.top { position: relative; }
+/* 경유지 선택: 헤더 오른쪽 위 모서리 */
+.via { position: absolute; top: 10px; right: max(16px, env(safe-area-inset-right, 0px)); z-index: 2; display: inline-flex; align-items: center; gap: 6px; font-size: .8rem; color: var(--muted); }
 .via select {
   font: inherit; font-weight: 700; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
   min-height: 30px; padding: 2px 26px 2px 10px; cursor: pointer;

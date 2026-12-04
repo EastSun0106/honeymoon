@@ -10,8 +10,8 @@ const dir = __dirname;
 const read = f => fs.readFileSync(path.join(dir, f), 'utf8');
 // 경유지 목록 (첫 번째가 메인 목록에서 여는 기본 페이지)
 const VARIANTS = [
-  { id: 'ny', label: '뉴욕 경유', out: 'index.html' },
-  { id: 'la', label: 'LA 경유', out: 'la.html' },
+  { id: 'ny', label: '뉴욕', out: 'index.html' },
+  { id: 'la', label: 'LA', out: 'la.html' },
 ];
 
 // 지도 경계(Natural Earth) · 스팟별 사진 메타데이터를 한 줄 JSON으로 압축

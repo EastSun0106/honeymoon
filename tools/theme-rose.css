@@ -43,8 +43,9 @@ html:root[data-theme="dark"] {
 /* 메인 */
 body:has(> .wrap) { background-image: radial-gradient(1200px 500px at 85% -10%, rgba(242, 166, 90, .16), transparent 60%), radial-gradient(900px 500px at -10% 0%, rgba(185, 71, 95, .10), transparent 60%); background-attachment: fixed; }
 .head h1 { font-size: 2.4rem; }
-.head h1::after { content: ""; display: block; width: 56px; height: 3px; margin-top: 12px; border-radius: 3px; background: linear-gradient(90deg, var(--accent), #f2a65a); }
-.letter { background: linear-gradient(150deg, #f2a65a, var(--accent)); color: #fff; border-radius: 50%; }
+.head h1::after { content: ""; display: block; width: 100%; height: 3px; margin-top: 12px; border-radius: 3px; background: linear-gradient(90deg, var(--accent), #f2a65a); }
+.letter { background: linear-gradient(150deg, #f2a65a, var(--accent)); color: #fff; border-radius: 50%; align-content: center; row-gap: 0; }
+.letter b { margin-top: -2px; }
 .trip { border-color: var(--line-soft); }
 .trip:hover { border-color: var(--accent); box-shadow: var(--shadow); }
 .cover img { border-radius: 14px; box-shadow: 0 6px 16px rgba(120, 60, 40, .18); }
